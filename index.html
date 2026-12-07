@@ -118,7 +118,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       <p>فريمات طبية وشمس لكل الأذواق، عدسات على مقاسك، وخدمة تستاهل ثقتك. ابعتلنا مقاسك على واتساب ونجهزلك نظارتك، أو شرّفنا في المحل.</p>
       <div class="cta">
         <a class="btn b-wa" href="https://wa.me/201220423089" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>كلّمنا واتساب</a>
-        <a class="btn b-ghost" href="#shop">شوف النظارات</a>
+        <button class="btn b-ghost" type="button" data-pick>اختار نظارتك</button>
       </div>
     </div>
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=window.__logo)</script>
@@ -256,6 +256,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 <section class="band shop" id="shop"><div class="wrap">
   <span class="kick">تشكيلة الأسيتات</span>
   <h2>نظارات أسيتات بـ ٧٥٠ جنيه</h2>
+  <div class="catbar"><span>القسم: <b id="catn">كل النظارات</b></span><button class="btn b1" type="button" data-pick>اختار القسم</button></div>
   <p class="lead">فريمات أسيتات بألوان كتير. دوس على أي موديل تشوف كل ألوانه، واطلبه على واتساب باللون اللي يعجبك.</p>
   <div class="slay"><div class="tools" role="group" aria-label="فلترة حسب الشكل">
     <button class="chip" data-s="" aria-pressed="true">الكل</button>
@@ -270,6 +271,32 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   </div>
   <div class="more"><button class="btn b1" id="moreb" type="button">اعرض موديلات أكتر</button></div>
 </div></section>
+<style>
+.catbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px}
+.catbar span{font-size:16px}.catbar b{color:var(--blue)}
+.catbar .btn{margin-inline-start:auto;min-height:46px;padding:6px 20px}
+dialog.cp{width:min(560px,94vw);border:0;border-radius:26px;padding:24px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog.cp::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
+.cp h3{font-size:26px;text-align:center}
+.cp p{text-align:center;color:var(--mute);margin:6px 0 18px}
+.cpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cpg button{font:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--soft);color:var(--ink);text-align:start;min-height:72px}
+.cpg button:hover,.cpg button:focus-visible{border-color:var(--gold)}
+.cpg i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--gold2);display:grid;place-items:center}
+.cpg i svg{width:30px;height:30px}
+.cpg b{display:block;font-size:17px}.cpg small{color:var(--mute);font-size:13px}
+.cpg .all{grid-column:1/-1;justify-content:center}
+.cp .x2{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;background:var(--bg);border:1px dashed var(--line);border-radius:20px;padding:30px 18px}
+.empty b{font-family:"El Messiri",sans-serif;font-size:22px;display:block;margin-bottom:6px}
+@media(max-width:420px){.cpg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog class="cp" id="cp" aria-label="اختار القسم">
+  <button class="x2" type="button" id="cpx" aria-label="إغلاق">×</button>
+  <h3>بتدوّر على إيه؟</h3>
+  <p>اختار القسم ونوريك النظارات اللي فيه.</p>
+  <div class="cpg" id="cpg"></div>
+</dialog>
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
   <div class="in">
@@ -291,13 +318,18 @@ const PRICE=750,STEP=12,BASE='img/a/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n).toLocaleString('ar-EG');
-let shape='',q='',shown=STEP,list=CAT;
+let shape='',q='',shown=STEP,list=CAT,cat='';
+const G='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="11" width="11" height="9" rx="4"/><rect x="19" y="11" width="11" height="9" rx="4"/><path d="M13 14q3-3 6 0"/></svg>';
+const S='<svg viewBox="0 0 32 32"><path d="M2 12h28" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h10v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM19 12h10v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="currentColor"/></svg>';
+const K='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="17" r="5.5"/><circle cx="23" cy="17" r="5.5"/><path d="M14.5 16q1.5-2 3 0"/><circle cx="16" cy="6" r="2.2" fill="currentColor"/></svg>';
+const CATS=[['rm','رجالي طبي','نظارات نظر للرجالة',G],['hm','حريمي طبي','نظارات نظر للستات',G],['k','أطفالي','نظارات للأطفال',K],['sh','شمس حريمي','نظارات شمس للستات',S],['sr','شمس رجالي','نظارات شمس للرجالة',S]];
+const catOf=m=>m.g||['rm','hm'];
 const uniq=a=>[...new Set(a)];
-function filter(){list=CAT.filter(m=>(!shape||m.sh===shape)&&(!q||m.id.includes(q)));}
+function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!shape||m.sh===shape)&&(!q||m.id.includes(q)));}
 let io=null;try{io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('inview',e.isIntersecting)},{threshold:.4})}catch(e){}
 function render(){
   const part=list.slice(0,shown);
-  $('grid').innerHTML=part.map((m,i)=>{const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));return '<button class="pc" type="button" data-id="'+esc(m.id)+'" style="--d:-'+((i%6)*0.5).toFixed(1)+'s"><span class="tag">'+esc(m.sh)+'</span><span class="ph"><img loading="lazy" decoding="async" src="'+BASE+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt="نظارة أسيتات موديل '+esc(m.id)+'" width="480" height="360"></span><span class="bd"><span class="t"><b>موديل '+esc(m.id)+'</b><span class="pr">'+ar(PRICE)+' ج.م</span></span><span class="mt">'+ar(cs.length)+' ألوان · '+esc(cs.slice(0,3).join('، '))+(cs.length>3?'…':'')+'</span></span></button>'}).join('')||'<p class="muted">مفيش موديل بالرقم ده.</p>';
+  $('grid').innerHTML=part.map((m,i)=>{const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));return '<button class="pc" type="button" data-id="'+esc(m.id)+'" style="--d:-'+((i%6)*0.5).toFixed(1)+'s"><span class="tag">'+esc(m.sh)+'</span><span class="ph"><img loading="lazy" decoding="async" src="'+BASE+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt="نظارة أسيتات موديل '+esc(m.id)+'" width="480" height="360"></span><span class="bd"><span class="t"><b>موديل '+esc(m.id)+'</b><span class="pr">'+ar(PRICE)+' ج.م</span></span><span class="mt">'+ar(cs.length)+' ألوان · '+esc(cs.slice(0,3).join('، '))+(cs.length>3?'…':'')+'</span></span></button>'}).join('')||(cat&&!CAT.some(m=>catOf(m).includes(cat))?'<div class="empty"><b>قسم '+esc(CATS.find(c=>c[0]===cat)[1])+' هيتضاف قريب</b><span class="muted">ابعتلنا على واتساب ونبعتلك صور الموديلات المتاحة دلوقتي.</span><div style="margin-top:14px"><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/201220423089?text='+encodeURIComponent('عاوز أشوف موديلات '+CATS.find(c=>c[0]===cat)[1])+'"><svg><use href="#wa"/></svg>اسألنا على واتساب</a></div></div>':'<p class="muted">مفيش موديل بالمواصفات دي.</p>');
   $('cnt').textContent=ar(list.length)+' موديل'+(shape?' · '+shape:'');
   $('moreb').parentElement.style.display=list.length>shown?'':'none';
   if(io)document.querySelectorAll('#grid .pc').forEach(el=>io.observe(el));
@@ -321,6 +353,13 @@ function setShape(s){shape=s;shown=STEP;document.querySelectorAll('.shop .chip')
 window.shopShape=s=>{setShape(s);$('shop').scrollIntoView({behavior:'smooth'})};
 $('srch').addEventListener('input',e=>{q=e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();shown=STEP;filter();render()});
 $('moreb').onclick=()=>{shown+=STEP;render()};
+$('cpg').innerHTML=CATS.map(c=>'<button type="button" data-c="'+c[0]+'"><i>'+c[3]+'</i><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>').join('')+'<button type="button" class="all" data-c=""><span><b>كل النظارات</b></span></button>';
+const cp=$('cp');
+const openCp=()=>{try{cp.showModal()}catch(e){cp.setAttribute('open','')}};
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',openCp));
+$('cpx').onclick=()=>cp.close();
+cp.addEventListener('click',e=>{if(e.target===cp)cp.close()});
+$('cpg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('catn').textContent=cat?CATS.find(c=>c[0]===cat)[1]:'كل النظارات';shown=STEP;filter();render();cp.close();$('shop').scrollIntoView({behavior:'smooth'})});
 filter();render();
 }
 </script>
