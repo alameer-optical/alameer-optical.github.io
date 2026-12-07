@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://paulasaber51-ops.github.io/alameer-website/sitemap.xml
