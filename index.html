@@ -99,6 +99,8 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .b-wa{background:var(--wa);color:#fff;box-shadow:0 10px 30px rgba(31,168,85,.35)}
 .b-ghost{border-color:rgba(255,255,255,.45);color:#fff}
 .b-ghost:hover{background:rgba(255,255,255,.08)}
+.b-blk{background:#000;color:#fff;border-color:var(--gold)}
+.b-blk:hover{background:#111;color:var(--gold2)}
 .b1{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407;box-shadow:0 10px 26px color-mix(in srgb,var(--blue) 35%,transparent)}
 .b2{border-color:var(--ink);color:var(--ink)}
 .stage{position:relative;aspect-ratio:1/0.92;width:100%;max-height:540px}
@@ -118,7 +120,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       <p>فريمات طبية وشمس لكل الأذواق، عدسات على مقاسك، وخدمة تستاهل ثقتك. ابعتلنا مقاسك على واتساب ونجهزلك نظارتك، أو شرّفنا في المحل.</p>
       <div class="cta">
         <a class="btn b-wa" href="https://wa.me/201220423089" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>كلّمنا واتساب</a>
-        <button class="btn b-ghost" type="button" data-pick>اختار نظارتك</button>
+        <button class="btn b-blk" type="button" data-pick>اختار نظارتك</button>
       </div>
     </div>
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=window.__logo)</script>
@@ -153,7 +155,9 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .perks{padding-block:8px clamp(32px,4vw,56px)}
 .perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.perk{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.perk{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:inherit;font:inherit;text-align:start;cursor:pointer;width:100%;transition:transform .2s,border-color .2s,box-shadow .2s}
+.perk:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.perk::after{content:"←";margin-inline-start:auto;color:var(--blue);font-weight:700}
 .perk i{flex:none;width:50px;height:50px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
 .perk svg{width:26px;height:26px}
 .perk b{display:block;font-size:17px}
@@ -162,10 +166,10 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(max-width:520px){.perks .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band perks"><div class="wrap">
-  <div class="perk"><i><svg viewBox="0 0 24 24"><rect x="2" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></i><div><b>فريمات لكل الأذواق</b><span>رجالي، حريمي وأطفال</span></div></div>
-  <div class="perk"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><div><b>عدسات على مقاسك</b><span>نركّبها على النظارة اللي تختارها</span></div></div>
-  <div class="perk"><i><svg><use href="#wa"/></svg></i><div><b>اطلب بالواتساب</b><span>ابعت مقاسك ونرد عليك</span></div></div>
-  <div class="perk"><i><svg><use href="#pin"/></svg></i><div><b>في قلب وسط البلد</b><span>باب اللوق، خلف عمارة ستراند</span></div></div>
+  <a class="perk" href="#shop"><i><svg viewBox="0 0 24 24"><rect x="2" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></i><div><b>فريمات لكل الأذواق</b><span>رجالي، حريمي وأطفال</span></div></a>
+  <button class="perk" type="button" id="lensb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><div><b>عدسات على مقاسك</b><span>نركّبها على النظارة اللي تختارها</span></div></button>
+  <a class="perk" href="https://wa.me/201208385664" target="_blank" rel="noopener"><i><svg><use href="#wa"/></svg></i><div><b>اطلب بالواتساب</b><span>ابعت مقاسك ونرد عليك</span></div></a>
+  <a class="perk" href="https://www.google.com/maps/search/?api=1&query=32+Abd+El+Aziz+Gawish+Bab+El+Louk+Cairo" target="_blank" rel="noopener"><i><svg><use href="#pin"/></svg></i><div><b>في قلب وسط البلد</b><span>باب اللوق، خلف عمارة ستراند</span></div></a>
 </div></section>
 
 <style>
@@ -237,6 +241,8 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .pv .side2{padding:22px;display:grid;gap:12px;align-content:start}
 .pv h3{font-size:26px}
 .pv .cl{font-weight:600}
+.spec{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+.spec b{font-size:15px}.spec ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:2px;color:var(--mute)}
 .pv .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto}
 .pv .thumbs button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;aspect-ratio:4/3}
 .pv .thumbs button[aria-current=true]{border-color:var(--gold)}
@@ -254,10 +260,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 @media(max-width:720px){.pv .in{grid-template-columns:minmax(0,1fr)}.pv .thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 <section class="band shop" id="shop"><div class="wrap">
-  <span class="kick">تشكيلة الأسيتات</span>
-  <h2>نظارات أسيتات بـ ٧٥٠ جنيه</h2>
-  <div class="catbar"><span>القسم: <b id="catn">كل النظارات</b></span><button class="btn b1" type="button" data-pick>اختار القسم</button></div>
-  <p class="lead">فريمات أسيتات بألوان كتير. دوس على أي موديل تشوف كل ألوانه، واطلبه على واتساب باللون اللي يعجبك.</p>
+  <div class="catbar" style="margin-top:0"><span>القسم: <b id="catn">كل النظارات</b></span><button class="btn b1" type="button" data-pick>اختار القسم</button></div>
   <div class="slay"><div class="tools" role="group" aria-label="فلترة حسب الشكل">
     <button class="chip" data-s="" aria-pressed="true">الكل</button>
     <button class="chip" data-s="مربع" aria-pressed="false">مربع</button>
@@ -297,6 +300,21 @@ dialog.cp::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <p>اختار القسم ونوريك النظارات اللي فيه.</p>
   <div class="cpg" id="cpg"></div>
 </dialog>
+<dialog class="cp" id="ld" aria-label="أنواع العدسات">
+  <button class="x2" type="button" id="ldx" aria-label="إغلاق">×</button>
+  <h3>أنواع العدسات</h3>
+  <p>اختار نوع العدسة اللي محتاجها، ونركّبها على مقاسك.</p>
+  <div class="lns" id="lns"></div>
+</dialog>
+<style>
+.lns{display:grid;gap:10px}
+.lns a{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--soft);text-decoration:none;color:inherit}
+.lns a:hover{border-color:var(--gold)}
+.lns i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.lns i span{width:22px;height:22px;border-radius:50%;display:block}
+.lns b{display:block;font-size:17px}.lns small{color:var(--mute);font-size:13.5px;line-height:1.5;display:block}
+.lns em{font-style:normal;color:var(--blue);font-weight:700;font-size:13px}
+</style>
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
   <div class="in">
@@ -305,6 +323,7 @@ dialog.cp::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
       <h3 id="pvt"></h3>
       <div><span class="muted">اللون: </span><span class="cl" id="pvc"></span></div>
       <div style="font-size:24px;font-weight:700;color:var(--blue)">٧٥٠ ج.م</div>
+      <div class="spec"><b>الخامة: أسيتات (Acetate)</b><ul><li>خامة نباتية خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
       <div class="thumbs" id="pvth"></div>
       <a class="btn b-wa" id="pvwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اطلبها على واتساب</a>
       <p class="muted" style="font-size:13px;margin:0">الصور للتوضيح، والألوان ممكن تختلف شوية حسب الشاشة.</p>
@@ -864,6 +883,21 @@ function step(){
   requestAnimationFrame(go);
 }
 if(!still)setTimeout(step,1500);
+}
+
+{
+const L=[['عدسات عادية (بيضا)','للنظر العادي، واضحة وخفيفة.','radial-gradient(circle at 35% 35%,#fff,#cfd8e3)'],
+['بلو كت (حماية من الشاشات)','بتقلّل الضوء الأزرق من الموبايل والكمبيوتر، ومريحة للعين في الشغل الطويل.','radial-gradient(circle at 35% 35%,#e9f3ff,#7fb0ff)'],
+['فوتوجراي (بتغمق في الشمس)','شفافة جوه البيت، وبتغمق لوحدها في الشمس. نظارة نظر وشمس في نفس الوقت.','radial-gradient(circle at 35% 35%,#d9d9d9,#4d4d4d)'],
+['عدسات رفيعة (High Index)','للمقاسات العالية، بتخلي العدسة أرفع وأخف وشكلها أشيك.','radial-gradient(circle at 35% 35%,#fff,#b9c7ff)'],
+['ملتي فوكال (للبعيد والقريب)','عدسة واحدة للبعيد والقريب والكمبيوتر من غير ما تغيّر النظارة.','linear-gradient(180deg,#e8f0ff 0 45%,#c8d6f5 45% 70%,#a9bde8 70%)'],
+['عدسات ملونة للشمس','بدرجات ألوان مختلفة، وينفع تتعمل على مقاسك.','radial-gradient(circle at 35% 35%,#f3d9a0,#7a5c1c)']];
+const el=document.getElementById('lns');
+el.innerHTML=L.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/201208385664?text='+encodeURIComponent('عاوز أسأل على '+x[0])+'"><i><span style="background:'+x[2]+'"></span></i><span><b>'+x[0]+'</b><small>'+x[1]+'</small><em>اسأل على السعر ←</em></span></a>').join('');
+const d=document.getElementById('ld');
+document.getElementById('lensb').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
+document.getElementById('ldx').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 </script>
 </body>
