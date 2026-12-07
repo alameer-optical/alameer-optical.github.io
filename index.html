@@ -21,7 +21,7 @@
 <style>
 /* VOICE: محل عريق في وسط البلد، فخم وعصري ومرحّب
    IDEA: فاترينة نظارات: فريمات معروضة على رفوف فاتحة تحت إضاءة
-   PICTURE: فاترينة بتعرض صور نظارات المحل الحقيقية وبتتقلب بينهم
+   PICTURE: نظارة دهبي ثلاثية الأبعاد بتلف وبتتشكّل من موديل لموديل
    COLOUR and TYPE: كحلي عميق #121211 للمساحات الكبيرة، أزرق عدسة #c9a24a، أبيض، سماوي فاتح #eaf0ff؛ El Messiri للعناوين و Cairo للنص
    LAYOUT: شريط معلومات، هيدر، بطل كحلي، شريط مميزات، الفريمات، الخدمات، الطلب، زورنا، فوتر كحلي */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0d);--ink:light-dark(#151412,#f1ede4);--mute:light-dark(#6b665c,#a9a291);--line:light-dark(#ebe5d8,#2a2823);--soft:light-dark(#f8f5ee,#161512);--sky:light-dark(#f5ecd6,#2a2417);--navy:#121211;--navy2:#1d1c1a;--blue:light-dark(#94712f,#dcbb72);--gold:#be974f;--gold2:#e3c27a;--wa:#1fa855}
@@ -105,6 +105,19 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .b2{border-color:var(--ink);color:var(--ink)}
 .stage{position:relative;aspect-ratio:1/0.92;width:100%;max-height:540px}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g3{display:grid;place-items:center;aspect-ratio:1/0.92;perspective:1100px}
+.g3 .aura{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(226,189,102,.42),rgba(226,189,102,.1) 60%,transparent 78%)}
+.g3 .orb{position:absolute;border-radius:50%;border:1px solid rgba(236,208,138,.28)}
+.g3 .r1{inset:4%;border-style:dashed;animation:sp 60s linear infinite}
+.g3 .r2{inset:14%;border-color:transparent;background:conic-gradient(from 0deg,transparent 0 70%,rgba(236,208,138,.55) 85%,transparent 100%) border-box;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:sp 9s linear infinite}
+.g3 .r3{inset:24%;border-color:rgba(255,255,255,.08)}
+.g3 .scene{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.g3 .rig{position:relative;width:100%;aspect-ratio:440/400;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.g3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.g3 .tmp{position:absolute;height:2.1%;width:44%;border-radius:6px;background:linear-gradient(180deg,#fff1c4,#c99a45 55%,#7d5a1e);transform-origin:0 50%;transform:translateY(-50%) rotateY(90deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.g3 .tmp::after{content:"";position:absolute;inset-inline-end:-2%;top:0;width:22%;height:260%;border-radius:0 0 40px 40px;border:inherit;border-bottom:8px solid #1d160a;border-top:0;border-left:0;border-right:0;transform:translateY(-10%)}
+.g3 .pill{position:absolute;bottom:3%;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(236,208,138,.4);backdrop-filter:blur(8px);color:#fff4d6;font-family:"El Messiri",sans-serif;font-weight:700;font-size:18px}
+.g3 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
 .show{display:grid;place-items:center;aspect-ratio:1/0.92}
 .show .halo{position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(217,180,92,.45),rgba(217,180,92,.12) 55%,transparent 75%);filter:blur(4px)}
 .show .halo::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(236,208,138,.35);border-style:dashed;animation:sp 50s linear infinite}
@@ -140,12 +153,27 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       </div>
     </div>
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=window.__logo)</script>
-    <div class="stage show" id="show">
-      <div class="halo" aria-hidden="true"></div>
-      <div class="disp"><figure class="sl on" data-id="34" data-k="03_gucci_34_olive_brown"><img src="img/a/gucci-34/03_gucci_34_olive_brown.webp" alt="نظارة أسيتات موديل 34 زيتي بني" width="960" height="720"></figure><figure class="sl" data-id="80" data-k="03_gucci_80_striped_navy"><img src="img/a/gucci-80/03_gucci_80_striped_navy.webp" alt="نظارة أسيتات موديل 80 كحلي مقلّم" loading="lazy" width="960" height="720"></figure><figure class="sl" data-id="11" data-k="01_moscot_11_translucent_blue"><img src="img/a/moscot-11/01_moscot_11_translucent_blue.webp" alt="نظارة أسيتات موديل 11 شفاف أزرق" loading="lazy" width="960" height="720"></figure><figure class="sl" data-id="89" data-k="07_montblanc_89_tricolor_gradient_full"><img src="img/a/montblanc-89/07_montblanc_89_tricolor_gradient_full.webp" alt="نظارة أسيتات موديل 89 ٣ ألوان متدرّج" loading="lazy" width="960" height="720"></figure><figure class="sl" data-id="26" data-k="06_moscot_26_amber_tortoise"><img src="img/a/moscot/06_moscot_26_amber_tortoise.webp" alt="نظارة أسيتات موديل 26 عسلي هافانا" loading="lazy" width="960" height="720"></figure><figure class="sl" data-id="52" data-k="12_tom_ford_52_black_turquoise_full"><img src="img/a/tom-ford-52/12_tom_ford_52_black_turquoise_full.webp" alt="نظارة أسيتات موديل 52 أسود تركواز" loading="lazy" width="960" height="720"></figure></div>
-      <div class="shelf2" aria-hidden="true"></div>
-      <button type="button" class="cap" id="cap"><span id="capm">موديل 34</span><span class="sep">·</span><span id="capc">زيتي بني</span><b>٧٥٠ ج.م</b></button>
-      <div class="dots" id="dots"><button type="button" aria-label="صورة 1" aria-current="true"></button><button type="button" aria-label="صورة 2"></button><button type="button" aria-label="صورة 3"></button><button type="button" aria-label="صورة 4"></button><button type="button" aria-label="صورة 5"></button><button type="button" aria-label="صورة 6"></button></div>
+    <div class="stage g3" id="g3" aria-hidden="true">
+      <div class="aura"></div><div class="orb r1"></div><div class="orb r2"></div><div class="orb r3"></div>
+      <div class="scene"><div class="rig" id="rig">
+        <svg viewBox="0 0 440 400" id="morph">
+          <defs>
+            <linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".35" stop-color="#e2bd66"/><stop offset=".65" stop-color="#a87b2a"/><stop offset="1" stop-color="#f0d48f"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d2a" stop-opacity=".78"/><stop offset=".55" stop-color="#3a3550" stop-opacity=".45"/><stop offset="1" stop-color="#c79a4a" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <clipPath id="lc"><path id="clp"/></clipPath>
+          </defs>
+          <path id="lens" fill="url(#gL)"/>
+          <g clip-path="url(#lc)"><g id="glare"><rect x="-200" y="60" width="46" height="260" fill="url(#gG)" transform="skewX(-22)"/><rect x="-140" y="60" width="16" height="260" fill="url(#gG)" transform="skewX(-22)"/></g></g>
+          <path id="frmB" fill="none" stroke="#1d160a" stroke-width="15" stroke-linejoin="round"/>
+          <path id="frm" fill="none" stroke="url(#gF)" stroke-width="10" stroke-linejoin="round"/>
+          <path id="frmH" fill="none" stroke="#fff7dc" stroke-opacity=".45" stroke-width="1.6" stroke-linejoin="round" transform="translate(0,-2.5)"/>
+          <path id="br" fill="none" stroke="url(#gF)" stroke-width="8" stroke-linecap="round"/>
+          <circle id="hl" r="5" fill="#fff1c4"/><circle id="hr" r="5" fill="#fff1c4"/>
+        </svg>
+        <i class="tmp" id="tpl"></i><i class="tmp" id="tpr"></i>
+      </div></div>
+      <div class="pill"><span class="dot"></span><span id="nm">دائري</span></div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60V30Q360 0 720 26T1440 22V60z"/></svg>
@@ -856,16 +884,58 @@ document.getElementById('ldx').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 
+/* نظارة بتتشكّل */
 {
-const sh=document.getElementById('show');if(sh){
-const S=[...sh.querySelectorAll('.sl')],D=[...sh.querySelectorAll('.dots button')];let i=0,t=null;
-const caps=S.map(s=>[s.dataset.id,s.querySelector('img').alt.replace(/^.*موديل \S+ /,'')]);
-const go=n=>{S[i].classList.remove('on');D[i].removeAttribute('aria-current');i=(n+S.length)%S.length;S[i].classList.add('on');D[i].setAttribute('aria-current','true');document.getElementById('capm').textContent='موديل '+caps[i][0];document.getElementById('capc').textContent=caps[i][1]};
-const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),3200)};
-D.forEach((d,n)=>d.onclick=()=>{go(n);run()});
-document.getElementById('cap').onclick=()=>window.openModel&&window.openModel(S[i].dataset.id,S[i].dataset.k);
-sh.querySelector('.disp').onclick=()=>document.getElementById('cap').click();
-run();}
+const N=96,CX=[135,305],CY=180,A=66,B=50;
+const sgn=v=>v<0?-1:1;
+const se=(t,n,a,b)=>[a*sgn(Math.cos(t))*Math.abs(Math.cos(t))**(2/n),b*sgn(Math.sin(t))*Math.abs(Math.sin(t))**(2/n)];
+const S=[
+ ['دائري',t=>[54*Math.cos(t),54*Math.sin(t)]],
+ ['مربع',t=>se(t,7,A,B-4)],
+ ['كات آي',t=>{let[x,y]=se(t,3.2,A,B-6);const o=Math.max(0,x/A);if(y<0){y-=44*o**2.2;x+=10*o**2}else y*=1-.38*o;return[x,y+8]}],
+ ['أفياتور',t=>{let x=A*Math.cos(t),y=B*Math.sin(t);if(y<0)y=Math.max(y,-B*.72);else{y*=1.22;x*=1-.22*Math.sin(t)*(Math.cos(t)>0?1:.2)}return[x,y]}],
+ ['سداسي',t=>{const k=Math.PI/3,u=((t%k)+k)%k;const r=58*Math.cos(Math.PI/6)/Math.cos(u-Math.PI/6);return[r*Math.cos(t),r*Math.sin(t)*.9]}],
+ ['بيضاوي',t=>[A*Math.cos(t),(B-8)*Math.sin(t)]]
+];
+const pts=f=>Array.from({length:N},(_,i)=>f(i/N*Math.PI*2));
+const P=S.map(s=>pts(s[1]));
+const $=id=>document.getElementById(id);
+const path=(p,cx,mir)=>'M'+p.map(([x,y])=>((mir?-x:x)+cx).toFixed(1)+' '+(y+CY).toFixed(1)).join('L')+'Z';
+function draw(p){
+  const L=path(p,CX[0],true),R=path(p,CX[1],false);
+  ['frm','frmB','frmH','lens','clp'].forEach(k=>$(k).setAttribute('d',L+R));
+  const top=(cx,mir)=>{let best=p[0];for(const q of p)if(Math.abs(q[0])<20&&q[1]<best[1])best=q;return best};
+  let ty=0,ix=0;for(const q of p){if(q[1]<ty)ty=q[1]}
+  let iy=CY-20;const inner=p.reduce((m,q)=>q[0]>m[0]?q:m,p[0]);ix=inner[0];
+  let tc=0;for(const q of p)if(Math.abs(q[0])<25&&q[1]<tc)tc=q[1];
+  const yb=CY+tc*.5;
+  let bx=0,bd=1e9;for(const q of p)if(q[0]<0){const d=Math.abs(q[1]-(yb-CY));if(d<bd){bd=d;bx=-q[0]}}
+  const lx=CX[0]+bx-3,rx=CX[1]-bx+3;
+  $('br').setAttribute('d','M'+lx+' '+yb+' Q220 '+(yb-18)+' '+rx+' '+yb);
+  const oy=CY+ty*.55;
+  const xl=CX[0]-ix+2,xr=CX[1]+ix-2;
+  $('hl').setAttribute('cx',xl);$('hl').setAttribute('cy',oy);$('hr').setAttribute('cx',xr);$('hr').setAttribute('cy',oy);
+  const tl=$('tpl').style,tr=$('tpr').style;tl.left=(xl/440*100)+'%';tl.top=(oy/400*100)+'%';tr.left=(xr/440*100)+'%';tr.top=(oy/400*100)+'%';
+}
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+let i=0;draw(P[0]);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){
+  const a=P[i],j=(i+1)%P.length,b=P[j],t0=performance.now(),D=1100;
+  $('nm').textContent=S[j][0];
+  const sw={setAttribute(){}};const gl=$('glare');
+  const go=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k);draw(a.map((q,n)=>[q[0]+(b[n][0]-q[0])*e,q[1]+(b[n][1]-q[1])*e]));gl.setAttribute('transform','translate('+(560*k)+',0)');if(k<1)requestAnimationFrame(go);else{i=j;setTimeout(step,1700)}};
+  requestAnimationFrame(go);
+}
+if(!still)setTimeout(step,1500);
+const rig=$('rig');let px=0,py=0,tx=0,ty2=0;
+addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5)},{passive:true});
+const t0=performance.now();
+const loop=now=>{const t=(now-t0)/1000;tx+=(px-tx)*.06;ty2+=(py-ty2)*.06;
+  const ry=still?-18:(Math.sin(t*.7)*26+tx*30-8),rx=still?4:(Math.sin(t*.5)*4-ty2*14+4);
+  rig.style.setProperty('--ry',ry.toFixed(2)+'deg');rig.style.setProperty('--rx',rx.toFixed(2)+'deg');
+  if(!still)requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
 }
 </script>
 </body>
