@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم الأمير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#151412;--mute:#6b665c;--line:#e6e0d3;--gold:#c9a24a;--gold2:#e6c46a;--red:#d32f2f;--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo",Tahoma,sans-serif}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:10;background:#0b0b0a;color:#efe3c2;display:flex;align-items:center;gap:10px;padding:10px 14px}
+header b{font-size:18px;color:var(--gold2);flex:1}
+header a,header button{color:#efe3c2;font:inherit;font-size:14px;background:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;text-decoration:none;cursor:pointer}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 10px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input[type=text],input[type=number],input[type=password],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.sw input{width:22px;height:22px;accent-color:var(--gold)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.dk{background:#0b0b0a;color:var(--gold2)}
+.btn.ln{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.rd{background:none;border:1.5px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#0b0b0a;color:var(--gold2);border-color:#0b0b0a}
+.hint{color:var(--mute);font-size:13.5px;margin:4px 0 0}
+.m{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.m img{width:84px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#eee}
+.m b{font-size:16px}.m small{color:var(--mute)}
+.m .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.m .acts button,.m .acts label{font:inherit;font-size:13px;font-weight:700;margin:0;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.m .acts .on{border-color:var(--gold);background:#fbf3df}
+.m .acts .del{color:var(--red);border-color:#f0c9c9}
+.pill{display:inline-block;background:#0b0b0a;color:var(--gold2);font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9}
+.bar span{font-size:14px;color:var(--mute)}
+.msg{padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px;margin:10px 0 0}
+.msg.ok{background:#e7f5ec;color:var(--ok)}.msg.er{background:#fdeaea;color:var(--red)}
+.photos{display:grid;gap:8px;margin-top:8px}
+.photos .ph{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center}
+.photos img{width:70px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eee}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats label{font-weight:600;margin:0;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
+.preview{display:flex;gap:10px;align-items:baseline}
+.preview s{color:var(--red)}
+.login{max-width:420px;margin:40px auto}
+dialog{border:0;border-radius:18px;padding:16px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<header><b>لوحة تحكم الأمير</b><a href="./" target="_blank">افتح الموقع</a><button id="logout" type="button" hidden>خروج</button></header>
+
+<main id="auth">
+  <div class="card login" id="setup" hidden>
+    <h2>أول مرة: تجهيز اللوحة</h2>
+    <p class="hint">الصق مفتاح GitHub اللي عملته، واختار باسورد هتدخل بيه بعد كده. المفتاح بيتحفظ متشفّر على الموبايل ده بس.</p>
+    <label for="tok">مفتاح GitHub</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+    <label for="np1">الباسورد</label><input id="np1" type="password" autocomplete="new-password">
+    <label for="np2">اكتب الباسورد تاني</label><input id="np2" type="password" autocomplete="new-password">
+    <p></p><button class="btn" id="doSetup" type="button">حفظ ودخول</button>
+    <div id="smsg"></div>
+  </div>
+  <div class="card login" id="login" hidden>
+    <h2>دخول</h2>
+    <label for="pw">الباسورد</label><input id="pw" type="password" autocomplete="current-password">
+    <p></p><button class="btn" id="doLogin" type="button">دخول</button>
+    <div id="lmsg"></div>
+    <p class="hint" style="margin-top:18px"><button class="btn ln" id="reset" type="button" style="padding:6px 14px;font-size:13px">نسيت الباسورد / تغيير المفتاح</button></p>
+  </div>
+</main>
+
+<main id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button type="button" data-t="t1" aria-pressed="true">الأسعار والعروض</button>
+    <button type="button" data-t="t2" aria-pressed="false">النظارات</button>
+    <button type="button" data-t="t3" aria-pressed="false">إضافة نظارة</button>
+    <button type="button" data-t="t4" aria-pressed="false">الكلام</button>
+  </div>
+
+  <section id="t1">
+    <div class="card">
+      <h2>سعر القطاعي</h2>
+      <label for="price">سعر النظارة (جنيه)</label><input id="price" type="number" min="0" inputmode="numeric">
+      <div class="sw"><span>تشغيل الخصم</span><input id="dOn" type="checkbox"></div>
+      <label for="disc">نسبة الخصم %</label><input id="disc" type="number" min="0" max="90" inputmode="numeric">
+      <div class="preview hint" id="dprev"></div>
+      <div class="sw"><span>عرض اشتري 2 والتالتة هدية</span><input id="bogo" type="checkbox"></div>
+    </div>
+    <div class="card">
+      <h2>الشريط اللي فوق</h2>
+      <label for="offers">كل سطر = جملة في الشريط</label><textarea id="offers"></textarea>
+    </div>
+    <div class="card">
+      <h2>الجملة</h2>
+      <label for="wsp">سعر الجملة (جنيه)</label><input id="wsp" type="number" min="0" inputmode="numeric">
+      <label for="wsc">كود التجار</label><input id="wsc" type="text" inputmode="numeric" placeholder="9298">
+      <p class="hint">سعر الجملة بيتشفّر بالكود ده. لو غيّرت الكود، اديه للتجار الجداد.</p>
+    </div>
+  </section>
+
+  <section id="t2" hidden>
+    <div class="card">
+      <h2>النظارات <span class="pill" id="nCount"></span></h2>
+      <p class="hint">⭐ = في التوب 10 (القسم بيظهر لما تختار 10). 🪟 = في الفاترينة اللي فوق.</p>
+      <input id="mq" type="text" placeholder="دوّر برقم الموديل" style="margin-top:8px">
+      <div id="mlist"></div>
+    </div>
+  </section>
+
+  <section id="t3" hidden>
+    <div class="card">
+      <h2>إضافة نظارة جديدة</h2>
+      <div class="row">
+        <div><label for="nid">رقم الموديل</label><input id="nid" type="text" inputmode="numeric"></div>
+        <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
+      </div>
+      <label>القسم</label><div class="cats" id="ncats"></div>
+      <label for="np">سعر خاص (سيبه فاضي = السعر العادي)</label><input id="np" type="number" min="0" inputmode="numeric">
+      <label for="nfiles">الصور (صورة لكل لون)</label><input id="nfiles" type="file" accept="image/*" multiple>
+      <div class="photos" id="nphotos"></div>
+      <p class="hint">الصور بتتصغّر لوحدها قبل الرفع. صوّر النظارة على خلفية فاتحة.</p>
+      <p></p><button class="btn dk" id="addM" type="button">ضيف النظارة</button>
+      <div id="amsg"></div>
+    </div>
+  </section>
+
+  <section id="t4" hidden>
+    <div class="card">
+      <h2>أول الصفحة</h2>
+      <label for="ht">العنوان</label><input id="ht" type="text">
+      <label for="hx">الجملة اللي تحته</label><textarea id="hx"></textarea>
+    </div>
+    <div class="card">
+      <h2>عن الأمير</h2>
+      <label for="at">العنوان</label><input id="at" type="text">
+      <label for="ax">الكلام</label><textarea id="ax" style="min-height:140px"></textarea>
+    </div>
+  </section>
+</main>
+<div class="bar" id="sbar" hidden><span id="dirty">مفيش تعديلات</span><button class="btn dk" id="save" type="button">احفظ وانشر</button></div>
+<div id="gmsg" style="position:fixed;bottom:70px;inset-inline:14px;z-index:20"></div>
+
+<dialog id="pd"><form method="dialog" id="pdf"></form></dialog>
+
+<script>
+const REPO='paulasaber51-ops/alameer-website',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
+const CATS=[['rm','رجالي طبي'],['hm','حريمي طبي'],['k','أطفالي'],['sh','شمس حريمي'],['sr','شمس رجالي']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const utf8b64=t=>b64(enc.encode(t));
+let TOKEN='',SITE=null,CAT=null,SHA={},dirty=false;
+function msg(el,t,ok){$(el).innerHTML=t?'<div class="msg '+(ok?'ok':'er')+'">'+esc(t)+'</div>':''}
+function gmsg(t,ok){msg('gmsg',t,ok);if(t)setTimeout(()=>msg('gmsg',''),ok?3500:7000)}
+/* تشفير */
+async function kdf(pass,salt,usage){const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,usage)}
+async function seal(obj,pass){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const k=await kdf(pass,s,['encrypt']);const d=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},k,enc.encode(JSON.stringify(obj)));return{s:b64(s),i:b64(i),d:b64(d)}}
+async function unseal(v,pass){const k=await kdf(pass,ub64(v.s),['decrypt']);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(v.i)},k,ub64(v.d))))}
+/* GitHub */
+async function gh(path,opt={}){
+  const r=await fetch(API+path+(opt.method?'':'?ref='+BR+'&t='+Date.now()),{...opt,headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json',...(opt.headers||{})}});
+  if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
+  return r.status===204?null:r.json();
+}
+async function getJSON(path){const j=await gh(path);SHA[path]=j.sha;return JSON.parse(dec.decode(ub64(j.content.replace(/\n/g,''))))}
+async function put(path,b64content,message){
+  const body={message,content:b64content,branch:BR};if(SHA[path])body.sha=SHA[path];
+  const j=await gh(path,{method:'PUT',body:JSON.stringify(body)});SHA[path]=j.content.sha;return j;
+}
+async function del(path,sha,message){return gh(path,{method:'DELETE',body:JSON.stringify({message,sha,branch:BR})})}
+/* دخول */
+const LS='amr_admin_v1';
+function authView(){const st=localStorage.getItem(LS);$('setup').hidden=!!st;$('login').hidden=!st}
+$('doSetup').onclick=async()=>{
+  const t=$('tok').value.trim(),a=$('np1').value,b=$('np2').value;
+  if(!t||a.length<4)return msg('smsg','اكتب المفتاح وباسورد 4 حروف على الأقل');
+  if(a!==b)return msg('smsg','الباسوردين مش زي بعض');
+  TOKEN=t;msg('smsg','بنجرّب المفتاح...',true);
+  try{await gh('data/site.json')}catch(e){TOKEN='';return msg('smsg','المفتاح مش شغال: '+e.message)}
+  localStorage.setItem(LS,JSON.stringify(await seal({t},a)));start();
+};
+$('doLogin').onclick=async()=>{
+  try{const v=JSON.parse(localStorage.getItem(LS));TOKEN=(await unseal(v,$('pw').value)).t;start()}
+  catch(e){msg('lmsg','الباسورد غلط')}
+};
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('doLogin').click()});
+$('reset').onclick=()=>{if(confirm('هتمسح المفتاح المتسجّل على الموبايل ده وتعمل تجهيز من الأول. موافق؟')){localStorage.removeItem(LS);authView()}};
+$('logout').onclick=()=>{TOKEN='';location.reload()};
+async function start(){
+  $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
+  gmsg('بنحمّل البيانات...',true);
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('')}
+  catch(e){gmsg('مشكلة في التحميل: '+e.message)}
+}
+/* تابات */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));$(x.dataset.t).hidden=x!==b})});
+function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه متحفظتش'}
+/* ملء */
+function fill(){
+  $('price').value=SITE.price;$('disc').value=SITE.discount;$('dOn').checked=!!SITE.discountOn;$('bogo').checked=!!SITE.bogo;
+  $('offers').value=(SITE.offers||[]).join('\n');$('wsc').value='9298';$('wsp').value='';
+  $('ht').value=SITE.heroTitle||'';$('hx').value=SITE.heroText||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
+  $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='rm'||c[0]==='hm'?'checked':'')+'>'+c[1]+'</label>').join('');
+  prev();list();
+  unseal(SITE.ws,'9298').then(v=>{$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wsp').placeholder='اكتب الكود الحالي والسعر'});
+}
+function prev(){const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML=$('dOn').checked&&d>0?'هيظهر للزبون: <s>'+p+'</s> <b>'+Math.round(p*(1-d/100)/5)*5+' ج</b>':'هيظهر للزبون: <b>'+p+' ج</b>'}
+['price','disc','dOn','bogo','offers','ht','hx','at','ax','wsp','wsc'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+['dOn','bogo'].forEach(id=>$(id).addEventListener('change',()=>{mark();prev()}));
+/* قايمة النظارات */
+const BASEURL='img/a/';
+function list(){
+  const q=$('mq').value.trim();$('nCount').textContent=CAT.length;
+  const top=(SITE.top||[]).map(String),hero=(SITE.hero||[]).map(h=>h[0]);
+  $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · سعر خاص '+m.p:'')+'</small><div class="acts">'+
+   '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'">⭐ '+(ti>=0?'توب '+(ti+1):'توب 10')+'</button>'+
+   '<button type="button" data-a="hero" class="'+(hero.includes(m.d)?'on':'')+'">🪟 فاترينة</button>'+
+   '<button type="button" data-a="edit">تعديل</button>'+
+   '<button type="button" data-a="del" class="del">مسح</button></div></div></div>'}).join('');
+}
+$('mq').addEventListener('input',list);
+$('mlist').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.m').dataset.id;const m=CAT.find(x=>x.id===id);
+  if(b.dataset.a==='top'){SITE.top=(SITE.top||[]).map(String);const i=SITE.top.indexOf(id);if(i>=0)SITE.top.splice(i,1);else{if(SITE.top.length>=10)return gmsg('التوب 10 مليان، شيل واحدة الأول');SITE.top.push(id)}mark();list();gmsg('التوب: '+SITE.top.length+' من 10'+(SITE.top.length<10?' (القسم مش هيظهر غير لما يكمل 10)':''),true)}
+  if(b.dataset.a==='hero'){SITE.hero=SITE.hero||[];const i=SITE.hero.findIndex(h=>h[0]===m.d);if(i>=0)SITE.hero.splice(i,1);else SITE.hero.push([m.d,m.im[0][0]]);mark();list()}
+  if(b.dataset.a==='del'){if(!confirm('هتمسح موديل '+id+' من الموقع. متأكد؟'))return;CAT=CAT.filter(x=>x!==m);SITE.top=(SITE.top||[]).filter(x=>String(x)!==id);SITE.hero=(SITE.hero||[]).filter(h=>h[0]!==m.d);(window.TRASH=window.TRASH||[]).push(m.d);mark();list()}
+  if(b.dataset.a==='edit')editM(m);
+});
+function editM(m){
+  const f=$('pdf');
+  f.innerHTML='<h2>تعديل موديل '+esc(m.id)+'</h2><label>رقم الموديل</label><input type="text" id="e_id" value="'+esc(m.id)+'"><label>الشكل</label><input type="text" id="e_sh" value="'+esc(m.sh)+'"><label>القسم</label><div class="cats">'+CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+((m.g||['rm','hm']).includes(c[0])?'checked':'')+'>'+c[1]+'</label>').join('')+'</div><label>سعر خاص (فاضي = العادي)</label><input type="number" id="e_p" value="'+(m.p||'')+'"><label>الألوان</label><div class="photos">'+m.im.map((x,i)=>'<div class="ph"><img src="'+BASEURL+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""><input type="text" data-i="'+i+'" value="'+esc(x[1])+'"><button type="button" class="btn rd" data-rm="'+i+'" style="padding:6px 10px">مسح</button></div>').join('')+'</div><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
+  const rm=new Set();
+  f.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(m.im.length-rm.size<=1)return alert('لازم تفضل صورة واحدة على الأقل');rm.add(+b.dataset.rm);b.closest('.ph').style.opacity=.3;b.disabled=true});
+  const d=$('pd');d.showModal();
+  d.onclose=()=>{if(d.returnValue!=='ok')return;
+    m.id=$('e_id').value.trim()||m.id;m.sh=$('e_sh').value.trim()||m.sh;
+    m.g=[...f.querySelectorAll('.cats input:checked')].map(x=>x.value);if(!m.g.length)delete m.g;
+    const p=+$('e_p').value;if(p>0)m.p=p;else delete m.p;
+    f.querySelectorAll('.ph input[data-i]').forEach(x=>{m.im[+x.dataset.i][1]=x.value.trim()||m.im[+x.dataset.i][1]});
+    m.im=m.im.filter((x,i)=>!rm.has(i));mark();list()};
+}
+/* إضافة */
+let NEW=[];
+$('nfiles').addEventListener('change',async e=>{
+  for(const f of e.target.files){const url=URL.createObjectURL(f);NEW.push({f,url,c:''})}
+  e.target.value='';drawNew();
+});
+function drawNew(){$('nphotos').innerHTML=NEW.map((x,i)=>'<div class="ph"><img src="'+x.url+'" alt=""><input type="text" data-i="'+i+'" placeholder="اسم اللون" value="'+esc(x.c)+'"><button type="button" class="btn rd" data-x="'+i+'" style="padding:6px 10px">شيل</button></div>').join('');
+  $('nphotos').querySelectorAll('input').forEach(x=>x.oninput=()=>NEW[+x.dataset.i].c=x.value);
+  $('nphotos').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{NEW.splice(+b.dataset.x,1);drawNew()})}
+function loadImg(url){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url})}
+async function toWebp(img,w){
+  const tw=4,th=3;const W=w,H=Math.round(w*th/tw);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#eeeeee';x.fillRect(0,0,W,H);
+  const s=Math.max(W/img.naturalWidth,H/img.naturalHeight);const dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+  x.imageSmoothingQuality='high';x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+  const blob=await new Promise(r=>c.toBlob(r,'image/webp',.84))||await new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+  return b64(await blob.arrayBuffer());
+}
+$('addM').onclick=async()=>{
+  const id=$('nid').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  if(!id)return msg('amsg','اكتب رقم الموديل');
+  if(!NEW.length)return msg('amsg','ضيف صورة واحدة على الأقل');
+  if(NEW.some(x=>!x.c.trim()))return msg('amsg','اكتب اسم اللون لكل صورة');
+  const ex=CAT.find(m=>m.id===id);
+  const slug=ex?ex.d:'m-'+id.replace(/[^0-9a-zA-Z-]/g,'')+'-'+Date.now().toString(36);
+  $('addM').disabled=true;
+  try{
+    const ims=[];
+    for(let i=0;i<NEW.length;i++){
+      msg('amsg','بنرفع صورة '+(i+1)+' من '+NEW.length+'...',true);
+      const img=await loadImg(NEW[i].url);const stem='p'+Date.now().toString(36)+i;
+      await put('img/a/'+slug+'/'+stem+'.webp',await toWebp(img,1400),'صورة موديل '+id);
+      await put('img/a/'+slug+'/'+stem+'_t.webp',await toWebp(img,560),'صورة مصغرة موديل '+id);
+      ims.push([stem,NEW[i].c.trim()]);
+    }
+    if(ex){ex.im=ex.im.concat(ims)}else{
+      const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('rm')&&g.includes('hm')))m.g=g;const p=+$('np').value;if(p>0)m.p=p;
+      CAT.unshift(m);
+    }
+    NEW=[];drawNew();$('nid').value='';$('np').value='';mark();list();
+    msg('amsg','الصور اترفعت. دوس "احفظ وانشر" تحت علشان النظارة تظهر على الموقع.',true);
+  }catch(e){msg('amsg','مشكلة في الرفع: '+e.message)}
+  $('addM').disabled=false;
+};
+/* حفظ */
+$('save').onclick=async()=>{
+  if(!dirty)return gmsg('مفيش تعديلات',true);
+  $('save').disabled=true;gmsg('بنحفظ...',true);
+  try{
+    SITE.price=+$('price').value||SITE.price;SITE.discount=+$('disc').value||0;SITE.discountOn=$('dOn').checked;SITE.bogo=$('bogo').checked;
+    SITE.offers=$('offers').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    SITE.heroTitle=$('ht').value.trim();SITE.heroText=$('hx').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
+    const code=$('wsc').value.trim(),wp=+$('wsp').value;
+    if(code&&wp>0)SITE.ws=await seal({price:wp},code);
+    await put('data/catalog.json',utf8b64(JSON.stringify(CAT)),'تعديل النظارات من لوحة التحكم');
+    await put('data/site.json',utf8b64(JSON.stringify(SITE,null,1)),'تعديل الإعدادات من لوحة التحكم');
+    for(const d of (window.TRASH||[])){try{const fs=await gh('img/a/'+d);for(const f of fs)await del(f.path,f.sha,'مسح صور '+d)}catch(e){}}
+    window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';
+    gmsg('اتحفظ. التعديلات هتظهر على الموقع خلال دقيقة أو اتنين.',true);
+  }catch(e){gmsg('الحفظ ماتمّش: '+e.message+(String(e.message).startsWith('409')?' — حدّث الصفحة وجرّب تاني':''))}
+  $('save').disabled=false;
+};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+authView();
+</script>
+</body>
+</html>
