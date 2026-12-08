@@ -252,7 +252,17 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 dialog.pv{width:min(920px,96vw);max-height:94vh;border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
 dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .pv .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0}
-.pv .big{background:#eeeeee;display:grid;place-items:center;min-height:300px}
+.pv .lft{display:grid;align-content:start;background:var(--soft)}
+.pv .big{position:relative;background:#eeeeee;display:grid;place-items:center;min-height:240px;touch-action:pan-y}
+.pv .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,10,10,.6);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px}
+.pv .nav.nx{left:10px}.pv .nav.pr{right:10px}
+.pv .ctr{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.6);color:#fff;font-size:12.5px;padding:2px 10px;border-radius:999px;direction:ltr}
+.pv .cols{padding:10px 12px 12px;display:grid;gap:8px}
+.pv .sw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pv .sw::-webkit-scrollbar{display:none}
+.pv .sw button{flex:none;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.pv .sw button[aria-current=true]{border-color:var(--gold)}
+.pv .sw img{width:40px;height:30px;object-fit:cover;border-radius:999px;background:#eee}
 .pv .big img{width:100%;height:auto;display:block}
 .pv .side2{padding:22px;display:grid;gap:12px;align-content:start}
 .pv h3{font-size:26px}
@@ -273,7 +283,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .pc{border-radius:14px}.pc .bd{padding:8px 10px 10px}.pc b{font-size:16px}.pc .t{flex-wrap:wrap;gap:0 6px}.pc .mt{font-size:12px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.pc .tag{font-size:11px;top:6px;inset-inline-start:6px}
 .pc .bd{padding:10px 12px 12px}.pc b{font-size:17px}
 }
-@media(max-width:720px){.pv .in{grid-template-columns:minmax(0,1fr)}.pv .thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){.pv .in{grid-template-columns:minmax(0,1fr)}.pv .nav{width:38px;height:38px;font-size:26px}}
 </style>
 <style>
 .shop{background:var(--soft);padding-top:clamp(24px,4vw,56px)}
@@ -374,13 +384,17 @@ dialog.cp::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
   <div class="in">
-    <div class="big"><img id="pvimg" alt=""></div>
+    <div class="lft">
+      <div class="big" id="pvbig"><img id="pvimg" alt="">
+        <button class="nav nx" type="button" id="pvn" aria-label="الصورة اللي بعدها">‹</button><button class="nav pr" type="button" id="pvpv" aria-label="الصورة اللي قبلها">›</button>
+        <span class="ctr" id="pvctr"></span>
+      </div>
+      <div class="cols"><span class="muted">الألوان: <b class="cl" id="pvc"></b></span><div class="sw" id="pvth" role="group" aria-label="اختار اللون"></div></div>
+    </div>
     <div class="side2">
       <h3 id="pvt"></h3>
-      <div><span class="muted">اللون: </span><span class="cl" id="pvc"></span></div>
       <div id="pvp" style="font-size:22px"></div>
       <div class="spec"><b>الخامة: أسيتات (Acetate)</b><ul><li>خامة من ألياف طبيعية، خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
-      <div class="thumbs" id="pvth"></div>
       <a class="btn b-wa" id="pvwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اطلبها على واتساب</a>
       <p class="muted" style="font-size:13px;margin:0">الصور للتوضيح، والألوان ممكن تختلف شوية حسب الشاشة.</p>
     </div>
@@ -710,14 +724,24 @@ function open(id,k){
   $('pvc').textContent=im[1];
   $('pvp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>'+(WS?'<small class="muted" style="font-size:14px;display:block">سعر الجملة</small>':((SITE.discountOn&&SITE.discount>0)||SITE.bogo?'<small style="font-size:14px;display:block;color:var(--gold)">العرض: '+[SITE.discountOn&&SITE.discount>0?'خصم '+num(SITE.discount)+'% على الواحدة':'',SITE.bogo?'اشتري 2 والتالتة هدية':''].filter(Boolean).join(' أو ')+'</small>':''));
   const th=$('pvth');
-  if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'" aria-label="'+esc(x[1])+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async"></button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b)open(id,+b.dataset.k)}}
+  if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async">'+esc(x[1])+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b){open(id,+b.dataset.k);auto()}}}
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
+  const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
+  PV={id,k,n:m.im.length};
   $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent((WS?'(جملة) ':'')+'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)');
   const d=$('pv');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
 }
 window.openModel=(id,f)=>{const m=CAT.find(x=>x.id===id);if(m)open(id,Math.max(0,m.im.findIndex(x=>x[0]===f)))};
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)open(b.dataset.id,0)});
-$('bs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)open(b.dataset.id,0)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b){open(b.dataset.id,0);auto()}});
+$('bs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){open(b.dataset.id,0);auto()}});
+let PV=null,PVT=null;
+const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
+function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
+$('pvn').onclick=()=>{go(1);auto()};$('pvpv').onclick=()=>{go(-1);auto()};
+{let sx=null;const bg=$('pvbig');bg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});bg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);auto()}})}
+$('pv').addEventListener('close',()=>clearInterval(PVT));
+$('pv').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(1);auto()}if(e.key==='ArrowRight'){go(-1);auto()}});
 $('pvx').onclick=()=>$('pv').close();
 $('pv').addEventListener('click',e=>{if(e.target===$('pv'))$('pv').close()});
 /* البحث */

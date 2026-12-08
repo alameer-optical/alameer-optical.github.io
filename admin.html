@@ -95,6 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label for="disc">نسبة الخصم %</label><input id="disc" type="number" min="0" max="90" inputmode="numeric">
       <div class="preview hint" id="dprev"></div>
       <div class="sw"><span>عرض اشتري 2 والتالتة هدية</span><input id="bogo" type="checkbox"></div>
+      <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
     <div class="card">
       <h2>الشريط اللي فوق</h2>
@@ -178,6 +179,28 @@ async function put(path,b64content,message){
   const body={message,content:b64content,branch:BR};if(SHA[path])body.sha=SHA[path];
   const j=await gh(path,{method:'PUT',body:JSON.stringify(body)});SHA[path]=j.content.sha;return j;
 }
+const GAPI='https://api.github.com/repos/'+REPO+'/git/';
+async function git(path,method,body){
+  const r=await fetch(GAPI+path,{method:method||'GET',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
+  return r.json();
+}
+let PENDING=[];
+async function commitAll(files,delPaths,message,progress){
+  for(let attempt=0;attempt<2;attempt++){
+    const ref=await git('ref/heads/'+BR);const head=ref.object.sha;
+    const cm=await git('commits/'+head);
+    const tree=[];
+    for(let i=0;i<files.length;i++){const f=files[i];
+      if(f.b64){if(!f.sha){progress&&progress(i+1,files.length);f.sha=(await git('blobs','POST',{content:f.b64,encoding:'base64'})).sha}tree.push({path:f.path,mode:'100644',type:'blob',sha:f.sha})}
+      else tree.push({path:f.path,mode:'100644',type:'blob',content:f.text});
+    }
+    if(delPaths.length){const all=await git('trees/'+cm.tree.sha+'?recursive=1');const have=new Set(all.tree.map(t=>t.path));delPaths.filter(p=>have.has(p)).forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}))}
+    const nt=await git('trees','POST',{base_tree:cm.tree.sha,tree});
+    const nc=await git('commits','POST',{message,tree:nt.sha,parents:[head]});
+    try{await git('refs/heads/'+BR,'PATCH',{sha:nc.sha});return}catch(e){if(attempt)throw e}
+  }
+}
 async function del(path,sha,message){return gh(path,{method:'DELETE',body:JSON.stringify({message,sha,branch:BR})})}
 /* دخول */
 const LS='amr_admin_v1';
@@ -209,14 +232,14 @@ function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه 
 /* ملء */
 function fill(){
   $('price').value=SITE.price;$('disc').value=SITE.discount;$('dOn').checked=!!SITE.discountOn;$('bogo').checked=!!SITE.bogo;
-  $('offers').value=(SITE.offers||[]).join('\n');$('wsc').value='9298';$('wsp').value='';
+  $('offers').value=(SITE.offers||[]).join('\n');$('slide').value=SITE.slide||30;$('wsc').value='9298';$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
   prev();list();
   unseal(SITE.ws,'9298').then(v=>{$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wsp').placeholder='اكتب الكود الحالي والسعر'});
 }
 function prev(){const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
-['price','disc','dOn','bogo','offers','ht','at','ax','wsp','wsc'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+['price','disc','dOn','bogo','offers','ht','at','ax','wsp','wsc','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
 ['dOn','bogo'].forEach(id=>$(id).addEventListener('change',()=>{mark();prev()}));
 /* قايمة النظارات */
 const BASEURL='img/a/';
@@ -233,7 +256,7 @@ $('mlist').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.m').dataset.id;const m=CAT.find(x=>x.id===id);
   if(b.dataset.a==='top'){SITE.top=(SITE.top||[]).map(String);const i=SITE.top.indexOf(id);if(i>=0)SITE.top.splice(i,1);else{if(SITE.top.length>=10)return gmsg('التوب 10 مليان، شيل واحدة الأول');SITE.top.push(id)}mark();list();gmsg('التوب: '+SITE.top.length+' من 10'+(SITE.top.length<10?' (القسم مش هيظهر غير لما يكمل 10)':''),true)}
   if(b.dataset.a==='hero'){SITE.hero=SITE.hero||[];const i=SITE.hero.findIndex(h=>h[0]===m.d);if(i>=0)SITE.hero.splice(i,1);else SITE.hero.push([m.d,m.im[0][0]]);mark();list()}
-  if(b.dataset.a==='del'){if(!confirm('هتمسح موديل '+id+' من الموقع. متأكد؟'))return;CAT=CAT.filter(x=>x!==m);SITE.top=(SITE.top||[]).filter(x=>String(x)!==id);SITE.hero=(SITE.hero||[]).filter(h=>h[0]!==m.d);(window.TRASH=window.TRASH||[]).push(m.d);mark();list()}
+  if(b.dataset.a==='del'){if(!confirm('هتمسح موديل '+id+' من الموقع. متأكد؟'))return;CAT=CAT.filter(x=>x!==m);SITE.top=(SITE.top||[]).filter(x=>String(x)!==id);SITE.hero=(SITE.hero||[]).filter(h=>h[0]!==m.d);(window.TRASH=window.TRASH||[]).push(...m.im.flatMap(x=>['img/a/'+m.d+'/'+x[0]+'.webp','img/a/'+m.d+'/'+x[0]+'_t.webp']));PENDING=PENDING.filter(f=>!f.path.startsWith('img/a/'+m.d+'/'));mark();list()}
   if(b.dataset.a==='edit')editM(m);
 });
 function editM(m){
@@ -328,19 +351,19 @@ $('addM').onclick=async()=>{
   try{
     const ims=[];
     for(let i=0;i<NEW.length;i++){
-      msg('amsg','بنرفع صورة '+(i+1)+' من '+NEW.length+'...',true);
+      msg('amsg','بنجهّز صورة '+(i+1)+' من '+NEW.length+'...',true);
       const img=await loadImg(NEW[i].url);const stem='p'+Date.now().toString(36)+i;
-      await put('img/a/'+slug+'/'+stem+'.webp',await toWebp(img,1400),'صورة موديل '+id);
-      await put('img/a/'+slug+'/'+stem+'_t.webp',await toWebp(img,560),'صورة مصغرة موديل '+id);
+      PENDING.push({path:'img/a/'+slug+'/'+stem+'.webp',b64:await toWebp(img,1400)},{path:'img/a/'+slug+'/'+stem+'_t.webp',b64:await toWebp(img,560)});
+      (window.PREV=window.PREV||{})[slug+'/'+stem]=NEW[i].url;
       let cl=NEW[i].c.trim();if(!cl){try{cl=detectColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
     }
     if(ex){ex.im=ex.im.concat(ims)}else{
       const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;
       CAT.unshift(m);
     }
-    NEW=[];drawNew();$('nid').value='';$('np').value='';mark();list();
-    msg('amsg','الصور اترفعت. دوس "احفظ وانشر" تحت علشان النظارة تظهر على الموقع.',true);
-  }catch(e){msg('amsg','مشكلة في الرفع: '+e.message)}
+    NEW=[];$('nphotos').innerHTML='';$('nid').value='';$('np').value='';mark();list();
+    msg('amsg','النظارة اتضافت للقايمة. ضيف غيرها لو عاوز، وفي الآخر دوس "احفظ وانشر" مرة واحدة.',true);
+  }catch(e){msg('amsg','مشكلة في تجهيز الصور: '+e.message)}
   $('addM').disabled=false;
 };
 /* حفظ */
@@ -348,17 +371,17 @@ $('save').onclick=async()=>{
   if(!dirty)return gmsg('مفيش تعديلات',true);
   $('save').disabled=true;gmsg('بنحفظ...',true);
   try{
-    SITE.price=+$('price').value||SITE.price;SITE.discount=+$('disc').value||0;SITE.discountOn=$('dOn').checked;SITE.bogo=$('bogo').checked;
+    SITE.price=+$('price').value||SITE.price;SITE.discount=+$('disc').value||0;SITE.discountOn=$('dOn').checked;SITE.bogo=$('bogo').checked;SITE.slide=Math.max(2,+$('slide').value||30);
     SITE.offers=$('offers').value.split('\n').map(s=>s.trim()).filter(Boolean);
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
     const code=$('wsc').value.trim(),wp=+$('wsp').value;
     if(code&&wp>0)SITE.ws=await seal({price:wp},code);
-    await put('data/catalog.json',utf8b64(JSON.stringify(CAT)),'تعديل النظارات من لوحة التحكم');
-    await put('data/site.json',utf8b64(JSON.stringify(SITE,null,1)),'تعديل الإعدادات من لوحة التحكم');
-    for(const d of (window.TRASH||[])){try{const fs=await gh('img/a/'+d);for(const f of fs)await del(f.path,f.sha,'مسح صور '+d)}catch(e){}}
+    const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(SITE,null,1)}]);
+    await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));
+    PENDING=[];
     window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';
-    gmsg('اتحفظ. التعديلات هتظهر على الموقع خلال دقيقة أو اتنين.',true);
-  }catch(e){gmsg('الحفظ ماتمّش: '+e.message+(String(e.message).startsWith('409')?' — حدّث الصفحة وجرّب تاني':''))}
+    gmsg('اتحفظ. التعديلات هتظهر على الموقع خلال دقيقة تقريباً.',true);
+  }catch(e){gmsg('الحفظ ماتمّش: '+e.message+' — جرّب تاني')}
   $('save').disabled=false;
 };
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
