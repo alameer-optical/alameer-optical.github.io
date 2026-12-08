@@ -16,7 +16,7 @@
 <meta property="og:title" content="الأمير للنظارات – باب اللوق، وسط البلد">
 <meta property="og:description" content="نظارات طبية وشمس وعدسات لاصقة في قلب وسط البلد. ابعت مقاسك على واتساب ونجهزلك نظارتك.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Optician","name":"الأمير للنظارات","foundingDate":"1998","alternateName":"Al-Ameer Optics","description":"محل نظارات طبية ونظارات شمس وعدسات لاصقة في باب اللوق، وسط البلد، القاهرة.","telephone":["+201220423089","+201208385664"],"address":{"@type":"PostalAddress","streetAddress":"32 شارع عبد العزيز جاويش، باب اللوق، خلف عمارة استراند","addressLocality":"القاهرة","addressRegion":"القاهرة","addressCountry":"EG"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"23:00"}],"hasMap":"https://maps.google.com/?cid=2201315557793846003","areaServed":"القاهرة","url":"https://paulasaber51-ops.github.io/alameer-website/"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: محل عريق في وسط البلد، فخم وعصري ومرحّب
@@ -43,6 +43,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+#services,#order,#visit,#about,.foot{content-visibility:auto;contain-intrinsic-size:auto 700px}
+.g3 .rig{will-change:transform;animation:rigs 9s ease-in-out infinite alternate}
+@keyframes rigs{0%{transform:rotateX(5deg) rotateY(-34deg)}50%{transform:rotateX(2deg) rotateY(6deg)}100%{transform:rotateX(6deg) rotateY(18deg)}}
+@media (prefers-reduced-motion:reduce){.g3 .rig{animation:none;transform:rotateX(4deg) rotateY(-18deg)}}
 </style>
 </head>
 <body>
@@ -139,7 +144,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .g3 .r3{inset:24%;border-color:rgba(255,255,255,.08)}
 .g3 .scene{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
 .g3 .rig{position:relative;width:100%;aspect-ratio:440/400;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
-.g3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.g3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .g3 .tmp{position:absolute;height:2.1%;width:44%;border-radius:6px;background:linear-gradient(180deg,#fff1c4,#c99a45 55%,#7d5a1e);transform-origin:0 50%;transform:translateY(-50%) rotateY(90deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .g3 .tmp::after{content:"";position:absolute;inset-inline-end:-2%;top:0;width:22%;height:260%;border-radius:0 0 40px 40px;border:inherit;border-bottom:8px solid #1d160a;border-top:0;border-left:0;border-right:0;transform:translateY(-10%)}
 .g3 .pill{position:absolute;bottom:3%;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(236,208,138,.4);backdrop-filter:blur(8px);color:#fff4d6;font-family:"El Messiri",sans-serif;font-weight:700;font-size:18px}
@@ -660,7 +665,7 @@ function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!typ||type
 function card(m,i){
   const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));const p=priceOf(m);
   return '<button class="pc" type="button" data-id="'+esc(m.id)+'"><span class="tag">'+esc(m.sh)+'</span>'+
-   '<span class="ph"><img loading="lazy" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"></span><span class="bd"><b>موديل '+esc(m.id)+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.join('، '))+'</span><span class="prc">'+priceHTML(p)+'</span></span></button>';
+   '<span class="ph"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"></span><span class="bd"><b>موديل '+esc(m.id)+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.join('، '))+'</span><span class="prc">'+priceHTML(p)+'</span></span></button>';
 }
 function render(){
   $('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p class="muted">مفيش نظارات بالبحث ده.</p>';
@@ -700,11 +705,13 @@ $('moreb').onclick=()=>{shown+=STEP;render()};
 function open(id,k){
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
   $('pvt').textContent='موديل '+m.id+' · '+m.sh;
-  $('pvimg').src=BASE+m.d+'/'+im[0]+'.webp';$('pvimg').alt='موديل '+m.id+' '+im[1];
+  const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';pi.alt='موديل '+m.id+' '+im[1];
+  if(pi.dataset.big!==big){pi.dataset.big=big;pi.src=BASE+m.d+'/'+im[0]+'_t.webp';const L=new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};L.src=big}
   $('pvc').textContent=im[1];
   $('pvp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>'+(WS?'<small class="muted" style="font-size:14px;display:block">سعر الجملة</small>':((SITE.discountOn&&SITE.discount>0)||SITE.bogo?'<small style="font-size:14px;display:block;color:var(--gold)">العرض: '+[SITE.discountOn&&SITE.discount>0?'خصم '+num(SITE.discount)+'% على الواحدة':'',SITE.bogo?'اشتري 2 والتالتة هدية':''].filter(Boolean).join(' أو ')+'</small>':''));
-  $('pvth').innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'" aria-current="'+(j===k)+'" aria-label="'+esc(x[1])+'"><img loading="lazy" src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""></button>').join('');
-  $('pvth').querySelectorAll('button').forEach(b=>b.onclick=()=>open(id,+b.dataset.k));
+  const th=$('pvth');
+  if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'" aria-label="'+esc(x[1])+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async"></button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b)open(id,+b.dataset.k)}}
+  th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
   $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent((WS?'(جملة) ':'')+'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)');
   const d=$('pv');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
 }
@@ -809,7 +816,13 @@ function draw(p){
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 let i=0;draw(P[0]);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RUN=true;
+const hero=document.getElementById('home');
+const setRun=v=>{if(v===RUN)return;RUN=v;hero.classList.toggle('paused',!v)};
+try{new IntersectionObserver(es=>setRun(es[0].isIntersecting&&!document.hidden),{threshold:0}).observe(hero)}catch(e){}
+document.addEventListener('visibilitychange',()=>setRun(!document.hidden&&hero.getBoundingClientRect().bottom>0));
 function step(){
+  if(!RUN){setTimeout(step,800);return}
   const a=P[i],j=(i+1)%P.length,b=P[j],t0=performance.now(),D=1100;
   $('nm').textContent=S[j][0];
   const sw={setAttribute(){}};const gl=$('glare');
@@ -817,14 +830,7 @@ function step(){
   requestAnimationFrame(go);
 }
 if(!still)setTimeout(step,1500);
-const rig=$('rig');let px=0,py=0,tx=0,ty2=0;
-addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5)},{passive:true});
-const t0=performance.now();
-const loop=now=>{const t=(now-t0)/1000;tx+=(px-tx)*.06;ty2+=(py-ty2)*.06;
-  const ry=still?-18:(Math.sin(t*.7)*26+tx*30-8),rx=still?4:(Math.sin(t*.5)*4-ty2*14+4);
-  rig.style.setProperty('--ry',ry.toFixed(2)+'deg');rig.style.setProperty('--rx',rx.toFixed(2)+'deg');
-  if(!still)requestAnimationFrame(loop)};
-requestAnimationFrame(loop);
+/* الحركة بقت CSS */
 }
 /* اختبار النظر */
 {
