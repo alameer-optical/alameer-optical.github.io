@@ -128,7 +128,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label for="np">سعر خاص (سيبه فاضي = السعر العادي)</label><input id="np" type="number" min="0" inputmode="numeric">
       <label for="nfiles">الصور (صورة لكل لون)</label><input id="nfiles" type="file" accept="image/*" multiple>
       <div class="photos" id="nphotos"></div>
-      <p class="hint">الصور بتتصغّر لوحدها قبل الرفع. صوّر النظارة على خلفية فاتحة.</p>
+      <p class="hint">دوس على أي صورة تكبر وتكتب لونها. اللون بيتعرف لوحده، ولو سبته فاضي بيتكتب تلقائي. الصور بتتصغّر لوحدها قبل الرفع.</p>
       <p></p><button class="btn dk" id="addM" type="button">ضيف النظارة</button>
       <div id="amsg"></div>
     </div>
@@ -252,11 +252,62 @@ function editM(m){
 /* إضافة */
 let NEW=[];
 $('nfiles').addEventListener('change',async e=>{
-  for(const f of e.target.files){const url=URL.createObjectURL(f);NEW.push({f,url,c:''})}
-  e.target.value='';drawNew();
+  const fs=[...e.target.files];e.target.value='';
+  for(const f of fs){const url=URL.createObjectURL(f);const x={f,url,c:'',auto:true};NEW.push(x);}
+  drawNew();
+  for(const x of NEW.filter(x=>x.auto&&!x.c)){try{x.c=detectColor(await loadImg(x.url))}catch(er){}}
+  drawNew();
 });
-function drawNew(){$('nphotos').innerHTML=NEW.map((x,i)=>'<div class="ph"><img src="'+x.url+'" alt=""><input type="text" data-i="'+i+'" placeholder="اسم اللون" value="'+esc(x.c)+'"><button type="button" class="btn rd" data-x="'+i+'" style="padding:6px 10px">شيل</button></div>').join('');
-  $('nphotos').querySelectorAll('input').forEach(x=>x.oninput=()=>NEW[+x.dataset.i].c=x.value);
+/* اللون بيتعرف لوحده */
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}return[h,s,l]}
+function cname(r,g,b){
+  const[h,s,l]=rgb2hsl(r,g,b);
+  if(l<.22&&s>.30&&h>=8&&h<50)return'بني غامق';
+  if(l<.22&&l>.1&&s>.5&&h>=200&&h<250)return'كحلي';
+  if(l<.15||(l<.22&&s<.3))return'أسود';
+  if(s<.14){if(l<.42)return'رمادي غامق';if(l<.78)return'رمادي';return'أبيض'}
+  if(h>=8&&h<45){if(l<.32)return'بني غامق';if(l<.5)return'بني';return s>.45?'عسلي':'بيج'}
+  if(h>=45&&h<70)return l<.45?'زيتي':(s>.5?'ذهبي':'بيج');
+  if(h>=70&&h<165)return l<.3?'أخضر غامق':'أخضر';
+  if(h>=165&&h<195)return'تركواز';
+  if(h>=195&&h<255){if(s<.3)return l<.4?'أسود':'رمادي';return l<.30?'كحلي':'أزرق'}
+  if(h>=255&&h<300)return'بنفسجي';
+  if(h>=300&&h<345)return'وردي';
+  return l<.32?'نبيتي':'أحمر';
+}
+const NEUTRAL=new Set(['أبيض','رمادي','رمادي غامق']);
+function detectColor(img){
+  const W=200,H=150,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  const sc=Math.max(W/img.naturalWidth,H/img.naturalHeight);x.drawImage(img,(W-img.naturalWidth*sc)/2,(H-img.naturalHeight*sc)/2,img.naturalWidth*sc,img.naturalHeight*sc);
+  const d=x.getImageData(0,0,W,H).data;const px=(i)=>[d[i],d[i+1],d[i+2]];
+  const bd=[];for(let X=0;X<W;X+=4){bd.push(px((2*W+X)*4));bd.push(px(((H-3)*W+X)*4))}for(let Y=0;Y<H;Y+=4){bd.push(px((Y*W+2)*4));bd.push(px((Y*W+W-3)*4))}
+  const med=k=>bd.map(p=>p[k]).sort((a,b)=>a-b)[bd.length>>1];const bg=[med(0),med(1),med(2)];const bgl=(bg[0]+bg[1]+bg[2])/765;
+  const cnt={};let n=0,light=0;
+  for(let Y=4;Y<H-4;Y++)for(let X=4;X<W-4;X++){const i=(Y*W+X)*4;const r=d[i],g=d[i+1],b=d[i+2];
+    const dist=Math.abs(r-bg[0])+Math.abs(g-bg[1])+Math.abs(b-bg[2]);if(dist<75)continue;
+    const[,s2,l]=rgb2hsl(r,g,b);
+    if(s2<.16&&l>.45){light++;continue}
+    const nm=cname(r,g,b);cnt[nm]=(cnt[nm]||0)+1;n++}
+  if(n<W*H*.01)return light>W*H*.02?'شفاف':'شفاف';
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v/n]);
+  const has=k=>(top.find(t=>t[0]===k)||[0,0])[1];
+  const brown=has('بني')+has('عسلي')+has('بيج');
+  if(brown>.08&&(has('أسود')+has('بني غامق'))>.2&&has('بني غامق')+brown>.22)return'هافانا';
+  const a=top[0][0];
+  const b=top.find((t,i)=>i>0&&t[1]>(NEUTRAL.has(t[0])?.35:.15)&&t[0].split(' ')[0]!==a.split(' ')[0]&&!(a==='أسود'&&t[0]==='رمادي غامق'));
+  let out=b?a+' × '+b[0]:a;
+  return out;
+}
+/* تكبير الصورة */
+function zoom(i){
+  const x=NEW[i];const f=$('pdf');
+  f.innerHTML='<img src="'+x.url+'" alt="" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:#eee;touch-action:pinch-zoom"><label for="z_c">اللون'+(x.auto?' <small class="hint" style="display:inline">(اقتراح تلقائي، عدّله لو مش مظبوط)</small>':'')+'</label><input type="text" id="z_c" value="'+esc(x.c)+'" placeholder="سيبه فاضي وهيتعرف لوحده"><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
+  const d=$('pd');d.showModal();
+  d.onclose=()=>{if(d.returnValue==='ok'){const v=$('z_c').value.trim();if(v!==x.c){x.c=v;x.auto=false}drawNew()}};
+}
+function drawNew(){$('nphotos').innerHTML=NEW.map((x,i)=>'<div class="ph"><img src="'+x.url+'" alt="" data-z="'+i+'" style="cursor:zoom-in"><input type="text" data-i="'+i+'" placeholder="'+(x.auto&&!x.c?'بنتعرّف على اللون...':'اللون (اختياري)')+'" value="'+esc(x.c)+'"><button type="button" class="btn rd" data-x="'+i+'" style="padding:6px 10px">شيل</button></div>').join('');
+  $('nphotos').querySelectorAll('input').forEach(x=>x.oninput=()=>{const o=NEW[+x.dataset.i];o.c=x.value;o.auto=false});
+  $('nphotos').querySelectorAll('[data-z]').forEach(im=>im.onclick=()=>zoom(+im.dataset.z));
   $('nphotos').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{NEW.splice(+b.dataset.x,1);drawNew()})}
 function loadImg(url){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url})}
 async function toWebp(img,w){
@@ -271,7 +322,6 @@ $('addM').onclick=async()=>{
   const id=$('nid').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
   if(!id)return msg('amsg','اكتب رقم الموديل');
   if(!NEW.length)return msg('amsg','ضيف صورة واحدة على الأقل');
-  if(NEW.some(x=>!x.c.trim()))return msg('amsg','اكتب اسم اللون لكل صورة');
   const ex=CAT.find(m=>m.id===id);
   const slug=ex?ex.d:'m-'+id.replace(/[^0-9a-zA-Z-]/g,'')+'-'+Date.now().toString(36);
   $('addM').disabled=true;
@@ -282,7 +332,7 @@ $('addM').onclick=async()=>{
       const img=await loadImg(NEW[i].url);const stem='p'+Date.now().toString(36)+i;
       await put('img/a/'+slug+'/'+stem+'.webp',await toWebp(img,1400),'صورة موديل '+id);
       await put('img/a/'+slug+'/'+stem+'_t.webp',await toWebp(img,560),'صورة مصغرة موديل '+id);
-      ims.push([stem,NEW[i].c.trim()]);
+      let cl=NEW[i].c.trim();if(!cl){try{cl=detectColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
     }
     if(ex){ex.im=ex.im.concat(ims)}else{
       const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;
