@@ -151,6 +151,12 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
         <a class="btn b-wa" href="https://wa.me/201220423089" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>كلّمنا واتساب</a>
         <button class="btn b-blk" type="button" data-pick>اختار نظارتك</button>
       </div>
+      <nav class="minis" aria-label="اختصارات">
+  <a class="chip-p" href="#shop"><i><svg viewBox="0 0 24 24"><rect x="2" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></i><b>الفريمات</b></a>
+  <button class="chip-p" type="button" id="lensb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><b>العدسات</b></button>
+  <a class="chip-p" href="https://wa.me/201208385664" target="_blank" rel="noopener"><i><svg><use href="#wa"/></svg></i><b>واتساب</b></a>
+  <a class="chip-p" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D8%B1+%D9%84%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%D8%8C+32+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2+%D8%AC%D8%A7%D9%88%D9%8A%D8%B4%D8%8C+%D8%A8%D8%A7%D8%A8+%D8%A7%D9%84%D9%84%D9%88%D9%82%D8%8C+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener"><i><svg><use href="#pin"/></svg></i><b>اللوكيشن</b></a>
+      </nav>
     </div>
 <script>document.querySelectorAll("img[data-logo]").forEach(i=>i.src=window.__logo)</script>
     <div class="stage g3" id="g3" aria-hidden="true">
@@ -180,24 +186,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </section>
 
 <style>
-.perks{padding-block:8px clamp(32px,4vw,56px)}
-.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.perk{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:inherit;font:inherit;text-align:start;cursor:pointer;width:100%;transition:transform .2s,border-color .2s,box-shadow .2s}
-.perk:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.08)}
-.perk::after{content:"←";margin-inline-start:auto;color:var(--blue);font-weight:700}
-.perk i{flex:none;width:50px;height:50px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
-.perk svg{width:26px;height:26px}
-.perk b{display:block;font-size:17px}
-.perk span{font-size:14px;color:var(--mute);line-height:1.5}
-@media(max-width:960px){.perks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.perks .wrap{grid-template-columns:minmax(0,1fr)}}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,76px));gap:10px;margin-top:20px}
+.chip-p{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:none;border:0;color:rgba(255,255,255,.82);text-decoration:none;font:inherit;font-size:12.5px;cursor:pointer}
+.chip-p i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,.55);background:rgba(255,255,255,.04);color:var(--gold2,#e6c46a);display:grid;place-items:center;transition:background .2s,transform .2s}
+.chip-p:hover i{background:rgba(212,175,55,.16);transform:translateY(-2px)}
+.chip-p svg{width:20px;height:20px}
+.chip-p b{font-weight:500;white-space:nowrap}
+@media(max-width:520px){.minis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chip-p i{width:40px;height:40px}}
 </style>
-<section class="band perks"><div class="wrap">
-  <a class="perk" href="#shop"><i><svg viewBox="0 0 24 24"><rect x="2" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="9" width="8" height="7" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11q2-2 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></i><div><b>فريمات لكل الأذواق</b><span>رجالي، حريمي وأطفال</span></div></a>
-  <button class="perk" type="button" id="lensb"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><div><b>عدسات على مقاسك</b><span>نركّبها على النظارة اللي تختارها</span></div></button>
-  <a class="perk" href="https://wa.me/201208385664" target="_blank" rel="noopener"><i><svg><use href="#wa"/></svg></i><div><b>اطلب بالواتساب</b><span>ابعت مقاسك ونرد عليك</span></div></a>
-  <a class="perk" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D8%B1+%D9%84%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%D8%8C+32+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2+%D8%AC%D8%A7%D9%88%D9%8A%D8%B4%D8%8C+%D8%A8%D8%A7%D8%A8+%D8%A7%D9%84%D9%84%D9%88%D9%82%D8%8C+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener"><i><svg><use href="#pin"/></svg></i><div><b>في قلب وسط البلد</b><span>باب اللوق، خلف عمارة استراند</span></div></a>
-</div></section>
 
 <style>
 .side{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;background:var(--navy);color:#fff;text-decoration:none;font-family:"El Messiri",sans-serif;font-weight:700;font-size:20px;padding:14px 20px 14px 16px;border-radius:0 18px 18px 0;box-shadow:0 10px 28px rgba(0,0,0,.35);min-height:48px;display:flex;align-items:center;border:1px solid rgba(255,255,255,.15);border-left:0;transition:padding .2s,background .2s}
