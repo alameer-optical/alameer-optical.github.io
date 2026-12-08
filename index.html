@@ -633,7 +633,8 @@ dialog.tpk::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div><h3>المواعيد</h3><p>فاتحين كل الأيام<br>الحد إجازة</p></div>
     <div><h3>تواصل معانا</h3><div class="flinks"><a href="https://wa.me/201220423089" target="_blank" rel="noopener" dir="ltr" style="text-align:right">0122 042 3089</a><a href="https://wa.me/201208385664" target="_blank" rel="noopener" dir="ltr" style="text-align:right">0120 838 5664</a></div></div>
   </div>
-  <div class="copy">© الأمير للنظارات</div>
+  <div class="copy" id="cpy" style="user-select:none">© الأمير للنظارات</div>
+  <script>{let n=0,t;document.getElementById("cpy").addEventListener("click",()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;location.href="admin.html"}})}</script>
   <script>document.querySelectorAll("img[data-logo]:not([src])").forEach(i=>i.src=window.__logo)</script>
 </div></footer>
 
