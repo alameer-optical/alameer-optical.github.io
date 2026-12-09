@@ -43,6 +43,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
+s{text-decoration:none!important;position:relative;display:inline-block;padding:0 2px}
+s::after{content:"";position:absolute;left:-1px;right:-1px;top:52%;border-top:1.5px solid #d32f2f;transform:rotate(-14deg);pointer-events:none}
 .paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
 #services,#order,#visit,#about,.foot{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .g3 .rig{will-change:transform;animation:rigs 9s ease-in-out infinite alternate}
@@ -363,12 +365,32 @@ dialog.cp::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .empty b{font-family:"El Messiri",sans-serif;font-size:22px;display:block;margin-bottom:6px}
 @media(max-width:420px){.cpg{grid-template-columns:minmax(0,1fr)}}
 </style>
-<dialog class="cp" id="ld" aria-label="أنواع العدسات">
-  <button class="x2" type="button" id="ldx" aria-label="إغلاق">×</button>
-  <h3>أنواع العدسات</h3>
-  <p>اختار نوع العدسة اللي محتاجها، ونركّبها على مقاسك.</p>
-  <div class="lns" id="lns"></div>
+<dialog class="lz" id="ld" aria-labelledby="ldt">
+  <div class="lzh"><h3 id="ldt">العدسات وأسعارها</h3><button class="x2" type="button" id="ldx" aria-label="إغلاق">×</button></div>
+  <div class="lzt" id="lzt" role="tablist"></div>
+  <div class="lzb" id="lzb"></div>
+  <div class="lzf"><p id="lzr"></p><a class="btn b-wa" id="lzwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span id="lzo"></span></a></div>
 </dialog>
+<style>
+dialog.lz{width:min(560px,96vw);max-height:92vh;border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);display:none;flex-direction:column}
+dialog.lz[open]{display:flex}
+dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.lzh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px}
+.lzh h3{margin:0;font-size:22px}
+.lzt{display:flex;gap:6px;padding:6px 18px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.lzt button{flex:none;font:inherit;font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.lzt button[aria-selected=true]{background:#0b0b0a;color:var(--gold2);border-color:#0b0b0a}
+.lzb{overflow:auto;padding:12px 18px;flex:1}
+.lzb h4{margin:0;font-size:18px}.lzb .d{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.lzi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-bottom:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);text-decoration:none;color:inherit}
+.lzi:hover{border-color:var(--gold)}
+.lzi b{font-size:15.5px;font-weight:700}
+.lzi span{white-space:nowrap;font-weight:800;font-size:17px;color:var(--gold)}
+.lzn{font-size:14px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:12px;padding:10px 12px;margin:4px 0 0}
+.lzf{padding:10px 18px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.lzf p{margin:0;font-size:13.5px;color:var(--mute)}
+.lzf .btn{min-height:46px;font-size:15px}
+</style>
 <style>
 .lns{display:grid;gap:10px}
 .lns a{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--soft);text-decoration:none;color:inherit}
@@ -901,6 +923,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   $('abt').textContent=s.aboutTitle||'';$('abp').textContent=s.about||'';
   
   renderTabs();renderShapes();rerender();
+  if(window.__lenses)window.__lenses(s.lenses);
   try{const t=sessionStorage.getItem('amr_tc');if(t)tryWS(t,true)}catch(e){}
   if(location.hash==='#traders')openWS();
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
@@ -1100,17 +1123,21 @@ home();
 
 
 {
-const L=[['عدسات عادية (بيضا)','للنظر العادي، واضحة وخفيفة.','radial-gradient(circle at 35% 35%,#fff,#cfd8e3)'],
-['بلو كت (حماية من الشاشات)','بتقلّل الضوء الأزرق من الموبايل والكمبيوتر، ومريحة للعين في الشغل الطويل.','radial-gradient(circle at 35% 35%,#e9f3ff,#7fb0ff)'],
-['فوتوجراي (بتغمق في الشمس)','شفافة جوه البيت، وبتغمق لوحدها في الشمس. نظارة نظر وشمس في نفس الوقت.','radial-gradient(circle at 35% 35%,#d9d9d9,#4d4d4d)'],
-['عدسات رفيعة (High Index)','للمقاسات العالية، بتخلي العدسة أرفع وأخف وشكلها أشيك.','radial-gradient(circle at 35% 35%,#fff,#b9c7ff)'],
-['ملتي فوكال (للبعيد والقريب)','عدسة واحدة للبعيد والقريب والكمبيوتر من غير ما تغيّر النظارة.','linear-gradient(180deg,#e8f0ff 0 45%,#c8d6f5 45% 70%,#a9bde8 70%)'],
-['عدسات ملونة للشمس','بدرجات ألوان مختلفة، وينفع تتعمل على مقاسك.','radial-gradient(circle at 35% 35%,#f3d9a0,#7a5c1c)']];
-const el=document.getElementById('lns');
-el.innerHTML=L.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/201208385664?text='+encodeURIComponent('عاوز أسأل على '+x[0])+'"><i><span style="background:'+x[2]+'"></span></i><span><b>'+x[0]+'</b><small>'+x[1]+'</small><em>اسأل على السعر ←</em></span></a>').join('');
-const d=document.getElementById('ld');
-(document.getElementById('lensb')||{addEventListener(){}}).addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
-document.getElementById('ldx').onclick=()=>d.close();
+/* العدسات */
+const d=document.getElementById('ld'),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WAL=t=>'https://wa.me/201208385664?text='+encodeURIComponent(t);
+let LZ=null,cur=0;
+function tab(i){cur=i;const g=LZ.groups;
+  $('lzt').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  if(i<g.length){const G=g[i];$('lzb').innerHTML='<h4>'+esc(G.title||G.name)+'</h4><p class="d">'+esc(G.desc||'')+'</p>'+G.items.map(x=>'<a class="lzi" target="_blank" rel="noopener" href="'+WAL('عاوز أسأل على عدسات '+(G.title||G.name)+' – '+x[0]+' ('+x[1]+' ج)')+'"><b>'+esc(x[0])+'</b><span>'+Number(x[1]).toLocaleString('en-US')+' ج</span></a>').join('')+(G.note?'<p class="lzn">'+esc(G.note)+'</p>':'')}
+  else $('lzb').innerHTML='<h4>أنواع تانية</h4><p class="d">بنعمل كمان الأنواع دي، اسألنا على السعر حسب مقاسك.</p>'+(LZ.others||[]).map(x=>'<a class="lzi" target="_blank" rel="noopener" href="'+WAL('عاوز أسأل على '+x)+'"><b>'+esc(x)+'</b><span>اسأل</span></a>').join('');
+}
+window.__lenses=v=>{LZ=v;if(!v)return;
+  $('lzt').innerHTML=v.groups.map((g,i)=>'<button type="button" role="tab" data-i="'+i+'">'+esc(g.name)+'</button>').join('')+((v.others||[]).length?'<button type="button" role="tab" data-i="'+v.groups.length+'">أنواع تانية</button>':'');
+  $('lzt').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i)};
+  $('lzr').textContent=v.range||'';$('lzo').textContent=v.over||'اسألنا على واتساب';$('lzwa').href=WAL('مقاسي أعلى من 6، عاوز أسأل على العدسات');tab(0)};
+$('ldx').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 

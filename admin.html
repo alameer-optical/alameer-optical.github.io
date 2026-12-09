@@ -84,6 +84,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <button type="button" data-t="t1" aria-pressed="true">الأسعار والعروض</button>
     <button type="button" data-t="t2" aria-pressed="false">النظارات</button>
     <button type="button" data-t="t3" aria-pressed="false">إضافة نظارة</button>
+    <button type="button" data-t="t5" aria-pressed="false">العدسات</button>
     <button type="button" data-t="t4" aria-pressed="false">الكلام</button>
   </div>
 
@@ -137,6 +138,17 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <p></p><button class="btn dk" id="addM" type="button">ضيف النظارة</button>
       <div id="amsg"></div>
     </div>
+  </section>
+
+  <section id="t5" hidden>
+    <div class="card">
+      <h2>العدسات وأسعارها</h2>
+      <p class="hint">عدّل الاسم أو السعر، أو ضيف وامسح أنواع. التغيير بيظهر في صفحة العدسات بعد "احفظ وانشر".</p>
+      <label for="lzRange">ملاحظة المقاسات</label><textarea id="lzRange" style="min-height:60px"></textarea>
+      <label for="lzOver">زرار المقاسات الأعلى</label><input id="lzOver" type="text">
+    </div>
+    <div id="lzGroups"></div>
+    <div class="card"><h2>أنواع تانية (بيكتب جنبها "اسأل")</h2><label for="lzOthers">كل سطر = نوع</label><textarea id="lzOthers"></textarea></div>
   </section>
 
   <section id="t4" hidden>
@@ -240,7 +252,7 @@ function fill(){
   $('price').value=SITE.price;$('slide').value=SITE.slide||30;$('wsc').value='9298';$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
-  prev();list();
+  prev();list();lzDraw();
   unseal(SITE.ws,'9298').then(v=>{WSD=v;WSD.per=WSD.per||{};$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wshint').textContent='اكتب كود التجار الحالي علشان تقدر تعدّل أسعار الجملة.';$('wsc').oninput=async()=>{try{WSD=await unseal(SITE.ws,$('wsc').value.trim());WSD.per=WSD.per||{};$('wsp').value=WSD.price;$('wshint').textContent='الكود صح ✓'}catch(e){}}});
 }
 let WSD=null;
@@ -376,12 +388,28 @@ $('addM').onclick=async()=>{
   }catch(e){msg('amsg','مشكلة في تجهيز الصور: '+e.message)}
   $('addM').disabled=false;
 };
+/* العدسات */
+function lzDraw(){const L=SITE.lenses||(SITE.lenses={range:'',over:'',groups:[],others:[]});
+  $('lzRange').value=L.range||'';$('lzOver').value=L.over||'';$('lzOthers').value=(L.others||[]).join('\n');
+  $('lzGroups').innerHTML=L.groups.map((g,gi)=>'<div class="card" data-g="'+gi+'"><h2>'+esc(g.name)+'</h2><div class="row"><div><label>اسم التاب</label><input type="text" data-f="name" value="'+esc(g.name)+'"></div><div><label>العنوان</label><input type="text" data-f="title" value="'+esc(g.title||'')+'"></div></div><label>وصف قصير</label><input type="text" data-f="desc" value="'+esc(g.desc||'')+'">'+
+   '<label>الأنواع والأسعار</label>'+g.items.map((x,ii)=>'<div class="row" style="grid-template-columns:1fr 110px 44px;margin-bottom:6px"><input type="text" data-ii="'+ii+'" data-c="0" value="'+esc(x[0])+'"><input type="number" inputmode="numeric" data-ii="'+ii+'" data-c="1" value="'+x[1]+'"><button type="button" class="btn rd" data-rm="'+ii+'" style="padding:4px" aria-label="مسح">×</button></div>').join('')+
+   '<button type="button" class="btn ln" data-add style="padding:6px 14px;font-size:13px">+ ضيف نوع</button><label>ملاحظة تحت الأنواع (اختياري)</label><input type="text" data-f="note" value="'+esc(g.note||'')+'"></div>').join('');
+}
+function lzRead(){const L=SITE.lenses;L.range=$('lzRange').value.trim();L.over=$('lzOver').value.trim();L.others=$('lzOthers').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  $('lzGroups').querySelectorAll('[data-g]').forEach(c=>{const g=L.groups[+c.dataset.g];c.querySelectorAll('[data-f]').forEach(i=>g[i.dataset.f]=i.value.trim());
+    c.querySelectorAll('[data-ii]').forEach(i=>{const it=g.items[+i.dataset.ii];if(i.dataset.c==='0')it[0]=i.value.trim();else it[1]=+i.value||0});g.items=g.items.filter(x=>x[0])})}
+$('lzGroups').addEventListener('input',()=>{mark()});
+$('lzGroups').addEventListener('click',e=>{const c=e.target.closest('[data-g]');if(!c)return;const g=SITE.lenses.groups[+c.dataset.g];
+  if(e.target.closest('[data-add]')){lzRead();g.items.push(['',0]);lzDraw();mark()}
+  const r=e.target.closest('[data-rm]');if(r){lzRead();g.items.splice(+r.dataset.rm,1);lzDraw();mark()}});
+['lzRange','lzOver','lzOthers'].forEach(id=>$(id).addEventListener('input',mark));
 /* حفظ */
 $('save').onclick=async()=>{
   if(!dirty)return gmsg('مفيش تعديلات',true);
   $('save').disabled=true;gmsg('بنحفظ...',true);
   try{
     SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim(),pct:Math.min(90,Math.max(0,+$('pPct').value||0))};delete SITE.discount;delete SITE.discountOn;delete SITE.bogo;delete SITE.offers;
+    lzRead();
     SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
     const code=$('wsc').value.trim(),wp=+$('wsp').value;
