@@ -315,7 +315,9 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .prc{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:2px}
 .prc .now{font-weight:800;font-size:17px;color:var(--ink)}
 .prc s{color:var(--mute);font-size:13.5px;font-weight:600;text-decoration-thickness:2px;text-decoration-color:#d32f2f;line-height:1.2}
-.prc s+.now{color:#d32f2f}
+.prc s+.now{color:#d32f2f;font-size:21px;line-height:1.15}
+.prc .save{font-size:12.5px;font-weight:800;color:#2e7d32;background:rgba(46,125,50,.1);border-radius:999px;padding:1px 8px;margin-top:3px}
+@media(max-width:700px){.prc s+.now{font-size:19px}.prc .save{font-size:11.5px}}
 .prc s span{color:var(--mute)}
 .pc .tag{position:absolute;z-index:2;top:8px;inset-inline-start:8px;background:#0b0b0a;color:var(--gold2);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
 .pc .off{position:absolute;z-index:2;top:8px;inset-inline-end:8px;background:#d32f2f;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
@@ -750,7 +752,7 @@ function priceOf(m){
   const P=SITE.promo||{};if(P.on&&+P.pct>0&&m.off)return{now:Math.round(base(m)*(1-P.pct/100)/5)*5,old:base(m),pct:+P.pct};
   return{now:base(m),old:null};
 }
-const priceHTML=p=>(p.old?'<s>'+num(p.old)+' ج</s>':'')+'<span class="now">'+num(p.now)+' ج</span>';
+const priceHTML=p=>(p.old?'<s>'+num(p.old)+' ج</s>':'')+'<span class="now">'+num(p.now)+' ج</span>'+(p.old&&p.old>p.now?'<span class="save">وفّرت '+num(p.old-p.now)+' ج</span>':'');
 const thumb=(m,k)=>BASE+m.d+'/'+m.im[k||0][0]+'_t.webp';
 function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!typ||typeOf(m)===typ)&&(!shape||m.sh===shape)&&(!q||m.id.includes(q)||m.im.some(x=>x[1].includes(q))))}
 function card(m,i){
