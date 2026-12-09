@@ -348,14 +348,15 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 </div></section>
 <script>try{if(/^#ws=/.test(location.hash)||sessionStorage.getItem('amr_link'))document.body.classList.add('wsmode','wslink')}catch(e){}</script>
 <section class="band wsv" id="wsv" hidden><div class="wrap">
-  <div class="wsh"><div><small>قسم التجار</small><h2 id="wst">اختار القسم</h2></div><button type="button" id="wsout2">خروج</button></div>
+  <div class="wsh"><button type="button" id="wsbk" class="wsbk" aria-label="رجوع">‹ رجوع</button><div class="wsht"><small>قسم التجار</small><h2 id="wst">اختار القسم</h2></div><button type="button" id="wsout2">اخرج للقطاعي</button></div>
+  <div class="wchips" id="wsch"></div>
   <nav class="crumb" id="wscr" aria-label="المسار"></nav>
   <div class="fold" id="wsf2"></div>
   <div class="wgrid" id="wsg"></div>
   <p class="wsask"><svg><use href="#wa"/></svg><span>لو عايز تسأل على السعر <a id="wsaw" href="https://wa.me/201208385664?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">ابعت واتساب</a></span></p>
 </div></section>
 <style>
-body.wslink #wsout2,body.wslink #wsbar,body.wslink .hnav,body.wslink #mnu{display:none!important}
+body.wslink #wsbar,body.wslink .hnav,body.wslink #mnu{display:none!important}
 body.wsmode .side,body.wsmode .efab,body.wsmode .spec{display:none!important}
 body.wsmode .hero,body.wsmode .trust,body.wsmode #best,body.wsmode #shop,body.wsmode #services,body.wsmode #order,body.wsmode #visit,body.wsmode #about,body.wsmode .offer,body.wsmode .test{display:none!important}
 .wsv .wrap{padding-inline:16px}
@@ -397,6 +398,14 @@ body.wsmode .hero,body.wsmode .trust,body.wsmode #best,body.wsmode #shop,body.ws
 .orb.l i{border-color:#fff;box-shadow:0 0 0 1.5px #c79a3b,0 6px 16px rgba(0,0,0,.18)}.orb.l i.e{background:#efe9dc;box-shadow:0 0 0 1px #ddd3bf}
 .tpkb .orb{margin-bottom:6px}
 .dl{display:flex;align-items:center;gap:12px}.orb.s{width:78px;height:40px;flex:none}.orb.s i{width:36px;height:36px;inset-inline-start:calc(var(--i)*14px);top:calc(var(--i)%2*4px);border-width:1.5px}
+.wsh .wsht{flex:1}.wsbk{white-space:nowrap}
+.wsh button[hidden]{display:none}
+.wchips{display:flex;flex-direction:column;gap:8px;margin-top:12px;position:sticky;top:70px;z-index:5;background:rgba(7,8,11,.82);backdrop-filter:blur(12px);border-radius:16px;padding:4px 0}
+.wchips:empty{display:none}
+.wrow{display:flex;align-items:center;gap:8px}.wrow>span{flex:none;font-size:12.5px;color:#8f96a3;font-weight:700;min-width:38px}
+.wrow>div{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}.wrow>div::-webkit-scrollbar{display:none}
+.wrow button{flex:none;font:inherit;font-weight:700;font-size:14px;color:#e9e6df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;cursor:pointer}
+.wrow button[aria-pressed=true]{background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;border-color:transparent;box-shadow:0 4px 14px rgba(199,154,59,.35)}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative}
@@ -921,14 +930,16 @@ async function unlock(code){
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.i)},key,b64(V.d))));
 }
 const wsd=$('wsd');
-function setWS(v){WS=v;$('wsbar').classList.toggle('on',!!v);document.body.classList.toggle('wsmode',!!v);$('wsv').hidden=!v;rerender();if(v){WSP={};wsDraw()}}
+function setWS(v){WS=v;$('wsbar').classList.toggle('on',!!v);document.body.classList.toggle('wsmode',!!v);$('wsv').hidden=!v;rerender();if(v){WSP={};try{history.replaceState({ws:{}},'')}catch(e){}wsDraw()}}
 let WSP={};
 const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price):0;
+const inTyp=()=>CAT.filter(m=>!WSP.t||typeOf(m)===WSP.t);
 const wsList=()=>CAT.filter(m=>(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||isNew(m))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 const TN={o:'طبي (نظر)',s:'شمس'},GN={m:'رجالي',w:'حريمي',k:'أطفال',y:'شبابي'};
 function wsDraw(){
   const f=$('wsf2'),g=$('wsg'),cr=$('wscr');
-  const lab=WSP.n?'جديد':WSP.mt?MATS.find(x=>x[0]===WSP.mt)[1]:WSP.g?GN[WSP.g]:WSP.pr?'فئة '+num(WSP.pr)+' ج':WSP.all?'الكل':'';
+  const parts=[WSP.n&&'جديد',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
+  $('wsbk').hidden=!WSP.t;$('wsout2').hidden=!!WSP.t;$('wsch').innerHTML='';
   const crumbs=[['','الأقسام']];if(WSP.t)crumbs.push(['t',TN[WSP.t]]);if(lab)crumbs.push(['x',lab]);
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
   cr.hidden=!WSP.t;f.innerHTML='';g.innerHTML='';
@@ -947,15 +958,28 @@ function wsDraw(){
     h+='<h3>أو</h3>'+fb('wall','1','كل ال'+TN[WSP.t].split(' ')[0],inT);
     f.innerHTML=h;return}
   const L=wsList();$('wst').textContent=lab+' · '+L.length+' موديل';
+  {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
+   const row=(k,title,opts)=>{const vis=opts.filter(o=>!o[0]||cnt2(k,o[0])||WSP[k]===o[0]);if(vis.length<2)return '';return '<div class="wrow"><span>'+title+'</span><div>'+vis.map(o=>'<button type="button" data-ck="'+k+'" data-cv="'+esc(o[0])+'" aria-pressed="'+(String(WSP[k]||'')===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div></div>'};
+   let h='';
+   if(WSP.t==='o')h+=row('mt','البند',[['','الكل']].concat(MATS.map(x=>[x[0],x[1]])));
+   h+=row('g','النوع',[['','الكل'],['m','رجالي'],['w','حريمي'],['k','أطفال']]);
+   const prs=[...new Set(T.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);if(prs.length>1)h+=row('pr','السعر',[['','الكل']].concat(prs.map(p=>[p,num(p)+' ج'])));
+   if(T.some(isNew))h+=row('n','',[['','كل الموديلات'],[1,'الجديد بس']]);
+   $('wsch').innerHTML=h;}
   g.innerHTML=L.map(m=>'<button type="button" data-id="'+esc(m.id)+'">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b><small>'+m.im.length+' ألوان</small></button>').join('')||'<p class="wsno">مفيش موديلات هنا لسه.</p>';
 }
+function wsGo(n){WSP=n;try{history.pushState({ws:WSP},'')}catch(e){}wsDraw();$('wsv').scrollIntoView({behavior:'smooth'})}
 $('wsv').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.wt){WSP={t:d.wt}}else if(d.wm){WSP={t:WSP.t,mt:d.wm}}else if(d.wg){WSP={t:WSP.t,g:d.wg}}else if(d.wp){WSP={t:WSP.t,pr:+d.wp}}else if(d.wall){WSP={t:WSP.t,all:1}}else if(d.wn){WSP={t:WSP.t,n:1}}
-  else if(d.lv!==undefined){WSP=d.lv===''?{}:{t:WSP.t}}
-  else if(d.id){open(d.id,0);auto();return}else return;
-  wsDraw();$('wsv').scrollIntoView({behavior:'smooth'});
+  if(b.id==='wsbk'){history.back();return}
+  if(b.id==='wsout2')return;
+  if(d.ck){const n=Object.assign({},WSP);let v=d.cv;if(d.ck==='pr'||d.ck==='n')v=+v||0;if(v)n[d.ck]=v;else delete n[d.ck];if(!n.mt&&!n.g&&!n.pr&&!n.n)n.all=1;else delete n.all;wsGo(n);return}
+  if(d.wt)wsGo({t:d.wt});else if(d.wm)wsGo({t:WSP.t,mt:d.wm});else if(d.wg)wsGo({t:WSP.t,g:d.wg});else if(d.wp)wsGo({t:WSP.t,pr:+d.wp});else if(d.wall)wsGo({t:WSP.t,all:1});else if(d.wn)wsGo({t:WSP.t,n:1});
+  else if(d.lv!==undefined)wsGo(d.lv===''?{}:{t:WSP.t});
+  else if(d.id){open(d.id,0);auto();try{history.pushState({ws:WSP,pv:1},'')}catch(x){}}
 });
+addEventListener('popstate',e=>{if(!WS)return;const st=e.state||{};const pv=$('pv');if(pv.open){pv._pop=1;pv.close()}if(st.pv)return;WSP=st.ws||{};wsDraw()});
+$('pv').addEventListener('close',()=>{const pv=$('pv');if(pv._pop){pv._pop=0;return}if(WS&&history.state&&history.state.pv)history.back()});
 async function tryWS(code,silent){
   if(!code.trim()){if(!silent)$('wserr').textContent='اكتب الكود الأول';return}
   $('wsgo').disabled=true;if(!silent)$('wserr').textContent='بنتأكد من الكود...';
@@ -967,7 +991,7 @@ const openWS=e=>{if(e)e.preventDefault();if(WS){WSP={};wsDraw();window.scrollTo(
 document.querySelectorAll('.side,[data-ws]').forEach(a=>a.addEventListener('click',openWS));
 $('wsx').onclick=()=>wsd.close();
 $('wsf').addEventListener('submit',e=>{e.preventDefault();tryWS($('wsc').value)});
-$('wsout2').onclick=()=>$('wsout').click();
+$('wsout2').onclick=()=>{try{sessionStorage.removeItem('amr_link')}catch(e){}document.body.classList.remove('wslink');if(/^#ws=/.test(location.hash))history.replaceState(null,'',location.pathname);$('wsout').click()};
 $('wsout').onclick=()=>{setWS(null);try{sessionStorage.removeItem('amr_tc')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})};
 /* السلة */
 let CART=[];try{CART=JSON.parse(localStorage.getItem('amr_cart')||'[]')}catch(e){}
