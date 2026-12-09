@@ -94,7 +94,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label for="pText">العرض (بيظهر كبير في أول الصفحة وفي الشريط اللي فوق)</label><input id="pText" type="text" placeholder="مثلاً: خصم 25% على كل النظارات">
       <label for="pSub">سطر صغير تحته (اختياري)</label><input id="pSub" type="text" placeholder="مثلاً: لحد آخر الشهر">
       <label for="pPct">نسبة الخصم على كل النظارات % (اختياري)</label><input id="pPct" type="number" min="0" max="90" inputmode="numeric" placeholder="مثلاً 20">
-      <p class="hint">لو كتبت نسبة، العميل هيشوف في السلة السعر قبل وبعد الخصم ويدفع اللي بعد. النظارات اللي ليها "سعر بعد الخصم" خاص بيتحسب سعرها هو بدل النسبة.</p>
+      <p class="hint">النسبة بتتطبق بس على النظارات اللي معلّم عليها 🔥 في تاب النظارات. عليهم هيظهر السعر الأصلي مشطوب وتحته السعر بعد الخصم. النظارة اللي ليها "سعر بعد الخصم" خاص بيتحسب سعرها هو.</p>
       <p class="hint">لما تقفل العرض، بيختفي من الصفحة كلها.</p>
     </div>
     <div class="card">
@@ -113,7 +113,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <section id="t2" hidden>
     <div class="card">
       <h2>النظارات <span class="pill" id="nCount"></span></h2>
-      <p class="hint">⭐ = في التوب 10 (القسم بيظهر لما تختار 10).</p>
+      <p class="hint">⭐ = في التوب 10 (القسم بيظهر لما تختار 10). 🔥 = النضارة داخلة في نسبة الخصم العامة.</p>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ln" type="button" id="offAll" style="padding:6px 14px;font-size:13px">🔥 الخصم على الكل</button><button class="btn ln" type="button" id="offNone" style="padding:6px 14px;font-size:13px">شيل الخصم من الكل</button></div>
       <input id="mq" type="text" placeholder="دوّر برقم الموديل" style="margin-top:8px">
       <div id="mlist"></div>
     </div>
@@ -127,7 +128,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
       </div>
       <label>القسم</label><div class="cats" id="ncats"></div><label for="nt">النوع</label><select id="nt"><option value="o">نظر</option><option value="s">شمس</option></select>
-      <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><label for="nsp">السعر بعد الخصم (لو النضارة عليها عرض)</label><input id="nsp" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مفيش عرض">
+      <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><div class="sw"><span>🔥 داخلة في نسبة الخصم العامة</span><input id="noff" type="checkbox"></div>
+      <label for="nsp">السعر بعد الخصم (لو النضارة عليها عرض)</label><input id="nsp" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مفيش عرض">
       <p class="hint">سيب أي خانة فاضية = السعر العادي. لو كتبت سعر بعد الخصم، النضارة هيظهر عليها السعر القديم مشطوب والجديد وكلمة "عرض".</p>
       <label for="nfiles">الصور (صورة لكل لون)</label><input id="nfiles" type="file" accept="image/*" multiple>
       <div class="photos" id="nphotos"></div>
@@ -252,15 +254,18 @@ function list(){
   const top=(SITE.top||[]).map(String),hero=(SITE.hero||[]).map(h=>h[0]);
   $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · قطاعي '+m.p:'')+(m.sp?' · 🔥 بعد الخصم '+m.sp:'')+(WSD&&WSD.per[m.id]?' · جملة '+WSD.per[m.id]:'')+'</small><div class="acts">'+
    '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'">⭐ '+(ti>=0?'توب '+(ti+1):'توب 10')+'</button>'+
+   '<button type="button" data-a="off" class="'+(m.off?'on':'')+'">'+(m.off?'🔥 عليها الخصم':'من غير خصم')+'</button>'+
    '<button type="button" data-a="edit">تعديل</button>'+
    '<button type="button" data-a="del" class="del">مسح</button></div></div></div>'}).join('');
 }
 $('mq').addEventListener('input',list);
+$('offAll').onclick=()=>{CAT.forEach(m=>m.off=true);mark();list()};$('offNone').onclick=()=>{CAT.forEach(m=>delete m.off);mark();list()};
 $('mlist').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.m').dataset.id;const m=CAT.find(x=>x.id===id);
   if(b.dataset.a==='top'){SITE.top=(SITE.top||[]).map(String);const i=SITE.top.indexOf(id);if(i>=0)SITE.top.splice(i,1);else{if(SITE.top.length>=10)return gmsg('التوب 10 مليان، شيل واحدة الأول');SITE.top.push(id)}mark();list();gmsg('التوب: '+SITE.top.length+' من 10'+(SITE.top.length<10?' (القسم مش هيظهر غير لما يكمل 10)':''),true)}
   if(b.dataset.a==='hero'){SITE.hero=SITE.hero||[];const i=SITE.hero.findIndex(h=>h[0]===m.d);if(i>=0)SITE.hero.splice(i,1);else SITE.hero.push([m.d,m.im[0][0]]);mark();list()}
   if(b.dataset.a==='del'){if(!confirm('هتمسح موديل '+id+' من الموقع. متأكد؟'))return;CAT=CAT.filter(x=>x!==m);SITE.top=(SITE.top||[]).filter(x=>String(x)!==id);SITE.hero=(SITE.hero||[]).filter(h=>h[0]!==m.d);(window.TRASH=window.TRASH||[]).push(...m.im.flatMap(x=>['img/a/'+m.d+'/'+x[0]+'.webp','img/a/'+m.d+'/'+x[0]+'_t.webp']));PENDING=PENDING.filter(f=>!f.path.startsWith('img/a/'+m.d+'/'));mark();list()}
+  if(b.dataset.a==='off'){if(m.off)delete m.off;else m.off=true;mark();list()}
   if(b.dataset.a==='edit')editM(m);
 });
 function editM(m){
@@ -363,7 +368,7 @@ $('addM').onclick=async()=>{
       let cl=NEW[i].c.trim();if(!cl){try{cl=detectColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
     }
     if(ex){ex.im=ex.im.concat(ims)}else{
-      const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;const sp=+$('nsp').value;if(sp>0)m.sp=sp;const w=+$('nw').value;if(w>0){if(!WSD)throw new Error('اكتب كود التجار في تاب الأسعار الأول');WSD.per[id]=w}
+      const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;const sp=+$('nsp').value;if(sp>0)m.sp=sp;if($('noff').checked)m.off=true;const w=+$('nw').value;if(w>0){if(!WSD)throw new Error('اكتب كود التجار في تاب الأسعار الأول');WSD.per[id]=w}
       CAT.unshift(m);
     }
     NEW=[];$('nphotos').innerHTML='';$('nid').value='';$('np').value='';$('nw').value='';$('nsp').value='';mark();list();

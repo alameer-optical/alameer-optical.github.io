@@ -310,9 +310,10 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .pc .bd{padding:10px 12px 12px;display:grid;gap:2px}
 .pc b{font-family:"El Messiri",sans-serif;font-size:18px}
 .pc .mt{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prc{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.prc{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:2px}
 .prc .now{font-weight:800;font-size:17px;color:var(--ink)}
-.prc s{color:#d32f2f;font-size:14px;font-weight:600;text-decoration-thickness:2px;text-decoration-color:#d32f2f}
+.prc s{color:var(--mute);font-size:13.5px;font-weight:600;text-decoration-thickness:2px;text-decoration-color:#d32f2f;line-height:1.2}
+.prc s+.now{color:#d32f2f}
 .prc s span{color:var(--mute)}
 .pc .tag{position:absolute;z-index:2;top:8px;inset-inline-start:8px;background:#0b0b0a;color:var(--gold2);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
 .pc .off{position:absolute;z-index:2;top:8px;inset-inline-end:8px;background:#d32f2f;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
@@ -723,14 +724,15 @@ const base=m=>Number(m.p||SITE.price||750);
 function priceOf(m){
   if(WS)return{now:(WS.per&&WS.per[m.id])||WS.price,old:null};
   if(m.sp&&m.sp<base(m))return{now:m.sp,old:base(m)};
+  const P=SITE.promo||{};if(P.on&&+P.pct>0&&m.off)return{now:Math.round(base(m)*(1-P.pct/100)/5)*5,old:base(m),pct:+P.pct};
   return{now:base(m),old:null};
 }
-const priceHTML=p=>'<span class="now">'+num(p.now)+' ج</span>'+(p.old?'<s><span>'+num(p.old)+'</span></s>':'');
+const priceHTML=p=>(p.old?'<s>'+num(p.old)+' ج</s>':'')+'<span class="now">'+num(p.now)+' ج</span>';
 const thumb=(m,k)=>BASE+m.d+'/'+m.im[k||0][0]+'_t.webp';
 function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!typ||typeOf(m)===typ)&&(!shape||m.sh===shape)&&(!q||m.id.includes(q)||m.im.some(x=>x[1].includes(q))))}
 function card(m,i){
   const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));const p=priceOf(m);
-  return '<button class="pc" type="button" data-id="'+esc(m.id)+'"><span class="tag">'+esc(m.sh)+'</span>'+(p.old?'<span class="off">عرض</span>':'')+
+  return '<button class="pc" type="button" data-id="'+esc(m.id)+'"><span class="tag">'+esc(m.sh)+'</span>'+(p.old?'<span class="off">'+(p.pct?'-'+p.pct+'%':'عرض')+'</span>':'')+
    '<span class="ph"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"></span><span class="bd"><b>موديل '+esc(m.id)+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.join('، '))+'</span><span class="prc">'+priceHTML(p)+'</span></span></button>';
 }
 function render(){
@@ -780,7 +782,7 @@ function open(id,k){
   const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';pi.alt='موديل '+m.id+' '+im[1];
   if(pi.dataset.big!==big){pi.dataset.big=big;pi.src=BASE+m.d+'/'+im[0]+'_t.webp';const L=new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};L.src=big}
   $('pvc').textContent=im[1];
-  $('pvp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>'+(WS?'<small class="muted" style="font-size:14px;display:block">سعر الجملة</small>':(SITE.promo&&SITE.promo.on&&SITE.promo.text?'<small style="font-size:14px;display:block;color:var(--gold);font-weight:700">🔥 '+esc(SITE.promo.text)+'</small>':''));
+  $('pvp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>'+(WS?'<small class="muted" style="font-size:14px;display:block">سعر الجملة</small>':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
   const th=$('pvth');
   if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async">'+esc(x[1])+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b){open(id,+b.dataset.k);auto()}}}
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
@@ -841,9 +843,9 @@ let CART=[];try{CART=JSON.parse(localStorage.getItem('amr_cart')||'[]')}catch(e)
 const saveCart=()=>{try{localStorage.setItem('amr_cart',JSON.stringify(CART))}catch(e){}badge()};
 function badge(){const n=CART.reduce((a,x)=>a+x.q,0);$('cc').textContent=n;$('cc').hidden=!n}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
-function pct(){const P=SITE.promo||{};return !WS&&P.on&&+P.pct>0?+P.pct:0}
+function pct(){const P=SITE.promo||{};return !WS&&P.on&&+P.pct>0&&CART.some(x=>{const m=CAT.find(y=>y.id===x.id);return m&&m.off&&!m.sp})?+P.pct:0}
 function line(x){const m=CAT.find(y=>y.id===x.id);if(!m)return null;const im=m.im[x.k]||m.im[0];const p=priceOf(m);
-  let before=p.old||p.now,after=p.now;if(!p.old&&pct())after=Math.round(before*(1-pct()/100));
+  const before=p.old||p.now,after=p.now;
   return{m,im,before,after,q:x.q}}
 function drawCart(){
   const L=CART.map(line).filter(Boolean);
