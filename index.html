@@ -394,6 +394,9 @@ body.wsmode .hero,body.wsmode .trust,body.wsmode #best,body.wsmode #shop,body.ws
 .wgrid button:hover{transform:translateY(-2px)}
 .wgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e4dc}
 .wgrid b{display:block;padding:9px 6px 2px;font-size:16px}.wgrid small{display:block;padding:0 6px 10px;color:#9aa0ad;font-size:12.5px}
+.orb.l i{border-color:#fff;box-shadow:0 0 0 1.5px #c79a3b,0 6px 16px rgba(0,0,0,.18)}.orb.l i.e{background:#efe9dc;box-shadow:0 0 0 1px #ddd3bf}
+.tpkb .orb{margin-bottom:6px}
+.dl{display:flex;align-items:center;gap:12px}.orb.s{width:78px;height:40px;flex:none}.orb.s i{width:36px;height:36px;inset-inline-start:calc(var(--i)*14px);top:calc(var(--i)%2*4px);border-width:1.5px}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative}
@@ -820,6 +823,7 @@ function priceOf(m){
 }
 const priceHTML=p=>(p.old?'<s>'+num(p.old)+' ج</s>':'')+'<span class="now">'+num(p.now)+' ج</span>'+(p.old&&p.old>p.now?'<span class="save">وفّرت '+num(p.old-p.now)+' ج</span>':'');
 const thumb=(m,k)=>BASE+m.d+'/'+m.im[k||0][0]+'_t.webp';
+const orb=(ms,seed,cls)=>{const n=ms.length;const off=n?[...String(seed)].reduce((a,c)=>a+c.charCodeAt(0),0)%n:0;const th=ms.slice(off).concat(ms.slice(0,off)).slice(0,4).map((m,i)=>'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>';return '<span class="orb'+(cls?' '+cls:'')+'">'+th+'</span>'};
 function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!typ||typeOf(m)===typ)&&(!shape||m.sh===shape)&&(!q||m.id.includes(q)||m.im.some(x=>x[1].includes(q))))}
 function card(m,i){
   const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));const p=priceOf(m);
@@ -844,7 +848,7 @@ function renderTabs(){
   const has=CATS.filter(c=>cnt(c[0]));
   $('ctabs').innerHTML=[['','الكل']].concat(has).map(c=>'<button type="button" data-g="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>').join('')+
     (CAT.some(m=>typeOf(m)==='s')?'<span class="tsep"></span>'+[['','نظر وشمس']].concat(TYPES).map(t=>'<button type="button" class="tt" data-t="'+t[0]+'" aria-pressed="'+(t[0]===typ)+'">'+t[1]+'</button>').join(''):'');
-  $('dcats').innerHTML='<a href="#shop" data-g="" data-t="">كل النظارات<small>'+CAT.length+'</small></a>'+CATS.map(c=>'<button type="button" data-pickg="'+c[0]+'">'+c[1]+'<small>'+(cnt(c[0])||'قريباً')+'</small></button>').join('');
+  $('dcats').innerHTML='<a href="#shop" data-g="" data-t="">كل النظارات<small>'+CAT.length+'</small></a>'+CATS.map(c=>'<button type="button" data-pickg="'+c[0]+'"><span class="dl">'+orb(CAT.filter(m=>catOf(m).includes(c[0])),c[0],'l s')+c[1]+'</span><small>'+(cnt(c[0])||'قريباً')+'</small></button>').join('');
 }
 function rerender(){filter();render();renderBest()}
 function setCat(g,t){cat=g;typ=t||'';q='';shown=STEP;renderTabs();rerender()}
@@ -856,7 +860,7 @@ document.addEventListener('click',e=>{
 function pickType(g){
   const name=CATS.find(c=>c[0]===g)[1];
   $('tpkt').textContent=name+': نظر ولا شمس؟';
-  $('tpkb').innerHTML=TYPES.map(t=>{const n=cnt(g,t[0]);return '<button type="button" data-g="'+g+'" data-t="'+t[0]+'"'+(n?'':' disabled')+'><i>'+(t[0]==='o'?'<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="3"><rect x="3" y="7" width="24" height="19" rx="8"/><rect x="37" y="7" width="24" height="19" rx="8"/><path d="M27 13q5-5 10 0"/></svg>':'<svg viewBox="0 0 64 32"><path d="M2 8h60" stroke="currentColor" stroke-width="3"/><path d="M4 8h24v8a10 10 0 0 1-10 10h-4A10 10 0 0 1 4 16zM36 8h24v8a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z" fill="currentColor"/></svg>')+'</i><b>'+t[1]+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'}).join('');
+  $('tpkb').innerHTML=TYPES.map(t=>{const ms=CAT.filter(m=>catOf(m).includes(g)&&typeOf(m)===t[0]),n=ms.length;return '<button type="button" data-g="'+g+'" data-t="'+t[0]+'"'+(n?'':' disabled')+'>'+orb(ms,g+t[0],'l')+'<b>'+t[1]+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'}).join('');
   const d=$('tpk');try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
 function renderShapes(){
@@ -928,8 +932,8 @@ function wsDraw(){
   const crumbs=[['','الأقسام']];if(WSP.t)crumbs.push(['t',TN[WSP.t]]);if(lab)crumbs.push(['x',lab]);
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
   cr.hidden=!WSP.t;f.innerHTML='';g.innerHTML='';
-  const fb=(attr,val,label,ms,cls)=>{const n=ms.length;const off=n?[...String(val)].reduce((a,c)=>a+c.charCodeAt(0),0)%n:0;const th=ms.slice(off).concat(ms.slice(0,off)).slice(0,4).map((m,i)=>'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>';
-    return '<button type="button" data-'+attr+'="'+esc(val)+'"'+(cls?' class="'+cls+'"':'')+(n?'':' disabled')+'><span class="orb">'+th+'</span><b>'+esc(label)+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
+  const fb=(attr,val,label,ms,cls)=>{const n=ms.length;
+    return '<button type="button" data-'+attr+'="'+esc(val)+'"'+(cls?' class="'+cls+'"':'')+(n?'':' disabled')+'>'+orb(ms,val)+'<b>'+esc(label)+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
   if(!WSP.t){$('wst').textContent='اختار القسم';
     f.innerHTML=['o','s'].map(t=>fb('wt',t,TN[t],CAT.filter(m=>typeOf(m)===t))).join('');return}
   if(!lab){$('wst').textContent=TN[WSP.t];
