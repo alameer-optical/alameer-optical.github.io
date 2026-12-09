@@ -146,6 +146,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <p class="hint">عدّل الاسم أو السعر، أو ضيف وامسح أنواع. التغيير بيظهر في صفحة العدسات بعد "احفظ وانشر".</p>
       <label for="lzRange">ملاحظة المقاسات</label><textarea id="lzRange" style="min-height:60px"></textarea>
       <label for="lzOver">زرار المقاسات الأعلى</label><input id="lzOver" type="text">
+      <label for="lzDisc">توضيح كلمة تكنولوجيا</label><textarea id="lzDisc" style="min-height:60px"></textarea>
     </div>
     <div id="lzGroups"></div>
     <div class="card"><h2>أنواع تانية (بيكتب جنبها "اسأل")</h2><label for="lzOthers">كل سطر = نوع</label><textarea id="lzOthers"></textarea></div>
@@ -390,19 +391,19 @@ $('addM').onclick=async()=>{
 };
 /* العدسات */
 function lzDraw(){const L=SITE.lenses||(SITE.lenses={range:'',over:'',groups:[],others:[]});
-  $('lzRange').value=L.range||'';$('lzOver').value=L.over||'';$('lzOthers').value=(L.others||[]).join('\n');
+  $('lzRange').value=L.range||'';$('lzDisc').value=L.disclaimer||'';$('lzOver').value=L.over||'';$('lzOthers').value=(L.others||[]).join('\n');
   $('lzGroups').innerHTML=L.groups.map((g,gi)=>'<div class="card" data-g="'+gi+'"><h2>'+esc(g.name)+'</h2><div class="row"><div><label>اسم التاب</label><input type="text" data-f="name" value="'+esc(g.name)+'"></div><div><label>العنوان</label><input type="text" data-f="title" value="'+esc(g.title||'')+'"></div></div><label>وصف قصير</label><input type="text" data-f="desc" value="'+esc(g.desc||'')+'">'+
    '<label>الأنواع والأسعار</label>'+g.items.map((x,ii)=>'<div class="row" style="grid-template-columns:1fr 110px 44px;margin-bottom:6px"><input type="text" data-ii="'+ii+'" data-c="0" value="'+esc(x[0])+'"><input type="number" inputmode="numeric" data-ii="'+ii+'" data-c="1" value="'+x[1]+'"><button type="button" class="btn rd" data-rm="'+ii+'" style="padding:4px" aria-label="مسح">×</button></div>').join('')+
    '<button type="button" class="btn ln" data-add style="padding:6px 14px;font-size:13px">+ ضيف نوع</button><label>ملاحظة تحت الأنواع (اختياري)</label><input type="text" data-f="note" value="'+esc(g.note||'')+'"></div>').join('');
 }
-function lzRead(){const L=SITE.lenses;L.range=$('lzRange').value.trim();L.over=$('lzOver').value.trim();L.others=$('lzOthers').value.split('\n').map(x=>x.trim()).filter(Boolean);
+function lzRead(){const L=SITE.lenses;L.range=$('lzRange').value.trim();L.disclaimer=$('lzDisc').value.trim();L.over=$('lzOver').value.trim();L.others=$('lzOthers').value.split('\n').map(x=>x.trim()).filter(Boolean);
   $('lzGroups').querySelectorAll('[data-g]').forEach(c=>{const g=L.groups[+c.dataset.g];c.querySelectorAll('[data-f]').forEach(i=>g[i.dataset.f]=i.value.trim());
     c.querySelectorAll('[data-ii]').forEach(i=>{const it=g.items[+i.dataset.ii];if(i.dataset.c==='0')it[0]=i.value.trim();else it[1]=+i.value||0});g.items=g.items.filter(x=>x[0])})}
 $('lzGroups').addEventListener('input',()=>{mark()});
 $('lzGroups').addEventListener('click',e=>{const c=e.target.closest('[data-g]');if(!c)return;const g=SITE.lenses.groups[+c.dataset.g];
   if(e.target.closest('[data-add]')){lzRead();g.items.push(['',0]);lzDraw();mark()}
   const r=e.target.closest('[data-rm]');if(r){lzRead();g.items.splice(+r.dataset.rm,1);lzDraw();mark()}});
-['lzRange','lzOver','lzOthers'].forEach(id=>$(id).addEventListener('input',mark));
+['lzRange','lzOver','lzOthers','lzDisc'].forEach(id=>$(id).addEventListener('input',mark));
 /* حفظ */
 $('save').onclick=async()=>{
   if(!dirty)return gmsg('مفيش تعديلات',true);
