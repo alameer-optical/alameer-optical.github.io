@@ -353,7 +353,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <nav class="crumb" id="wscr" aria-label="المسار"></nav>
   <div class="fold" id="wsf2"></div>
   <div class="wgrid" id="wsg"></div>
-  <p class="wsask"><svg><use href="#wa"/></svg><span>لو عايز تسأل على السعر <a id="wsaw" href="https://wa.me/201208385664?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9" target="_blank" rel="noopener">ابعت واتساب</a></span></p>
+  <a class="wsbig" href="https://wa.me/201208385664?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span><b>اسأل على الأسعار</b><small>ابعتلنا واتساب ونرد عليك</small></span></a>
 </div></section>
 <style>
 body.wslink #wsbar,body.wslink .hnav,body.wslink #mnu{display:none!important}
@@ -381,11 +381,15 @@ body.wsmode .hero,body.wsmode .trust,body.wsmode #best,body.wsmode #shop,body.ws
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 .fold button b{font-size:18px;margin-top:8px}.fold button small{color:#9aa0ad;font-size:12.5px}
-.fold button:disabled{opacity:.4;cursor:default}
+.fold button:disabled{opacity:.78;cursor:default}.fold button:disabled b{color:#b9bcc4}
 .orb{position:relative;display:block;width:128px;height:76px}
 .orb i{position:absolute;top:calc(var(--i)%2*10px);inset-inline-start:calc(var(--i)*26px);width:56px;height:56px;border-radius:50%;overflow:hidden;background:#1a1c22;border:2px solid #07080b;box-shadow:0 0 0 1.5px rgba(227,194,110,.65),0 6px 18px rgba(0,0,0,.5);animation:flo 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
 .orb i img{width:100%;height:100%;object-fit:cover;transform:scale(1.55)}
-.orb i.e{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(255,255,255,.03));box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.orb i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,.08) 28%,transparent 45%),radial-gradient(circle at 70% 80%,rgba(0,0,0,.35),transparent 55%);pointer-events:none}
+.orb i{box-shadow:0 0 0 1.5px rgba(227,194,110,.65),0 10px 18px rgba(0,0,0,.55)}
+.orb i.e{background:radial-gradient(circle at 35% 30%,#8d8f96,#4a4d55 45%,#25272d 80%);box-shadow:0 0 0 1.5px rgba(227,194,110,.35),0 10px 18px rgba(0,0,0,.55)}
+.orb i.e::before{content:"";position:absolute;inset:30% 16%;border:2.5px solid rgba(255,255,255,.35);border-radius:40% 40% 46% 46%/45%}
+.orb.l i.e{background:radial-gradient(circle at 35% 30%,#fff,#e7e0d0 55%,#cfc6b2)}.orb.l i.e::before{border-color:rgba(120,100,60,.35)}
 @keyframes flo{50%{transform:translateY(-4px)}}
 .fold button.pr .orb i{box-shadow:0 0 0 1.5px rgba(143,180,255,.7),0 6px 18px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.orb i,.wsv::before,.fold button::before{animation:none}}
@@ -406,9 +410,16 @@ body.wsmode .hero,body.wsmode .trust,body.wsmode #best,body.wsmode #shop,body.ws
 .wrow>div{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}.wrow>div::-webkit-scrollbar{display:none}
 .wrow button{flex:none;font:inherit;font-weight:700;font-size:14px;color:#e9e6df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;cursor:pointer}
 .wrow button[aria-pressed=true]{background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;border-color:transparent;box-shadow:0 4px 14px rgba(199,154,59,.35)}
+.wsbig{display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 6px;max-width:420px;padding:16px 22px;border-radius:20px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;box-shadow:0 14px 36px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.wsbig svg{width:44px;height:44px;fill:#fff;flex:none}.wsbig b{display:block;font-size:20px}.wsbig small{display:block;font-size:13.5px;opacity:.9}
+.wwa{position:absolute;z-index:3;top:8px;inset-inline-end:8px;width:42px;height:42px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 0 3px rgba(255,255,255,.85)}
+.wwa svg{width:24px;height:24px;fill:#fff}
+body.wsmode .pvwa{min-height:58px;font-size:18px;font-weight:800;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;border:0;box-shadow:0 12px 30px rgba(37,211,102,.35)}
+body.wsmode .pvwa svg{width:28px;height:28px;fill:#fff}
+body.wsmode .pvb{display:flex;flex-direction:column}body.wsmode #pvwa{order:-1}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
-.pc{position:relative}.wgrid button{position:relative}
+.pc{position:relative}.wgrid button{position:relative;width:100%}.wc{position:relative}
 .pc .nw{top:auto;bottom:auto;top:52px}
 .fold button.nwf .orb i{box-shadow:0 0 0 2px #e3c26e,0 0 18px rgba(227,194,110,.6)}
 .wsask{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 4px;font-weight:700;font-size:16px;color:#e9e6df}
@@ -887,13 +898,14 @@ function open(id,k){
   if(pi.dataset.big!==big){pi.dataset.big=big;pi.src=BASE+m.d+'/'+im[0]+'_t.webp';const L=new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};L.src=big}
   $('pvc').textContent=im[1];
   {const sp=document.querySelector('#pv .spec');if(sp)sp.hidden=matOf(m)!=='a'}
-  $('pvp').innerHTML=WS?(m.q!=null?'<span class="wsqty">'+(m.q>0?'متاح '+num(m.q)+' قطعة':'الموديل خلص حالياً')+'</span>':'')+'<span class="wsq">لو عايز تسأل على السعر ابعت واتساب</span>':'<span class="prc">'+priceHTML(p)+'</span>'+(WS?'':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
+  $('pvp').innerHTML=WS?(m.q!=null?'<span class="wsqty">'+(m.q>0?'متاح '+num(m.q)+' قطعة':'الموديل خلص حالياً')+'</span>':''):'<span class="prc">'+priceHTML(p)+'</span>'+(WS?'':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
   const th=$('pvth');
   if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async">'+esc(x[1])+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b){open(id,+b.dataset.k);auto()}}}
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
   const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
   const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
   PV={id,k,n:m.im.length};
+  $('pvwa').innerHTML='<svg><use href="#wa"/></svg>'+(WS?'اسأل على السعر واتساب':'اسأل عليها واتساب');
   $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(WS?'(جملة) عاوز أسأل على سعر موديل '+m.id+' لون '+im[1]:'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)');
   const d=$('pv');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
 }
@@ -966,7 +978,7 @@ function wsDraw(){
    const prs=[...new Set(T.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);if(prs.length>1)h+=row('pr','السعر',[['','الكل']].concat(prs.map(p=>[p,num(p)+' ج'])));
    if(T.some(isNew))h+=row('n','',[['','كل الموديلات'],[1,'الجديد بس']]);
    $('wsch').innerHTML=h;}
-  g.innerHTML=L.map(m=>'<button type="button" data-id="'+esc(m.id)+'">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b><small>'+m.im.length+' ألوان</small></button>').join('')||'<p class="wsno">مفيش موديلات هنا لسه.</p>';
+  g.innerHTML=L.map(m=>'<div class="wc">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b><small>'+m.im.length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button></div>').join('')||'<p class="wsno">مفيش موديلات هنا لسه.</p>';
 }
 function wsGo(n){WSP=n;try{history.pushState({ws:WSP},'')}catch(e){}wsDraw();$('wsv').scrollIntoView({behavior:'smooth'})}
 $('wsv').addEventListener('click',e=>{
