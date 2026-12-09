@@ -416,8 +416,9 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div class="side2">
       <h3 id="pvt"></h3>
       <div id="pvp" style="font-size:22px"></div>
+      <div class="pvb"><button class="btn b-buy" type="button" id="pvbuy">اشتريها دلوقتي</button><button class="btn b-ghost2" type="button" id="pvadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg>ضيفها للسلة</button><a class="btn pvwa" id="pvwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اسأل عليها واتساب</a></div>
       <div class="spec"><b>الخامة: أسيتات (Acetate)</b><ul><li>خامة من ألياف طبيعية، خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
-      <button class="btn b1" type="button" id="pvadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg>ضيفها للسلة</button><a class="btn b-wa" id="pvwa" target="_blank" rel="noopener" style="min-height:42px;font-size:15px"><svg><use href="#wa"/></svg>اسأل عليها واتساب</a>
+      
       <p class="muted" style="font-size:13px;margin:0">الصور للتوضيح، والألوان ممكن تختلف شوية حسب الشاشة.</p>
     </div>
   </div>
@@ -563,7 +564,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
   </form>
-  <div id="cdone" hidden class="cdone"><b>اتفتح الواتساب ✓</b><p class="muted">ابعت الرسالة علشان نأكد طلبك.</p><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
+  <div id="cdone" hidden class="cdone"><b>طلبك جاهز ✓</b><p class="muted">لو الواتساب ماتفتحش لوحده، دوس على الزرار ده وابعت الرسالة علشان نأكد طلبك.</p><a class="btn b-wa" id="cwa" href="#" rel="noopener"><svg><use href="#wa"/></svg>افتح الواتساب وابعت الطلب</a><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <style>
@@ -602,7 +603,12 @@ dialog.cart::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .b-ghost2{border:1.5px solid var(--line);background:none;color:var(--ink)}
 .toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:80;background:#0b0b0a;color:#efe3c2;border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-#pvadd{width:100%}
+#pvadd,#pvbuy{width:100%}
+.pvb{display:grid;gap:8px}
+.pvwa{min-height:40px;font-size:14.5px;background:none;border:1.5px solid #1fa855;color:#1a8a47;box-shadow:none}.pvwa svg{width:18px;height:18px}
+.b-buy{background:#d32f2f;color:#fff;font-size:17px;min-height:52px;box-shadow:0 10px 26px rgba(211,47,47,.3)}
+.b-buy:hover{background:#b71c1c}
+#pvadd{min-height:44px;font-size:15px}
 </style>
 <dialog class="tpk" id="tpk" aria-labelledby="tpkt"><button class="x2" type="button" id="tpkx" aria-label="إغلاق">×</button><h3 id="tpkt"></h3><div class="tpkb" id="tpkb"></div></dialog>
 <style>
@@ -884,6 +890,8 @@ $('citems').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 const openCart=()=>{drawCart();const d=$('cart');try{d.showModal()}catch(e){d.setAttribute('open','')}};
 $('cartb').onclick=openCart;$('cartx').onclick=()=>$('cart').close();
 $('cart').addEventListener('click',e=>{if(e.target===$('cart'))$('cart').close()});
+const addPV=()=>{if(!PV)return false;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(!f)CART.push({id:PV.id,k:PV.k,q:1});saveCart();return true};
+$('pvbuy').onclick=()=>{if(!addPV())return;$('pv').close();openCart();setTimeout(()=>{$('cform').scrollIntoView({behavior:'smooth',block:'start'});$('cn').focus({preventScroll:true})},250)};
 $('pvadd').onclick=()=>{if(!PV)return;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q++;else CART.push({id:PV.id,k:PV.k,q:1});saveCart();$('pv').close();toast('اتضافت للسلة ✓');const b=$('cartb');b.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450})};
 document.querySelectorAll('input[name=cd]').forEach(r=>r.onchange=()=>{$('caddr').hidden=document.querySelector('input[name=cd]:checked').value==='shop'});
 try{const c=JSON.parse(localStorage.getItem('amr_cust')||'{}');['cn','cp','ca'].forEach(k=>{if(c[k])$(k).value=c[k]})}catch(e){}
@@ -898,8 +906,9 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n';if(A<B)t+='الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n';t+='المطلوب دفعه: '+num(A)+' ج\n\n';
   t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
-  $('cform').hidden=true;$('cdone').hidden=false;
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;
+  location.href=url;
 });
 $('cclear').onclick=()=>{CART=[];saveCart();drawCart();$('cart').close()};
 badge();
