@@ -89,23 +89,22 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
   <section id="t1">
     <div class="card">
-      <h2>سعر القطاعي</h2>
-      <label for="price">سعر النظارة (جنيه)</label><input id="price" type="number" min="0" inputmode="numeric">
-      <div class="sw"><span>تشغيل الخصم</span><input id="dOn" type="checkbox"></div>
-      <label for="disc">نسبة الخصم %</label><input id="disc" type="number" min="0" max="90" inputmode="numeric">
-      <div class="preview hint" id="dprev"></div>
-      <div class="sw"><span>عرض اشتري 2 والتالتة هدية</span><input id="bogo" type="checkbox"></div>
-      <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
+      <h2>العرض</h2>
+      <div class="sw"><span>فيه عرض شغال دلوقتي</span><input id="pOn" type="checkbox"></div>
+      <label for="pText">العرض (بيظهر كبير في أول الصفحة وفي الشريط اللي فوق)</label><input id="pText" type="text" placeholder="مثلاً: خصم 25% على كل النظارات">
+      <label for="pSub">سطر صغير تحته (اختياري)</label><input id="pSub" type="text" placeholder="مثلاً: لحد آخر الشهر">
+      <p class="hint">لما تقفل العرض، بيختفي من الصفحة كلها.</p>
     </div>
     <div class="card">
-      <h2>الشريط اللي فوق</h2>
-      <label for="offers">كل سطر = جملة في الشريط</label><textarea id="offers"></textarea>
-    </div>
-    <div class="card">
-      <h2>الجملة</h2>
-      <label for="wsp">سعر الجملة (جنيه)</label><input id="wsp" type="number" min="0" inputmode="numeric">
+      <h2>الأسعار العادية</h2>
+      <div class="row">
+        <div><label for="price">سعر القطاعي (جنيه)</label><input id="price" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="wsp">سعر الجملة (جنيه)</label><input id="wsp" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <p class="hint">ده السعر لأي نضارة ملهاش سعر خاص. تقدر تحط لكل نضارة سعر قطاعي وجملة مختلفين وانت بتضيفها أو تعدّلها.</p>
       <label for="wsc">كود التجار</label><input id="wsc" type="text" inputmode="numeric" placeholder="9298">
-      <p class="hint">سعر الجملة بيتشفّر بالكود ده. لو غيّرت الكود، اديه للتجار الجداد.</p>
+      <p class="hint" id="wshint">أسعار الجملة بتتشفّر بالكود ده. لو غيّرت الكود، اديه للتجار.</p>
+      <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
   </section>
 
@@ -126,7 +125,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
       </div>
       <label>القسم</label><div class="cats" id="ncats"></div><label for="nt">النوع</label><select id="nt"><option value="o">نظر</option><option value="s">شمس</option></select>
-      <label for="np">سعر خاص (سيبه فاضي = السعر العادي)</label><input id="np" type="number" min="0" inputmode="numeric">
+      <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><p class="hint">سيب أي خانة فاضية = السعر العادي.</p>
       <label for="nfiles">الصور (صورة لكل لون)</label><input id="nfiles" type="file" accept="image/*" multiple>
       <div class="photos" id="nphotos"></div>
       <p class="hint">دوس على أي صورة تكبر وتكتب لونها. اللون بيتعرف لوحده، ولو سبته فاضي بيتكتب تلقائي. الصور بتتصغّر لوحدها قبل الرفع.</p>
@@ -154,7 +153,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <script>
 const REPO='paulasaber51-ops/alameer-website',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
-const CATS=[['m','رجالي'],['w','سيدات'],['k','أطفال'],['y','شبابي']];
+const CATS=[['m','رجالي'],['w','سيدات'],['k','أطفالي'],['y','شبابي']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=new TextEncoder(),dec=new TextDecoder();
@@ -231,22 +230,23 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه متحفظتش'}
 /* ملء */
 function fill(){
-  $('price').value=SITE.price;$('disc').value=SITE.discount;$('dOn').checked=!!SITE.discountOn;$('bogo').checked=!!SITE.bogo;
-  $('offers').value=(SITE.offers||[]).join('\n');$('slide').value=SITE.slide||30;$('wsc').value='9298';$('wsp').value='';
+  const P=SITE.promo||{};$('pOn').checked=!!P.on;$('pText').value=P.text||'';$('pSub').value=P.sub||'';
+  $('price').value=SITE.price;$('slide').value=SITE.slide||30;$('wsc').value='9298';$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
   prev();list();
-  unseal(SITE.ws,'9298').then(v=>{$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wsp').placeholder='اكتب الكود الحالي والسعر'});
+  unseal(SITE.ws,'9298').then(v=>{WSD=v;WSD.per=WSD.per||{};$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wshint').textContent='اكتب كود التجار الحالي علشان تقدر تعدّل أسعار الجملة.';$('wsc').oninput=async()=>{try{WSD=await unseal(SITE.ws,$('wsc').value.trim());WSD.per=WSD.per||{};$('wsp').value=WSD.price;$('wshint').textContent='الكود صح ✓'}catch(e){}}});
 }
-function prev(){const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
-['price','disc','dOn','bogo','offers','ht','at','ax','wsp','wsc','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
-['dOn','bogo'].forEach(id=>$(id).addEventListener('change',()=>{mark();prev()}));
+let WSD=null;
+function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
+['price','pText','pSub','ht','at','ax','wsp','wsc','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+$('pOn').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
 function list(){
   const q=$('mq').value.trim();$('nCount').textContent=CAT.length;
   const top=(SITE.top||[]).map(String),hero=(SITE.hero||[]).map(h=>h[0]);
-  $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · سعر خاص '+m.p:'')+'</small><div class="acts">'+
+  $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · قطاعي '+m.p:'')+(WSD&&WSD.per[m.id]?' · جملة '+WSD.per[m.id]:'')+'</small><div class="acts">'+
    '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'">⭐ '+(ti>=0?'توب '+(ti+1):'توب 10')+'</button>'+
    '<button type="button" data-a="edit">تعديل</button>'+
    '<button type="button" data-a="del" class="del">مسح</button></div></div></div>'}).join('');
@@ -261,7 +261,7 @@ $('mlist').addEventListener('click',e=>{
 });
 function editM(m){
   const f=$('pdf');
-  f.innerHTML='<h2>تعديل موديل '+esc(m.id)+'</h2><label>رقم الموديل</label><input type="text" id="e_id" value="'+esc(m.id)+'"><label>الشكل</label><input type="text" id="e_sh" value="'+esc(m.sh)+'"><label>النوع</label><select id="e_t"><option value="o">نظر</option><option value="s"'+(m.t==='s'?' selected':'')+'>شمس</option></select><label>القسم</label><div class="cats">'+CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+((m.g||['m','w']).includes(c[0])?'checked':'')+'>'+c[1]+'</label>').join('')+'</div><label>سعر خاص (فاضي = العادي)</label><input type="number" id="e_p" value="'+(m.p||'')+'"><label>الألوان</label><div class="photos">'+m.im.map((x,i)=>'<div class="ph"><img src="'+BASEURL+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""><input type="text" data-i="'+i+'" value="'+esc(x[1])+'"><button type="button" class="btn rd" data-rm="'+i+'" style="padding:6px 10px">مسح</button></div>').join('')+'</div><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
+  f.innerHTML='<h2>تعديل موديل '+esc(m.id)+'</h2><label>رقم الموديل</label><input type="text" id="e_id" value="'+esc(m.id)+'"><label>الشكل</label><input type="text" id="e_sh" value="'+esc(m.sh)+'"><label>النوع</label><select id="e_t"><option value="o">نظر</option><option value="s"'+(m.t==='s'?' selected':'')+'>شمس</option></select><label>القسم</label><div class="cats">'+CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+((m.g||['m','w']).includes(c[0])?'checked':'')+'>'+c[1]+'</label>').join('')+'</div><div class="row"><div><label>سعر القطاعي</label><input type="number" id="e_p" placeholder="العادي" value="'+(m.p||'')+'"></div><div><label>سعر الجملة</label><input type="number" id="e_w" placeholder="'+(WSD?'العادي':'محتاج الكود')+'" '+(WSD?'':'disabled ')+'value="'+((WSD&&WSD.per[m.id])||'')+'"></div></div><label>الألوان</label><div class="photos">'+m.im.map((x,i)=>'<div class="ph"><img src="'+BASEURL+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""><input type="text" data-i="'+i+'" value="'+esc(x[1])+'"><button type="button" class="btn rd" data-rm="'+i+'" style="padding:6px 10px">مسح</button></div>').join('')+'</div><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
   const rm=new Set();
   f.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(m.im.length-rm.size<=1)return alert('لازم تفضل صورة واحدة على الأقل');rm.add(+b.dataset.rm);b.closest('.ph').style.opacity=.3;b.disabled=true});
   const d=$('pd');d.showModal();
@@ -269,6 +269,7 @@ function editM(m){
     m.id=$('e_id').value.trim()||m.id;m.sh=$('e_sh').value.trim()||m.sh;
     m.g=[...f.querySelectorAll('.cats input:checked')].map(x=>x.value);if(!m.g.length||(m.g.length===2&&m.g.includes('m')&&m.g.includes('w')))delete m.g;if($('e_t').value==='s')m.t='s';else delete m.t;
     const p=+$('e_p').value;if(p>0)m.p=p;else delete m.p;
+    if(WSD){const w=+$('e_w').value;if(w>0)WSD.per[m.id]=w;else delete WSD.per[m.id]}
     f.querySelectorAll('.ph input[data-i]').forEach(x=>{m.im[+x.dataset.i][1]=x.value.trim()||m.im[+x.dataset.i][1]});
     m.im=m.im.filter((x,i)=>!rm.has(i));mark();list()};
 }
@@ -358,10 +359,10 @@ $('addM').onclick=async()=>{
       let cl=NEW[i].c.trim();if(!cl){try{cl=detectColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
     }
     if(ex){ex.im=ex.im.concat(ims)}else{
-      const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;
+      const m={id,d:slug,sh:$('nsh').value,im:ims};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';const p=+$('np').value;if(p>0)m.p=p;const w=+$('nw').value;if(w>0){if(!WSD)throw new Error('اكتب كود التجار في تاب الأسعار الأول');WSD.per[id]=w}
       CAT.unshift(m);
     }
-    NEW=[];$('nphotos').innerHTML='';$('nid').value='';$('np').value='';mark();list();
+    NEW=[];$('nphotos').innerHTML='';$('nid').value='';$('np').value='';$('nw').value='';mark();list();
     msg('amsg','النظارة اتضافت للقايمة. ضيف غيرها لو عاوز، وفي الآخر دوس "احفظ وانشر" مرة واحدة.',true);
   }catch(e){msg('amsg','مشكلة في تجهيز الصور: '+e.message)}
   $('addM').disabled=false;
@@ -371,11 +372,12 @@ $('save').onclick=async()=>{
   if(!dirty)return gmsg('مفيش تعديلات',true);
   $('save').disabled=true;gmsg('بنحفظ...',true);
   try{
-    SITE.price=+$('price').value||SITE.price;SITE.discount=+$('disc').value||0;SITE.discountOn=$('dOn').checked;SITE.bogo=$('bogo').checked;SITE.slide=Math.max(2,+$('slide').value||30);
-    SITE.offers=$('offers').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim()};delete SITE.discount;delete SITE.discountOn;delete SITE.bogo;delete SITE.offers;
+    SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
     const code=$('wsc').value.trim(),wp=+$('wsp').value;
-    if(code&&wp>0)SITE.ws=await seal({price:wp},code);
+    if(code&&wp>0){const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.ws=await seal({price:wp,per},code)}
+    else if(WSD&&Object.keys(WSD.per||{}).length&&!code)throw new Error('اكتب كود التجار علشان تتحفظ أسعار الجملة');
     const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(SITE,null,1)}]);
     await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));
     PENDING=[];
