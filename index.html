@@ -347,6 +347,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 </div></section>
 <div class="wsload" id="wsload" hidden><div><span class="ring"></span><b>قسم التجار</b><small>بنجهّز التشكيلة…</small></div></div>
 <script>if(/^#ws=/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
+<div class="pvbgl" id="pvbgl" aria-hidden="true"></div>
 <section class="band wsv" id="wsv" hidden><div class="wrap">
   <div class="wshero" id="wshero"><div class="stage g3 g3w" id="g3W" aria-hidden="true">
       <div class="aura"></div><div class="orb r1"></div><div class="orb r2"></div><div class="orb r3"></div>
@@ -932,7 +933,7 @@ $('moreb').onclick=()=>{shown+=STEP;render()};
 function open(id,k){
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
   $('pvt').textContent='موديل '+m.id+' · '+m.sh;
-  const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';pi.alt='موديل '+m.id+' '+im[1];
+  const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';if(WS){const bl=$('pvbgl');bl.style.backgroundImage='url("'+big+'")';bl.classList.add('on')}pi.alt='موديل '+m.id+' '+im[1];
   if(pi.dataset.big!==big){pi.dataset.big=big;pi.src=BASE+m.d+'/'+im[0]+'_t.webp';const L=new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};L.src=big}
   $('pvc').textContent=im[1];
   {const sp=document.querySelector('#pv .spec');if(sp)sp.hidden=matOf(m)!=='a'}
@@ -1032,7 +1033,7 @@ $('wsv').addEventListener('click',e=>{
   else if(d.id){open(d.id,0);auto();try{history.pushState({ws:WSP,pv:1},'')}catch(x){}}
 });
 addEventListener('popstate',e=>{if(!WS)return;const st=e.state||{};const pv=$('pv');if(pv.open){pv._pop=1;pv.close()}if(st.pv)return;WSP=st.ws||{};wsDraw()});
-$('pv').addEventListener('close',()=>{const pv=$('pv');if(pv._pop){pv._pop=0;return}if(WS&&history.state&&history.state.pv)history.back()});
+$('pv').addEventListener('close',()=>{$('pvbgl').classList.remove('on');const pv=$('pv');if(pv._pop){pv._pop=0;return}if(WS&&history.state&&history.state.pv)history.back()});
 async function tryWS(code,silent){
   if(!code.trim()){if(!silent)$('wserr').textContent='اكتب الكود الأول';return}
   $('wsgo').disabled=true;if(!silent)$('wserr').textContent='بنتأكد من الكود...';
@@ -1364,6 +1365,41 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 .wpr{display:block;font-style:normal;font-weight:800;color:#e3c26e;font-size:17px;padding-bottom:2px}
 .wsl{display:block;color:#7a7f8a;font-size:13px;margin:-2px 0 6px}
 @media (prefers-reduced-motion:reduce){.hero .aur3d::before{animation:none}}
+</style>
+<style>
+/* ===== Trader page: light pearl theme (different from retail beige) ===== */
+.wsv{background:#eef2f6;color:#1b2230}
+.wsv::before{background:radial-gradient(40% 50% at 15% 25%,rgba(199,154,59,.22),transparent 70%),radial-gradient(35% 45% at 88% 15%,rgba(90,140,220,.20),transparent 70%),radial-gradient(30% 40% at 60% 75%,rgba(150,120,220,.12),transparent 70%)}
+.wsv::after{background-image:linear-gradient(rgba(27,34,48,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(27,34,48,.05) 1px,transparent 1px)}
+.wsh{background:rgba(255,255,255,.72);border-color:rgba(27,34,48,.08);box-shadow:0 1px 0 #fff inset,0 14px 34px -16px rgba(27,34,48,.35)}
+.wsh h2{color:#121826}.wsh button{color:#1b2230;border-color:rgba(27,34,48,.18);background:#fff;box-shadow:0 4px 10px -4px rgba(27,34,48,.25)}
+.wsht2 b{color:#121826}.wsht2 span{color:#5d6675}.wsht2 small{color:#a8792a}
+.wsrch{background:#fff;border-color:rgba(27,34,48,.1);color:#7a8392;box-shadow:0 1px 0 #fff inset,0 8px 20px -12px rgba(27,34,48,.35)}
+.wsrch input{color:#121826}
+.crumb{color:#7a8392}.crumb button{color:#a8792a}
+.fold h3{color:#6b7482}.fold h3::after{background:linear-gradient(90deg,rgba(27,34,48,.15),transparent)}
+.fold button{color:#121826;background:linear-gradient(160deg,#fff,#f6f8fb);border-color:rgba(27,34,48,.08);box-shadow:0 1px 0 #fff inset,0 16px 30px -18px rgba(27,34,48,.45)}
+.fold button small{color:#6b7482}
+.fold button:not(:disabled):hover{box-shadow:0 1px 0 #fff inset,0 22px 40px -18px rgba(168,121,42,.5)}
+.fold button:disabled{opacity:.85}.fold button:disabled b{color:#8c93a0}
+.wsv .orbs i{border-color:#fff}
+.wsv .orbs i.e{background:radial-gradient(circle at 35% 30%,#ffffff,#dfe4ec 50%,#b9c1cd 85%);box-shadow:0 0 0 1.5px rgba(168,121,42,.35),0 10px 18px -4px rgba(27,34,48,.35)}
+.wsv .orbs i.e::before{border-color:rgba(27,34,48,.28)}
+.wchips{background:rgba(238,242,246,.86)}
+.wrow>span{color:#6b7482}
+.wrow button{color:#1b2230;background:#fff;border-color:rgba(27,34,48,.12);box-shadow:0 1px 0 #fff inset,0 4px 10px -5px rgba(27,34,48,.35)}
+.wgrid button{color:#121826;background:#fff;border-color:rgba(27,34,48,.08);box-shadow:0 1px 0 #fff inset,0 16px 30px -18px rgba(27,34,48,.5)}
+.wgrid small{color:#6b7482}.wpr{color:#a8792a}
+.wsno{color:#6b7482}.wsask{color:#1b2230}
+.wsload{background:#eef2f6;color:#1b2230}.wsload b{color:#121826}.wsload small{color:#6b7482}
+.wsh small{background:linear-gradient(90deg,#a8792a,#3d6fc4);-webkit-background-clip:text;background-clip:text}
+/* hero glasses label on light bg */
+.g3w .pill{background:#fff!important;color:#1b2230!important;border-color:rgba(168,121,42,.45)!important;box-shadow:0 6px 16px -6px rgba(27,34,48,.35)}
+.g3w .aura{opacity:.7}
+/* blurred, faded photo behind an opened model */
+.pvbgl{position:fixed;inset:-8%;z-index:2147483000;pointer-events:none;background:#eef2f6 center/cover no-repeat;filter:blur(28px) saturate(1.1);opacity:0;transform:scale(1.08);transition:opacity .45s,background-image .45s}
+.pvbgl.on{opacity:.55}
+body.wsmode #pv::backdrop{background:rgba(238,242,246,.45);backdrop-filter:blur(6px)}
 </style>
 </body>
 </html>
