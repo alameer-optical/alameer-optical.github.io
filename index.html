@@ -667,12 +667,12 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 <div class="gdiv" aria-hidden="true"><svg viewBox="0 0 64 20"><circle cx="16" cy="10" r="8"/><circle cx="48" cy="10" r="8"/><path d="M24 9q8-5 16 0M8 8 1 5M56 8l7-3"/></svg></div>
 <section class="band svc-band" id="services"><div class="wrap">
   <span class="kick">خدماتنا</span><h2>كل اللي عينك محتاجاه</h2>
-  <ul class="svl">
-    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="8" height="7" rx="3"/><rect x="14" y="9" width="8" height="7" rx="3"/><path d="M10 11q2-2 4 0"/></svg></i><div><b>نظارات طبية</b><span>فريمات لكل الأذواق، والعدسات على مقاسك.</span></div></li>
-    <li><i><svg viewBox="0 0 24 24"><path d="M2 10h20" stroke="currentColor" stroke-width="2"/><path d="M3 10h8v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4zM13 10h8v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4z" fill="currentColor"/></svg></i><div><b>نظارات شمس</b><span>رجالي وحريمي، تحمي عينك وتكمّل شكلك.</span></div></li>
-    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><div><b>عدسات لاصقة</b><span>طبية وملوّنة، ومحاليل العناية بيها.</span></div></li>
-    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2.1 2.1 0 0 1-3-3l8.4-8.4"/></svg></i><div><b>صيانة وتصليح</b><span>تظبيط الفريم وتغيير المسامير والبادات والعدسات.</span></div></li>
-  </ul>
+  <div class="sv4">
+    <a href="#shop" data-sv="o"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="8" height="7" rx="3"/><rect x="14" y="9" width="8" height="7" rx="3"/><path d="M10 11q2-2 4 0"/></svg></i><b>نظارات طبية</b><span>فريمات لكل الأذواق، والعدسات على مقاسك.</span><small>شوف الموديلات <em aria-hidden="true">←</em></small></a>
+    <a href="#shop" data-sv="s"><i><svg viewBox="0 0 24 24"><path d="M2 10h20" stroke="currentColor" stroke-width="2"/><path d="M3 10h8v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4zM13 10h8v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4z" fill="currentColor"/></svg></i><b>نظارات شمس</b><span>رجالي وحريمي، تحمي عينك وتكمّل شكلك.</span><small>شوف الموديلات <em aria-hidden="true">←</em></small></a>
+    <a href="https://wa.me/201208385664?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%AF%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D8%A7%D8%B5%D9%82%D8%A9" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></i><b>عدسات لاصقة</b><span>طبية وملوّنة، ومحاليل العناية بيها.</span><small>اسأل واتساب <em aria-hidden="true">←</em></small></a>
+    <a href="https://wa.me/201208385664?text=%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%86%D8%B6%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2.1 2.1 0 0 1-3-3l8.4-8.4"/></svg></i><b>صيانة وتصليح</b><span>تظبيط الفريم وتغيير المسامير والبادات والعدسات.</span><small>اسأل واتساب <em aria-hidden="true">←</em></small></a>
+  </div>
 </div></section>
 <dialog class="cart" id="cart" aria-labelledby="cartt">
   <div class="ch"><h3 id="cartt">السلة</h3><button class="x2" type="button" id="cartx" aria-label="إغلاق">×</button></div>
@@ -1426,8 +1426,26 @@ body.wsmode #pv::backdrop{background:rgba(238,242,246,.45);backdrop-filter:blur(
 /* "focus" effect: things come into focus like a lens as they scroll in */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const scan=()=>document.querySelectorAll('.band h2,.pc,.wc,.fold button,.svl li').forEach(el=>{if(!el.dataset.fz){el.dataset.fz=1;el.classList.add('fz');io.observe(el)}});
+const scan=()=>document.querySelectorAll('.band h2,.pc,.wc,.fold button,.sv4 a').forEach(el=>{if(!el.dataset.fz){el.dataset.fz=1;el.classList.add('fz');io.observe(el)}});
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();})();
+</script>
+<style>
+/* services: 2x2 tiles */
+.sv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:900px){.sv4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.sv4 a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 14px 14px;border-radius:20px;background-color:var(--bg);border:1px solid var(--line);color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 14px 30px -18px rgba(20,16,8,.45);transition:transform .2s,box-shadow .2s}
+.sv4 a::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;inset-inline-end:-40px;top:-40px;background:radial-gradient(closest-side,rgba(199,154,59,.18),transparent);pointer-events:none}
+.sv4 a:hover{transform:translateY(-3px);box-shadow:0 20px 36px -18px rgba(20,16,8,.5)}
+.sv4 a:active{transform:scale(.98)}
+.sv4 i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#0b0b0a;background:radial-gradient(circle at 32% 28%,#fff3cf,#e3c26e 38%,#b8862f 75%,#8a6220);box-shadow:0 10px 18px -8px rgba(138,98,32,.7),inset 0 -3px 6px rgba(0,0,0,.18);margin-bottom:8px}
+.sv4 svg{width:26px;height:26px}
+.sv4 b{font-size:17px;line-height:1.3}
+.sv4 span{font-size:13px;color:var(--mute);line-height:1.5;flex:1}
+.sv4 small{margin-top:8px;font-weight:700;font-size:13px;color:var(--gold)}
+.sv4 em{font-style:normal;display:inline-block;transition:transform .2s}.sv4 a:hover em{transform:translateX(-4px)}
+</style>
+<script>
+document.querySelectorAll('[data-sv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const b=document.querySelector('#ctabs [data-t="'+a.dataset.sv+'"]');if(b)b.click();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}));
 </script>
 </body>
 </html>
