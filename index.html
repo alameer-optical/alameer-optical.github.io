@@ -1354,9 +1354,12 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 .pc:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(20,16,8,.06),0 22px 40px -12px rgba(20,16,8,.3)}
 .pc:active,.wgrid button:active,.fold button:active{transform:translateY(1px) scale(.985)}
 /* icon buttons */
-.ib{background:linear-gradient(180deg,#fff,#f3efe6);box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,0,0,.05) inset,0 4px 10px -2px rgba(20,16,8,.18);transition:transform .15s,box-shadow .15s}
-.ib:active{transform:translateY(1px);box-shadow:0 1px 0 #fff inset,0 2px 4px -1px rgba(20,16,8,.2)}
-.ib svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ib{width:44px;height:44px;border-radius:50%;background-color:#faf6ec;color:#a8792a;border:1px solid rgba(199,154,59,.45);box-shadow:0 6px 14px -8px rgba(120,86,24,.55);transition:transform .15s,box-shadow .15s,background-color .2s}
+.ib.gd{color:#a8792a}
+.ib:hover{background-color:#f3e8cc}
+.ib:active{transform:scale(.94);box-shadow:0 2px 6px -4px rgba(120,86,24,.6)}
+.ib svg{width:21px;height:21px;stroke-width:2.1}
+.mnu span{background:#a8792a;width:18px}.mnu span:nth-child(2){width:12px;margin-inline-start:6px}
 .btn{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.12) inset,0 10px 22px -8px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 10px -4px rgba(0,0,0,.35)}
 .chip,.ctabs button{box-shadow:0 1px 0 #fff inset,0 3px 8px -3px rgba(20,16,8,.18)}
