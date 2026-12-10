@@ -478,6 +478,8 @@ body.ordmode{overflow:hidden}
 .ordg figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 28px -16px rgba(27,34,48,.45)}
 .ordg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e4dc}
 .ordg figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}.ordg figcaption span{color:#6b7482;flex:1}.ordg em{font-style:normal;font-weight:800;color:#a8792a;font-size:18px}
+.pv .big img.pvold{position:absolute;inset:0;pointer-events:none}
+#pvth button{transition:border-color .25s,background-color .25s,transform .2s}#pvth button[aria-current=true]{transform:scale(1.03)}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative;width:100%}.wc{position:relative}
@@ -960,14 +962,24 @@ function open(id,k){
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
   $('pvt').textContent='موديل '+m.id+' · '+m.sh;
   const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';if(WS){const bl=$('pvbgl');bl.style.backgroundImage='url("'+big+'")';bl.classList.add('on')}pi.alt='موديل '+m.id+' '+im[1];
-  if(pi.dataset.big!==big){pi.dataset.big=big;pi.src=BASE+m.d+'/'+im[0]+'_t.webp';const L=new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};L.src=big}
+  if(pi.dataset.big!==big){
+    const same=PV&&PV.id===id&&$('pv').open,dir=same?((k>PV.k)?1:-1):0;
+    if(same&&pi.src&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const old=pi.cloneNode();old.removeAttribute('id');old.className='pvold';$('pvbig').appendChild(old);
+      old.animate([{opacity:1,transform:'translateX(0) scale(1)'},{opacity:0,transform:'translateX('+(dir*-40)+'px) scale(.985)'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>old.remove();
+      pi.animate([{opacity:0,transform:'translateX('+(dir*40)+'px) scale(1.015)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+    }
+    pi.dataset.big=big;const T=BASE+m.d+'/'+im[0]+'_t.webp';
+    if(PRE[big]&&PRE[big].complete)pi.src=big;else{pi.src=T;const L=PRE[big]||new Image();L.decoding='async';L.onload=()=>{if(pi.dataset.big===big)pi.src=big};if(!L.src)L.src=big;PRE[big]=L}
+  }
+  m.im.forEach(x=>{const u=BASE+m.d+'/'+x[0]+'.webp';if(!PRE[u]){const L=new Image();L.decoding='async';L.src=u;PRE[u]=L}});
   $('pvc').textContent=im[1];
   {const sp=document.querySelector('#pv .spec');if(sp)sp.hidden=matOf(m)!=='a'}
   $('pvp').innerHTML=WS?(SITE.wsShow?'<span class="prc">'+priceHTML(p)+'</span><small class="wsl">سعر الجملة للقطعة</small>':'')+(m.q!=null?'<span class="wsqty">'+(m.q>0?'متاح '+num(m.q)+' قطعة':'الموديل خلص حالياً')+'</span>':''):'<span class="prc">'+priceHTML(p)+'</span>'+(WS?'':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
   const th=$('pvth');
   if(th.dataset.id!==m.id){th.dataset.id=m.id;th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async">'+esc(x[1])+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b){open(id,+b.dataset.k);auto()}}}
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
-  const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
   const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
   PV={id,k,n:m.im.length};PVQ=1;$('pvqn').textContent=1;
   $('pvwa').innerHTML='<svg><use href="#wa"/></svg>'+(WS&&!SITE.wsShow?'اسأل على السعر واتساب':'اسأل عليها واتساب');
@@ -977,7 +989,7 @@ function open(id,k){
 window.openModel=(id,f)=>{const m=CAT.find(x=>x.id===id);if(m)open(id,Math.max(0,m.im.findIndex(x=>x[0]===f)))};
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b){open(b.dataset.id,0);auto()}});
 $('bs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){open(b.dataset.id,0);auto()}});
-let PV=null,PVT=null;
+let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
 $('pvn').onclick=()=>{go(1);auto()};$('pvpv').onclick=()=>{go(-1);auto()};
