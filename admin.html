@@ -61,6 +61,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
+<datalist id="gclist"></datalist>
 <header><b>لوحة تحكم الأمير</b><a href="./" target="_blank">افتح الموقع</a><button id="logout" type="button" hidden>خروج</button></header>
 
 <main id="auth">
@@ -174,10 +175,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <script>
 const grpHTML=(p,m)=>'<label>المجموعة (اختياري)</label><div class="grp2"><input type="text" id="'+p+'gc" list="gclist" placeholder="كود: مثلاً A1" value="'+esc((m&&m.gc)||'')+'"><input type="text" id="'+p+'gn" placeholder="اسم: مثلاً أسيتيت كوري" value="'+esc((m&&m.gn)||'')+'"></div><p class="hint">النضارات اللي ليها نفس الكود بتتجمع في فولدر واحد في صفحة الجملة.</p>';
-const grpList=()=>{const M={};CAT.forEach(m=>{if(m.gc)M[m.gc]=m.gn||M[m.gc]||''});return M};
-const grpFill=()=>{const M=grpList();$('gclist').innerHTML=Object.keys(M).map(c=>'<option value="'+esc(c)+'">'+esc(M[c])+'</option>').join('')};
+const grpList=()=>{const M={};(CAT||[]).forEach(m=>{if(m.gc)M[m.gc]=m.gn||M[m.gc]||''});return M};
+const grpFill=()=>{if(!$('gclist'))return;const M=grpList();$('gclist').innerHTML=Object.keys(M).map(c=>'<option value="'+esc(c)+'">'+esc(M[c])+'</option>').join('')};
 const grpBind=p=>{$(p+'gc').addEventListener('input',()=>{const M=grpList(),c=$(p+'gc').value.trim();if(M[c]&&!$(p+'gn').value.trim())$(p+'gn').value=M[c]})};
-const grpRead=(p,m)=>{const c=$(p+'gc').value.trim(),n=$(p+'gn').value.trim();if(c){m.gc=c;if(n)m.gn=n;else delete m.gn;CAT.forEach(x=>{if(x.gc===c&&n)x.gn=n})}else{delete m.gc;delete m.gn}};
+const grpRead=(p,m)=>{const c=$(p+'gc').value.trim(),n=$(p+'gn').value.trim();if(c){m.gc=c;if(n)m.gn=n;else delete m.gn;(CAT||[]).forEach(x=>{if(x.gc===c&&n)x.gn=n})}else{delete m.gc;delete m.gn}};
 
 const visHTML=(name,v)=>'<label>تتعرض فين؟</label><div class="vis">'+[['b','الجملة والقطاعي'],['w','الجملة بس'],['r','القطاعي بس']].map(x=>'<label><input type="radio" name="'+name+'" value="'+x[0]+'"'+((v||'b')===x[0]?' checked':'')+'><span>'+x[1]+'</span></label>').join('')+'</div>';
 const visVal=name=>(document.querySelector('input[name="'+name+'"]:checked')||{}).value||'b';
@@ -439,6 +440,5 @@ $('save').onclick=async()=>{
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 authView();
 </script>
-<datalist id="gclist"></datalist>
 </body>
 </html>
