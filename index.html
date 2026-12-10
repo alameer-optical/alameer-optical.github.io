@@ -465,7 +465,7 @@ body.wsmode .gdiv{display:none!important}
 .fold button.grp .orbs i{box-shadow:0 0 0 1.5px #3d6fc4,0 10px 18px -4px rgba(27,34,48,.35)}
 .wsdone{background:#f6f1e3;border:1px solid #e7d9b4;border-radius:16px;padding:14px;margin-bottom:12px;text-align:center}.wsdone p{margin:0 0 10px}
 .wsshare{width:100%;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff}
-.pvq{display:none;align-items:center;gap:10px;margin:4px 0 10px}body.wsmode .pvq{display:flex}
+.pvq{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
 .pvq span{font-weight:700;color:var(--mute)}.pvq b{min-width:36px;text-align:center;font-size:20px}
 .pvq button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font:inherit;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
 .wsimg{display:none;width:100%;margin-top:8px;background:#fff;color:#128c4a;border:2px solid #25d366}body.wsmode .wsimg{display:inline-flex}.wsimg svg{width:22px;height:22px}
@@ -1099,10 +1099,10 @@ $('citems').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 const openCart=()=>{drawCart();const d=$('cart');try{d.showModal()}catch(e){d.setAttribute('open','')}};
 $('cartb').onclick=openCart;$('cartx').onclick=()=>$('cart').close();
 $('cart').addEventListener('click',e=>{if(e.target===$('cart'))$('cart').close()});
-const addPV=()=>{if(!PV)return false;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(!f)CART.push({id:PV.id,k:PV.k,q:1});saveCart();return true};
+const addPV=()=>{if(!PV)return false;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q=Math.max(f.q,PVQ);else CART.push({id:PV.id,k:PV.k,q:PVQ});saveCart();return true};
 $('pvbuy').onclick=()=>{if(!addPV())return;$('pv').close();openCart();setTimeout(()=>{$('cform').scrollIntoView({behavior:'smooth',block:'start'});$('cn').focus({preventScroll:true})},250)};
 let PVQ=1;$('pvq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;PVQ=Math.max(1,Math.min(999,PVQ+ +b.dataset.q));$('pvqn').textContent=PVQ});
-$('pvadd').onclick=()=>{if(!PV)return;const q=WS?PVQ:1;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q+=q;else CART.push({id:PV.id,k:PV.k,q});saveCart();$('pv').close();toast((q>1?q+' قطع ':'')+'اتضافت للسلة ✓');const b=$('cartb');b.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450})};
+$('pvadd').onclick=()=>{if(!PV)return;const q=PVQ;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q+=q;else CART.push({id:PV.id,k:PV.k,q});saveCart();PVQ=1;$('pvqn').textContent=1;toast((q>1?q+' قطع ':'')+'اتضافت للسلة ✓ – تقدر تختار لون أو موديل تاني');const b=$('cartb');b.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450})};
 document.querySelectorAll('input[name=cd]').forEach(r=>r.onchange=()=>{$('caddr').hidden=document.querySelector('input[name=cd]:checked').value==='shop'});
 try{const c=JSON.parse(localStorage.getItem('amr_cust')||'{}');['cn','cp','ca'].forEach(k=>{if(c[k])$(k).value=c[k]})}catch(e){}
 $('cform').addEventListener('submit',e=>{e.preventDefault();
@@ -1120,6 +1120,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   if(WS){wsShareOrder(L,t);return}
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;
+  CART=[];saveCart();
   location.href=url;
 });
 
@@ -1142,7 +1143,8 @@ async function wsShareOrder(L,t){
   const code=L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_');
   const link=location.origin+location.pathname+'#o='+encodeURIComponent(code);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t+'🖼️ صور النضارات اللي اخترتها:\n'+link);
-  $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').classList.add('wsok');$('cdone').querySelector('b').textContent='طلبك جاهز ✓ بيفتح واتساب الأمير…';
+  $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').classList.add('wsok');$('cdone').querySelector('b').textContent='طلبك اتبعت ✓ بيفتح واتساب الأمير…';
+  CART=[];saveCart();
   location.href=url;
 }
 function showOrder(code){
@@ -1155,7 +1157,7 @@ $('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length
   let t='🛍️ طلب جملة – صور النضارات\n\n';L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});
   const n=$('cn').value.trim(),p=$('cp').value.trim();if(n||p)t+='\n'+(n?'الاسم: '+n+'\n':'')+(p?'الموبايل: '+p+'\n':'');
   const files=await prepFiles(L);
-  if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t})}catch(e){}}
+  if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t});CART=[];saveCart();drawCart();toast('الصور اتبعتت ✓ والسلة اتفضّت')}catch(e){}}
   else toast('موبايلك مش بيدعم إرسال الصور، استخدم الزرار الأخضر');};
 $('cclear').onclick=()=>{CART=[];saveCart();drawCart();$('cart').close()};
 badge();
