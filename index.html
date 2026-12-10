@@ -468,6 +468,7 @@ body.wsmode .gdiv{display:none!important}
 .pvq{display:none;align-items:center;gap:10px;margin:4px 0 10px}body.wsmode .pvq{display:flex}
 .pvq span{font-weight:700;color:var(--mute)}.pvq b{min-width:36px;text-align:center;font-size:20px}
 .pvq button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font:inherit;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
+.wsimg{display:none;width:100%;margin-top:8px;background:#fff;color:#128c4a;border:2px solid #25d366}body.wsmode .wsimg{display:inline-flex}.wsimg svg{width:22px;height:22px}
 .wshint2{display:none;margin-top:8px;color:var(--mute);font-size:13px;text-align:center}body.wsmode .wshint2{display:block}
 body.wsmode #cdone p{display:none}
 .ordv{position:fixed;inset:0;z-index:95;overflow:auto;background:#eef2f6;padding:16px 0 40px}.ordv[hidden]{display:none}
@@ -705,7 +706,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked>توصيل للبيت</label><label><input type="radio" name="cd" value="shop">هستلم من المحل</label></div>
     <div id="caddr"><label for="ca">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea></div>
     <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
-    <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><small class="wshint2">الطلب هيروح على واتساب الأمير 01208385664 على طول، ومعاه لينك فيه صور كل النضارات اللي اخترتها.</small>
+    <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
   </form>
   <div id="cdone" hidden class="cdone"><b>طلبك جاهز ✓</b><p class="muted">لو الواتساب ماتفتحش لوحده، دوس على الزرار ده وابعت الرسالة علشان نأكد طلبك.</p><a class="btn b-wa" id="cwa" href="#" rel="noopener"><svg><use href="#wa"/></svg>افتح الواتساب وابعت الطلب</a><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
@@ -1086,7 +1087,7 @@ function line(x){const m=CAT.find(y=>y.id===x.id);if(!m)return null;const im=m.i
   const before=p.old||p.now,after=p.now;
   return{m,im,before,after,q:x.q}}
 function drawCart(){
-  const L=CART.map(line).filter(Boolean);
+  const L=CART.map(line).filter(Boolean);if(WS&&L.length&&navigator.canShare)prepFiles(L);
   if(!L.length){$('citems').innerHTML='<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
   $('citems').innerHTML=L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(l.im[1])+'</small>'+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
@@ -1150,6 +1151,12 @@ function showOrder(code){
   $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
 }
 
+$('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length)return;
+  let t='🛍️ طلب جملة – صور النضارات\n\n';L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});
+  const n=$('cn').value.trim(),p=$('cp').value.trim();if(n||p)t+='\n'+(n?'الاسم: '+n+'\n':'')+(p?'الموبايل: '+p+'\n':'');
+  const files=await prepFiles(L);
+  if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t})}catch(e){}}
+  else toast('موبايلك مش بيدعم إرسال الصور، استخدم الزرار الأخضر');};
 $('cclear').onclick=()=>{CART=[];saveCart();drawCart();$('cart').close()};
 badge();
 /* الفاترينة */
