@@ -1160,6 +1160,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\n\n'}else{
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
   t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n';if(A<B)t+='الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n';t+='المطلوب دفعه: '+num(A)+' ج\n\n';}
+  if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
   t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
   if(WS){wsShareOrder(L,t);return}
