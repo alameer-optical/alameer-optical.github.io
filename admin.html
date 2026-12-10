@@ -194,7 +194,7 @@ const visVal=name=>(document.querySelector('input[name="'+name+'"]:checked')||{}
 
 const isNewA=m=>m.at&&(Date.now()-new Date(m.at+'T00:00:00').getTime())<10*864e5;const daysLeft=m=>Math.max(1,Math.ceil(10-(Date.now()-new Date(m.at+'T00:00:00').getTime())/864e5));
 
-const REPO='paulasaber51-ops/alameer-website',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
+const REPO='alameer-optical/alameer-optical.github.io',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
 const CATS=[['m','رجالي'],['w','سيدات'],['k','أطفالي'],['y','شبابي']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
