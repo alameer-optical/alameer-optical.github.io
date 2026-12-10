@@ -113,6 +113,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <p class="hint">لو مقفولة: التاجر يشوف الصور بس وزرار «اسأل على السعر واتساب».</p>
       <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
+    <div class="card">
+      <h2>🚚 الشحن والدفع (القطاعي)</h2>
+      <p class="hint">زبون التوصيل بيدفع الشحن الأول عشان يأكد طلبه، والباقي عند الاستلام. سيب أي طريقة فاضية لو مش عايزها تظهر.</p>
+      <label for="payShip">مصاريف الشحن (لكل مصر)</label><input id="payShip" type="number" min="0" inputmode="numeric" placeholder="مثلاً 70">
+      <label for="payInsta">عنوان إنستاباي</label><input id="payInsta" type="text" dir="ltr" placeholder="name@instapay">
+      <label for="payInstaL">لينك إنستاباي (اختياري)</label><input id="payInstaL" type="url" dir="ltr" placeholder="https://ipn.eg/S/...">
+      <label for="payWallet">رقم المحفظة (فودافون كاش أو غيره)</label><input id="payWallet" type="tel" dir="ltr" placeholder="010...">
+      <label for="payCard">لينك الدفع بالكارت (Paymob / Kashier)</label><input id="payCard" type="url" dir="ltr" placeholder="https://...">
+    </div>
   </section>
 
   <section id="t2" hidden>
@@ -265,7 +274,7 @@ function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه 
 /* ملء */
 function fill(){
   const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';
-  $('price').value=SITE.price;$('slide').value=SITE.slide||30;$('wsp').value='';
+  $('price').value=SITE.price;$('slide').value=SITE.slide||30;{const P=SITE.pay||{};$('payShip').value=P.ship||'';$('payInsta').value=P.insta||'';$('payInstaL').value=P.instaL||'';$('payWallet').value=P.wallet||'';$('payCard').value=P.card||''}$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
   prev();list();lzDraw();
@@ -273,7 +282,7 @@ function fill(){
 }
 let WSD=null;
 function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
-['price','pText','pSub','pPct','ht','at','ax','wsp','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+['price','pText','pSub','pPct','ht','at','ax','wsp','slide','payShip','payInsta','payInstaL','payWallet','payCard'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
 $('pOn').addEventListener('change',mark);$('wsShow').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
@@ -426,7 +435,7 @@ $('save').onclick=async()=>{
   try{
     SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim(),pct:Math.min(90,Math.max(0,+$('pPct').value||0))};delete SITE.discount;delete SITE.discountOn;delete SITE.bogo;delete SITE.offers;
     lzRead();
-    SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);
+    SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);SITE.pay={ship:+$('payShip').value||0,insta:$('payInsta').value.trim(),instaL:$('payInstaL').value.trim(),wallet:$('payWallet').value.trim(),card:$('payCard').value.trim()};
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
     {const wp=+$('wsp').value||250;const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.wsp={price:wp,per};delete SITE.ws;}
     const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(SITE,null,1)}]);

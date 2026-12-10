@@ -480,6 +480,15 @@ body.ordmode{overflow:hidden}
 .ordg figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}.ordg figcaption span{color:#6b7482;flex:1}.ordg em{font-style:normal;font-weight:800;color:#a8792a;font-size:18px}
 .pv .big img.pvold{position:absolute;inset:0;pointer-events:none}
 #pvth button{transition:border-color .25s,background-color .25s,transform .2s}#pvth button[aria-current=true]{transform:scale(1.03)}
+.cpay{padding:4px 2px}.cpay h4{margin:6px 0 12px;font-size:18px}
+.cpamt{display:flex;justify-content:space-between;align-items:center;background:#f6f1e3;border:1px solid #e7d9b4;border-radius:14px;padding:12px 16px;font-weight:700}.cpamt b{font-size:22px;color:#a8792a}
+.cpm{display:grid;gap:10px;margin:12px 0}
+.cpo{display:block;cursor:pointer}.cpo input{position:absolute;opacity:0}.cpo span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg)}
+.cpo input:checked+span{border-color:#c79a3b;box-shadow:0 0 0 3px rgba(199,154,59,.18)}
+.cpo em{font-style:normal;font-weight:800;width:100%}.cpo b{font-size:17px;letter-spacing:.3px}
+.cpcopy{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;cursor:pointer}
+.cpgo{display:inline-block;background:#0b0b0a;color:#e3c26e;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 14px;font-size:14px}
+.cpback{display:block;margin:10px auto 0;font:inherit;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative;width:100%}.wc{position:relative}
@@ -711,6 +720,14 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
   </form>
+  <div id="cpay" hidden class="cpay">
+    <h4>خطوة أخيرة: ادفع الشحن عشان نأكد طلبك</h4>
+    <div class="cpamt"><span>مصاريف الشحن</span><b id="cpship"></b></div>
+    <p class="muted" id="cprest"></p>
+    <div class="cpm" id="cpm"></div>
+    <button class="btn b-wa" type="button" id="cpdone"><svg><use href="#wa"/></svg>دفعت – أكّد الطلب على واتساب</button>
+    <button class="cpback" type="button" id="cpback">رجوع لتعديل البيانات</button>
+  </div>
   <div id="cdone" hidden class="cdone"><b>طلبك جاهز ✓</b><p class="muted">لو الواتساب ماتفتحش لوحده، دوس على الزرار ده وابعت الرسالة علشان نأكد طلبك.</p><a class="btn b-wa" id="cwa" href="#" rel="noopener"><svg><use href="#wa"/></svg>افتح الواتساب وابعت الطلب</a><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1103,9 +1120,9 @@ function drawCart(){
   if(!L.length){$('citems').innerHTML='<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
   $('citems').innerHTML=L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(l.im[1])+'</small>'+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
-  if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>'+N+' نضارة</span><span></span></div><small class="muted">طلب جملة: هنكلمك على واتساب بالأسعار والإجمالي.</small>';$('cform').hidden=false;$('cdone').hidden=true;return}
+  if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>'+N+' نضارة</span><span></span></div><small class="muted">طلب جملة: هنكلمك على واتساب بالأسعار والإجمالي.</small>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
   $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
-  $('cform').hidden=false;$('cdone').hidden=true;
+  $('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;
 }
 $('citems').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=CART[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<=0)CART.splice(+b.dataset.i,1);saveCart();drawCart()});
 const openCart=()=>{drawCart();const d=$('cart');try{d.showModal()}catch(e){d.setAttribute('open','')}};
@@ -1130,6 +1147,8 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
   if(WS){wsShareOrder(L,t);return}
+  const P=SITE.pay||{};const methods=[P.insta&&'insta',P.wallet&&'wallet',P.card&&'card'].filter(Boolean);
+  if(ship&&+P.ship>0&&methods.length){payStep(t,A,P,methods);return}
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;
   CART=[];saveCart();
@@ -1171,6 +1190,22 @@ $('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length
   const files=await prepFiles(L);
   if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t});CART=[];saveCart();drawCart();toast('الصور اتبعتت ✓ والسلة اتفضّت')}catch(e){}}
   else toast('موبايلك مش بيدعم إرسال الصور، استخدم الزرار الأخضر');};
+function payStep(t,A,P,methods){
+  $('cform').hidden=true;$('cpay').hidden=false;
+  $('cpship').textContent=num(P.ship)+' ج';$('cprest').textContent='الباقي ('+num(A)+' ج) بتدفعه للمندوب لما تستلم النضارة.';
+  const cp=(v)=>'<button type="button" class="cpcopy" data-copy="'+esc(v)+'">نسخ</button>';
+  const M={insta:['إنستاباي','<b dir="ltr">'+esc(P.insta)+'</b>'+cp(P.insta)+(P.instaL?'<a class="cpgo" href="'+esc(P.instaL)+'" target="_blank" rel="noopener">افتح إنستاباي وادفع</a>':'')],
+    wallet:['فودافون كاش / محفظة','<b dir="ltr">'+esc(P.wallet)+'</b>'+cp(P.wallet)],
+    card:['كارت (فيزا / ميزة)','<a class="cpgo" href="'+esc(P.card)+'" target="_blank" rel="noopener">ادفع بالكارت</a>']};
+  $('cpm').innerHTML=methods.map((k,i)=>'<label class="cpo"><input type="radio" name="cpw" value="'+k+'"'+(i?'':' checked')+'><span><em>'+M[k][0]+'</em>'+M[k][1]+'</span></label>').join('');
+  $('cpdone').onclick=()=>{const k=(document.querySelector('input[name=cpw]:checked')||{}).value||methods[0];
+    const tt=t+'\n✅ دفعت مصاريف الشحن: '+num(P.ship)+' ج عن طريق '+M[k][0]+'\nالباقي عند الاستلام: '+num(A)+' ج\n(هبعت صورة التحويل هنا)';
+    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(tt);
+    $('cpay').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').querySelector('b').textContent='طلبك اتبعت ✓ ابعت صورة التحويل في نفس المحادثة';
+    CART=[];saveCart();location.href=url};
+  $('cpback').onclick=()=>{$('cpay').hidden=true;$('cform').hidden=false};
+}
+$('cpm').addEventListener('click',e=>{const b=e.target.closest('.cpcopy');if(!b)return;const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('اتنسخ ✓')).catch(()=>{prompt('انسخ:',v)})});
 $('cclear').onclick=()=>{CART=[];saveCart();drawCart();$('cart').close()};
 badge();
 /* الفاترينة */
