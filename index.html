@@ -347,7 +347,8 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <div class="more"><button class="btn b1" id="moreb" type="button">اعرض موديلات أكتر</button></div>
 </div></section>
 <div class="wsload" id="wsload" hidden><div><span class="wsring"></span><b>قسم التجار</b><small>بنجهّز التشكيلة…</small></div></div>
-<script>if(/^#(gomla|ws)/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
+<div class="ordv" id="ordv" hidden><div class="wrap"><div class="ordh"><b>صور الطلب</b><small id="ordn"></small></div><div class="ordg" id="ordg"></div></div></div>
+<script>if(/^#o=/.test(location.hash))document.body.classList.add('ordmode');if(/^#(gomla|ws)/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
 <div class="pvbgl" id="pvbgl" aria-hidden="true"></div>
 <section class="band wsv" id="wsv" hidden><div class="wrap">
   <div class="wshero" id="wshero"><div class="stage g3 g3w" id="g3W" aria-hidden="true">
@@ -468,7 +469,14 @@ body.wsmode .gdiv{display:none!important}
 .pvq span{font-weight:700;color:var(--mute)}.pvq b{min-width:36px;text-align:center;font-size:20px}
 .pvq button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font:inherit;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
 .wshint2{display:none;margin-top:8px;color:var(--mute);font-size:13px;text-align:center}body.wsmode .wshint2{display:block}
-body.wsmode #cdone p,body.wsmode #cdone #cwa{display:none}
+body.wsmode #cdone p{display:none}
+.ordv{position:fixed;inset:0;z-index:95;overflow:auto;background:#eef2f6;padding:16px 0 40px}.ordv[hidden]{display:none}
+body.ordmode{overflow:hidden}
+.ordh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 16px 12px}.ordh b{font-size:22px}.ordh small{color:#6b7482}
+.ordg{display:grid;gap:12px;padding:0 16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ordg figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 28px -16px rgba(27,34,48,.45)}
+.ordg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e4dc}
+.ordg figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}.ordg figcaption span{color:#6b7482;flex:1}.ordg em{font-style:normal;font-weight:800;color:#a8792a;font-size:18px}
 .nw{position:absolute;z-index:3;top:10px;inset-inline-start:10px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#0b0b0a;font-weight:800;font-size:13px;padding:3px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(199,154,59,.45);animation:nwp 2.4s ease-in-out infinite}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative;width:100%}.wc{position:relative}
@@ -697,7 +705,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked>توصيل للبيت</label><label><input type="radio" name="cd" value="shop">هستلم من المحل</label></div>
     <div id="caddr"><label for="ca">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea></div>
     <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
-    <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><small class="wshint2">هيتبعت صور النضارات كلها مع تفاصيل الطلب. اختار واتساب وبعدين محادثة الأمير للنظارات 01208385664.</small>
+    <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><small class="wshint2">الطلب هيروح على واتساب الأمير 01208385664 على طول، ومعاه لينك فيه صور كل النضارات اللي اخترتها.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
   </form>
   <div id="cdone" hidden class="cdone"><b>طلبك جاهز ✓</b><p class="muted">لو الواتساب ماتفتحش لوحده، دوس على الزرار ده وابعت الرسالة علشان نأكد طلبك.</p><a class="btn b-wa" id="cwa" href="#" rel="noopener"><svg><use href="#wa"/></svg>افتح الواتساب وابعت الطلب</a><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
@@ -1078,7 +1086,7 @@ function line(x){const m=CAT.find(y=>y.id===x.id);if(!m)return null;const im=m.i
   const before=p.old||p.now,after=p.now;
   return{m,im,before,after,q:x.q}}
 function drawCart(){
-  const L=CART.map(line).filter(Boolean);if(WS&&L.length)prepFiles(L);
+  const L=CART.map(line).filter(Boolean);
   if(!L.length){$('citems').innerHTML='<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
   $('citems').innerHTML=L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(l.im[1])+'</small>'+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
@@ -1130,14 +1138,16 @@ async function orderImg(l){
 let PREP={sig:'',p:null};
 function prepFiles(L){const sig=L.map(l=>l.m.id+':'+l.m.im.indexOf(l.im)+':'+l.q).join('|');if(PREP.sig!==sig){PREP={sig,p:Promise.all(L.map(orderImg)).catch(()=>null)}}return PREP.p}
 async function wsShareOrder(L,t){
-  const links=L.map(l=>BASE+l.m.d+'/'+l.im[0]+'.webp');
-  const fb='https://wa.me/'+WA+'?text='+encodeURIComponent(t+'\n'+links.join('\n'));
-  const files=await prepFiles(L);
-  if(files&&navigator.canShare&&navigator.canShare({files})){
-    try{await navigator.share({files,text:t});$('cform').hidden=true;$('cdone').hidden=false;$('cdone').classList.add('wsok');$('cdone').querySelector('b').textContent='طلبك اتبعت ✓ هنكلمك على واتساب';return}
-    catch(e){if(e&&e.name==='AbortError')return}
-  }
-  location.href=fb;
+  const code=L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_');
+  const link=location.origin+location.pathname+'#o='+encodeURIComponent(code);
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t+'🖼️ صور النضارات اللي اخترتها:\n'+link);
+  $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').classList.add('wsok');$('cdone').querySelector('b').textContent='طلبك جاهز ✓ بيفتح واتساب الأمير…';
+  location.href=url;
+}
+function showOrder(code){
+  const items=code.split('_').map(x=>{const[a,b,c]=x.split('.');const m=ALL.find(y=>y.id===a);return m?{m,im:m.im[+b]||m.im[0],q:+c||1}:null}).filter(Boolean);
+  $('ordg').innerHTML=items.map((x,i)=>'<figure><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption></figure>').join('');
+  $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
 }
 
 $('cclear').onclick=()=>{CART=[];saveCart();drawCart();$('cart').close()};
@@ -1166,7 +1176,8 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
-  if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true}
+  if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
+  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
