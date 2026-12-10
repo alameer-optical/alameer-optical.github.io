@@ -109,8 +109,6 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <p class="hint">ده السعر لأي نضارة ملهاش سعر خاص. تقدر تحط لكل نضارة سعر قطاعي وجملة مختلفين وانت بتضيفها أو تعدّلها.</p>
       <div class="sw" style="margin-top:14px"><span>💰 اعرض أسعار الجملة للتجار</span><input id="wsShow" type="checkbox"></div>
       <p class="hint">لو مقفولة: التاجر يشوف الصور بس وزرار «اسأل على السعر واتساب».</p>
-      <label for="wsc">كود التجار</label><input id="wsc" type="text" inputmode="numeric" placeholder="9298">
-      <p class="hint" id="wshint">أسعار الجملة بتتشفّر بالكود ده. لو غيّرت الكود، اديه للتجار.</p>
       <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
   </section>
@@ -259,15 +257,15 @@ function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه 
 /* ملء */
 function fill(){
   const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';
-  $('price').value=SITE.price;$('slide').value=SITE.slide||30;$('wsc').value='9298';$('wsp').value='';
+  $('price').value=SITE.price;$('slide').value=SITE.slide||30;$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
   prev();list();lzDraw();
-  unseal(SITE.ws,'9298').then(v=>{WSD=v;WSD.per=WSD.per||{};$('wsp').value=v.price}).catch(()=>{$('wsc').value='';$('wshint').textContent='اكتب كود التجار الحالي علشان تقدر تعدّل أسعار الجملة.';$('wsc').oninput=async()=>{try{WSD=await unseal(SITE.ws,$('wsc').value.trim());WSD.per=WSD.per||{};$('wsp').value=WSD.price;$('wshint').textContent='الكود صح ✓'}catch(e){}}});
+  {const P=SITE.wsp||{price:250,per:{}};WSD={price:P.price,per:Object.assign({},P.per||{})};$('wsp').value=P.price;}
 }
 let WSD=null;
 function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
-['price','pText','pSub','pPct','ht','at','ax','wsp','wsc','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+['price','pText','pSub','pPct','ht','at','ax','wsp','slide'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
 $('pOn').addEventListener('change',mark);$('wsShow').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
@@ -422,9 +420,7 @@ $('save').onclick=async()=>{
     lzRead();
     SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
-    const code=$('wsc').value.trim(),wp=+$('wsp').value;
-    if(code&&wp>0){const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.ws=await seal({price:wp,per},code)}
-    else if(WSD&&Object.keys(WSD.per||{}).length&&!code)throw new Error('اكتب كود التجار علشان تتحفظ أسعار الجملة');
+    {const wp=+$('wsp').value||250;const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.wsp={price:wp,per};delete SITE.ws;}
     const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(SITE,null,1)}]);
     await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));
     PENDING=[];

@@ -347,7 +347,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <div class="more"><button class="btn b1" id="moreb" type="button">اعرض موديلات أكتر</button></div>
 </div></section>
 <div class="wsload" id="wsload" hidden><div><span class="wsring"></span><b>قسم التجار</b><small>بنجهّز التشكيلة…</small></div></div>
-<script>if(/^#ws=/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
+<script>if(/^#(gomla|ws)/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
 <div class="pvbgl" id="pvbgl" aria-hidden="true"></div>
 <section class="band wsv" id="wsv" hidden><div class="wrap">
   <div class="wshero" id="wshero"><div class="stage g3 g3w" id="g3W" aria-hidden="true">
@@ -1120,8 +1120,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
-  const hc=(location.hash.match(/^#ws=([^&]+)/)||[])[1];
-  if(hc){tryWS(decodeURIComponent(hc),true).then(()=>{document.getElementById('wsload').hidden=true;if(!WS){document.body.classList.remove('wslink');openWS()}})}
+  if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
