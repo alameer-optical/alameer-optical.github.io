@@ -488,6 +488,7 @@ body.ordmode{overflow:hidden}
 .cpo em{font-style:normal;font-weight:800;width:100%}.cpo b{font-size:17px;letter-spacing:.3px}
 .cpcopy{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;cursor:pointer}
 .cpgo{display:inline-block;background:#0b0b0a;color:#e3c26e;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 14px;font-size:14px}
+.cpskip{width:100%;margin-top:8px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .cpback{display:block;margin:10px auto 0;font:inherit;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
 .csent{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:14px 6px 0;padding:16px;border-radius:18px;background:#eaf7ef;border:1px solid #bfe6cd;color:#14532d}
 .csent b{font-size:18px}.csent span{font-weight:700;color:#1a7f43}.csent small{color:#3f6b52;line-height:1.6;margin-top:4px}
@@ -729,11 +730,12 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
   </form>
   <div id="cpay" hidden class="cpay">
-    <h4>خطوة أخيرة: ادفع الشحن عشان نأكد طلبك</h4>
+    <h4>تحب تدفع الشحن دلوقتي؟</h4><p class="muted" style="margin:-6px 0 10px">لو دفعت الشحن دلوقتي طلبك بيتأكد ويتشحن أسرع. ولو تحب، ادفعه مع الطلب عند الاستلام.</p>
     <div class="cpamt"><span>مصاريف الشحن</span><b id="cpship"></b></div>
     <p class="muted" id="cprest"></p>
     <div class="cpm" id="cpm"></div>
     <button class="btn b-wa" type="button" id="cpdone"><svg><use href="#wa"/></svg>دفعت – أكّد الطلب على واتساب</button>
+    <button class="btn cpskip" type="button" id="cpskip">هدفع الشحن مع الطلب عند الاستلام</button>
     <button class="cpback" type="button" id="cpback">رجوع لتعديل البيانات</button>
   </div>
   <div id="cdone" hidden class="cdone"><b>طلبك جاهز ✓</b><p class="muted">لو الواتساب ماتفتحش لوحده، دوس على الزرار ده وابعت الرسالة علشان نأكد طلبك.</p><a class="btn b-wa" id="cwa" href="#" rel="noopener"><svg><use href="#wa"/></svg>افتح الواتساب وابعت الطلب</a><button class="btn b-ghost2" type="button" id="cclear">فضّي السلة</button></div>
@@ -1008,7 +1010,7 @@ function open(id,k){
   const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
   PV={id,k,n:m.im.length};PVQ=1;$('pvqn').textContent=1;pvIn();
   $('pvwa').innerHTML='<svg><use href="#wa"/></svg>'+(WS&&!SITE.wsShow?'اسأل على السعر واتساب':'اسأل عليها واتساب');
-  $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(WS&&!SITE.wsShow?'(جملة) عاوز أسأل على سعر موديل '+m.id+' لون '+im[1]:'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)');
+  $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent((WS&&!SITE.wsShow?'(جملة) عاوز أسأل على سعر موديل '+m.id+' لون '+im[1]:'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)')+'\n📷 '+imgURL(m,im));
   const d=$('pv');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
 }
 window.openModel=(id,f)=>{const m=CAT.find(x=>x.id===id);if(m)open(id,Math.max(0,m.im.findIndex(x=>x[0]===f)))};
@@ -1116,6 +1118,7 @@ $('wsf').addEventListener('submit',e=>{e.preventDefault();tryWS($('wsc').value)}
 $('wsout').onclick=()=>{setWS(null);try{sessionStorage.removeItem('amr_tc')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})};
 /* السلة */
 let CART=[];try{CART=JSON.parse(localStorage.getItem('amr_cart')||'[]')}catch(e){}
+const imgURL=(m,im)=>new URL(BASE+m.d+'/'+im[0]+'.webp',location.href).href;
 const markSent=()=>{try{localStorage.setItem('amr_sent',JSON.stringify({t:Date.now(),n:CART.reduce((a,x)=>a+x.q,0)}))}catch(e){}};
 const saveCart=()=>{try{localStorage.setItem('amr_cart',JSON.stringify(CART))}catch(e){}badge()};
 function badge(){const n=CART.reduce((a,x)=>a+x.q,0);$('cc').textContent=n;$('cc').hidden=!n}
@@ -1155,7 +1158,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0);
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
   if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\n\n'}else{
-  L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n'});
+  L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
   t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n';if(A<B)t+='الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n';t+='المطلوب دفعه: '+num(A)+' ج\n\n';}
   t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
@@ -1215,6 +1218,10 @@ function payStep(t,A,P,methods){
     const tt=t+'\n✅ دفعت مصاريف الشحن: '+num(P.ship)+' ج عن طريق '+M[k][0]+'\nالباقي عند الاستلام: '+num(A)+' ج\n(هبعت صورة التحويل هنا)';
     const url='https://wa.me/'+WA+'?text='+encodeURIComponent(tt);
     $('cpay').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').querySelector('b').textContent='طلبك اتبعت ✓ ابعت صورة التحويل في نفس المحادثة';
+    markSent();CART=[];saveCart();location.href=url};
+  $('cpskip').onclick=()=>{const tt=t+'\n🚚 الشحن ('+num(P.ship)+' ج) هيتدفع مع الطلب عند الاستلام\nالإجمالي عند الاستلام: '+num(A+ +P.ship)+' ج';
+    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(tt);
+    $('cpay').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').querySelector('b').textContent='طلبك اتبعت ✓';
     markSent();CART=[];saveCart();location.href=url};
   $('cpback').onclick=()=>{$('cpay').hidden=true;$('cform').hidden=false};
 }
