@@ -581,7 +581,7 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
       <h3 id="pvt"></h3>
       <div id="pvp" style="font-size:22px"></div>
       <div class="pvq" id="pvq" aria-label="العدد"><span>العدد</span><button type="button" data-q="-1" aria-label="أقل">−</button><b id="pvqn">1</b><button type="button" data-q="1" aria-label="أكتر">+</button></div><div class="pvb"><button class="btn b-buy" type="button" id="pvbuy">اشتريها دلوقتي</button><button class="btn b-ghost2" type="button" id="pvadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span class="pvat">ضيفها للسلة</span></button><p class="pvin" id="pvin" hidden></p><a class="btn pvwa" id="pvwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اسأل عليها واتساب</a></div>
-      <div class="spec"><b>الخامة: أسيتات (Acetate)</b><ul><li>خامة من ألياف طبيعية، خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
+      <div class="spec"><b>الخامة: Acetate</b><ul><li>خامة من ألياف طبيعية، خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
       
       <p class="muted" style="font-size:13px;margin:0">الصور للتوضيح، والألوان ممكن تختلف شوية حسب الشاشة.</p>
     </div>
@@ -926,7 +926,7 @@ const num=n=>Math.round(Number(n)).toLocaleString('en-US');
 const BASE='img/a/',STEP=12,WA='201208385664';
 const CATS=[['m','رجالي'],['w','سيدات'],['k','أطفالي'],['y','شبابي']],TYPES=[['o','نظر'],['s','شمس']];
 let SITE={},ALL=[],CAT=[],cat='',typ='',shape='',q='',shown=STEP,list=[],WS=null;
-const catOf=m=>m.g&&m.g.length?m.g:['m','w'];const typeOf=m=>m.t||'o';const MATS=[['a','أسيتيت'],['tr','TR'],['p','بلاستيك'],['si','سيليكون'],['mt','معدن']];const matOf=m=>m.mt||'a';
+const catOf=m=>m.g&&m.g.length?m.g:['m','w'];const typeOf=m=>m.t||'o';const MATS=[['a','أسيتات'],['tr','TR'],['p','بلاستيك'],['si','سيليكون'],['mt','معدن']];const matOf=m=>m.mt||'a';
 const uniq=a=>[...new Set(a)];const isNew=m=>m.at&&(Date.now()-new Date(m.at+'T00:00:00').getTime())<10*864e5;
 const base=m=>Number(m.p||SITE.price||750);
 function priceOf(m){
@@ -1052,7 +1052,7 @@ const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price):0;
 const inTyp=()=>CAT.filter(m=>!WSP.t||typeOf(m)===WSP.t);
 const wsList=()=>CAT.filter(m=>(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||isNew(m))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 const TN={o:'طبي (نظر)',s:'شمس'},GN={m:'رجالي',w:'حريمي',k:'أطفال',y:'شبابي'};
-const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+m.im.length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button></div>';
+const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button></div>';
 function wsDraw(){
   const f=$('wsf2'),g=$('wsg'),cr=$('wscr');
   const GRP=c=>{const m=CAT.find(x=>x.gc===c);return m?(m.gn||c):c};
