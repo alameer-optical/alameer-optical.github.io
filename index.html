@@ -727,7 +727,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div id="caddr"><label for="ca">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea></div>
     <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
     <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
-    <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب ومصاريف الشحن.</p>
+    <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب.</p>
   </form>
   <div id="cpay" hidden class="cpay">
     <h4>تحب تدفع الشحن دلوقتي؟</h4><p class="muted" style="margin:-6px 0 10px">لو دفعت الشحن دلوقتي طلبك بيتأكد ويتشحن أسرع. ولو تحب، ادفعه مع الطلب عند الاستلام.</p>
@@ -1159,13 +1159,12 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
   if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\n\n'}else{
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
-  t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n';if(A<B)t+='الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n';t+='المطلوب دفعه: '+num(A)+' ج\n\n';}
+  if(A<B)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\nالخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\nالإجمالي بعد الخصم: '+num(A)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
   t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
   if(WS){wsShareOrder(L,t);return}
   const P=SITE.pay||{};const methods=[P.insta&&'insta',P.wallet&&'wallet',P.card&&'card'].filter(Boolean);
-  if(ship&&+P.ship>0&&methods.length){payStep(t,A,P,methods);return}
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   $('cform').hidden=true;$('cdone').hidden=false;$('cwa').href=url;
   markSent();CART=[];saveCart();
