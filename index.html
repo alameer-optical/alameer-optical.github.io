@@ -1104,7 +1104,7 @@ function wsDraw(){
   const f=$('wsf2'),g=$('wsg'),cr=$('wscr');
   const GRP=c=>{const m=CAT.find(x=>x.gc===c);return m?(m.gn||c):c};
   const parts=[WSP.gp&&GRP(WSP.gp),WSP.n&&'جديد',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
-  $('wsbk').hidden=!WSP.t&&!WSP.mo;$('wshero').hidden=!!(WSP.t||($('wsq').value||'').trim());$('wsch').innerHTML='';
+  $('wsbk').hidden=!WSP.t&&!WSP.mo&&!WSP.n;$('wshero').hidden=!!(WSP.t||WSP.n||($('wsq').value||'').trim());$('wsch').innerHTML='';
   const crumbs=[['','الأقسام']];if(WSP.t)crumbs.push(['t',TN[WSP.t]]);if(lab)crumbs.push(['x',lab]);
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
   cr.hidden=!WSP.t;f.innerHTML='';g.innerHTML='';
@@ -1117,7 +1117,7 @@ function wsDraw(){
     if(!m){g.innerHTML='<p class="wsno">الموديل ده مش موجود.</p>';return}
     $('wst').textContent='موديل '+m.id+' · '+m.im.length+' صورة';
     g.innerHTML=m.im.map((im,k)=>'<div class="gal" style="--fd:-'+(k*1.3%6.5).toFixed(1)+'s;--sd:'+(1+k*.9%5).toFixed(1)+'s"><button type="button" class="gimg" data-id="'+esc(m.id)+'" data-k="'+k+'" aria-label="كبّر صورة '+esc(im[1])+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></button><span class="gcl">'+esc(im[1])+'</span><span class="gq" data-gq="'+k+'">'+gqH(m.id,k)+'</span></div>').join('');g3d(g);return}
-  if(!WSP.t){$('wst').textContent='اختار القسم';
+  if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';
     f.innerHTML=['o','s'].map(t=>fb('wt',t,TN[t],CAT.filter(m=>typeOf(m)===t),'big')).join('');
     if(!window.__RND){const a=CAT.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}window.__RND=a}
     g.innerHTML='<h3 class="wgh">موديلات من التشكيلة</h3>'+window.__RND.filter(m=>CAT.includes(m)).map(wcard).join('');return}
@@ -1133,7 +1133,7 @@ function wsDraw(){
     h=pblk+h;
     h+='<h3>أو</h3>'+fb('wall','1','كل ال'+TN[WSP.t].split(' ')[0],inT);
     f.innerHTML=h;return}
-  const L=wsList();$('wst').textContent=lab+' · '+L.length+' موديل';
+  const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?'أحدث الموديلات':lab)+' · '+L.length+' موديل';
   {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.gp||m.gc===o.gp)&&(!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
    const row=(k,title,opts,all)=>{const vis=opts.filter(o=>all||!o[0]||cnt2(k,o[0])||WSP[k]===o[0]);if(vis.length<2)return '';return '<div class="wrow"><span>'+title+'</span><div>'+vis.map(o=>'<button type="button" data-ck="'+k+'" data-cv="'+esc(o[0])+'" aria-pressed="'+(String(WSP[k]||'')===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div></div>'};
    let h='';
@@ -1321,7 +1321,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
-  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true}
+  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;if(/new/i.test(location.hash)){WSP={n:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
