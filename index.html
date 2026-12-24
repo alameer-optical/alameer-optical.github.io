@@ -471,6 +471,8 @@ body.wsmode .gdiv{display:none!important}
 .wsimg{display:none;width:100%;margin-top:8px;background:#fff;color:#128c4a;border:2px solid #25d366}body.wsmode .wsimg{display:inline-flex}.wsimg svg{width:22px;height:22px}
 .wshint2{display:none;margin-top:8px;color:var(--mute);font-size:13px;text-align:center}body.wsmode .wshint2{display:block}
 body.wsmode #cdone p{display:none}
+.wsmsg,.wsrv{display:none}body.wsmode .wsrv{display:block;margin:4px 0 6px;font-size:17px;font-weight:800;text-align:center}body.wsmode .wsmsg{display:block;margin:0 0 10px;font-size:16px;font-weight:700;text-align:center;line-height:1.6}
+body.wsmode #cform h4,body.wsmode #cform label,body.wsmode #cform input,body.wsmode #cform textarea,body.wsmode #cform .cdel,body.wsmode #caddr,body.wsmode #cform>p.muted,body.wsmode .wsimg,body.wsmode .wshint2{display:none!important}
 .ordv{position:fixed;inset:0;z-index:95;overflow:auto;background:#eef2f6;padding:16px 0 40px}.ordv[hidden]{display:none}
 body.ordmode{overflow:hidden}
 .ordh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 16px 12px}.ordh b{font-size:22px}.ordh small{color:#6b7482}
@@ -751,7 +753,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked>توصيل للبيت</label><label><input type="radio" name="cd" value="shop">هستلم من المحل</label></div>
     <div id="caddr"><label for="ca">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" rows="2" autocomplete="street-address"></textarea></div>
     <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
-    <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
+    <p class="wsmsg">ابعتلنا الطلب على واتساب، واحنا هنجهزهم ليك ✓</p><button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب.</p>
   </form>
   <div id="cpay" hidden class="cpay">
@@ -1185,9 +1187,10 @@ function drawCart(){
   if(!L.length){let sent=null;try{sent=JSON.parse(localStorage.getItem('amr_sent')||'null')}catch(e){}
     const fresh=sent&&Date.now()-sent.t<36e5*24;
     $('citems').innerHTML=(fresh?'<div class="csent"><b>✓ طلبك اتبعت للأمير</b><span>'+sent.n+' نضارة · '+new Date(sent.t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})+'</span><small>السلة اتفضّت بعد ما الطلب اتبعت، عشان تقدر تبدأ طلب جديد. لو عايز تضيف حاجة على الطلب ابعتها على نفس محادثة الواتساب.</small></div>':'')+'<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
-  $('citems').innerHTML=L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
+  $('cn').required=$('cp').required=!WS;
+  $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
-  if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>'+N+' نضارة</span><span></span></div><small class="muted">طلب جملة: هنكلمك على واتساب بالأسعار والإجمالي.</small>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
+  if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>عدد القطع</span><span>'+N+'</span></div>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
   $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
   $('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;
 }
@@ -1206,7 +1209,7 @@ try{const c=JSON.parse(localStorage.getItem('amr_cust')||'{}');['cn','cp','ca'].
 $('cform').addEventListener('submit',e=>{e.preventDefault();
   const L=CART.map(line).filter(Boolean);if(!L.length)return;
   const ship=document.querySelector('input[name=cd]:checked').value==='ship';
-  if(ship&&!$('ca').value.trim()){$('ca').focus();toast('اكتب العنوان');return}
+  if(!WS&&ship&&!$('ca').value.trim()){$('ca').focus();toast('اكتب العنوان');return}
   try{localStorage.setItem('amr_cust',JSON.stringify({cn:$('cn').value,cp:$('cp').value,ca:$('ca').value}))}catch(x){}
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0);
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
@@ -1214,8 +1217,8 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
   if(A<B)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\nالخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\nالإجمالي بعد الخصم: '+num(A)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
-  t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
-  if($('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
+  if(!WS)t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
+  if(!WS&&$('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
   if(WS){wsShareOrder(L,t);return}
   const P=SITE.pay||{};const methods=[P.insta&&'insta',P.wallet&&'wallet',P.card&&'card'].filter(Boolean);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
