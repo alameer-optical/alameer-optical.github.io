@@ -58,6 +58,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .vis{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}.vis label{margin:0}.vis input{position:absolute;opacity:0}.vis span{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid #d9cfb8;font-weight:700;cursor:pointer;background:#fff}.vis input:checked+span{background:#0b0b0a;color:#e3c26e;border-color:#0b0b0a}.vis input:focus-visible+span{outline:2px solid #c79a3b}
 .m{position:relative}.vb{position:absolute;top:6px;inset-inline-start:6px;z-index:2;background:#0b0b0a;color:#e3c26e;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
 .grp2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.mrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}.mrow input{flex:1}.mdel{width:40px;height:40px;border-radius:10px;border:1px solid #e5c9c9;background:#fff5f5;color:#b42318;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -122,6 +123,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label for="payWallet">رقم المحفظة (فودافون كاش أو غيره)</label><input id="payWallet" type="tel" dir="ltr" placeholder="010...">
       <label for="payCard">لينك الدفع بالكارت (Paymob / Kashier)</label><input id="payCard" type="url" dir="ltr" placeholder="https://...">
     </div>
+    <div class="card">
+      <h2>🏷️ البنود (الأصناف)</h2>
+      <p class="hint">دي البنود اللي بتظهر لتجار الجملة وفي اختيار «الخامة». تقدر تغيّر أي اسم، أو تضيف بند جديد زي Reading. «Kids» مربوط بعلامة «أطفالي» في القسم.</p>
+      <div id="matsEd"></div>
+      <button class="btn ln" type="button" id="matAdd" style="margin-top:8px">+ ضيف بند جديد</button>
+    </div>
   </section>
 
   <section id="t2" hidden>
@@ -141,7 +148,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
         <div><label for="nid">رقم الموديل</label><input id="nid" type="text" inputmode="numeric"></div>
         <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
       </div>
-      <label>القسم (رجالي / حريمي / أطفال)</label><div class="cats" id="ncats"></div><div id="nvis"></div><div id="ngrp"></div><label for="nt">النوع</label><select id="nt"><option value="o">نظر</option><option value="s">شمس</option></select><label for="nmt">الخامة</label><select id="nmt"><option value="a">أسيتات</option><option value="tr">TR</option><option value="p">بلاستيك</option><option value="si">سيليكون</option><option value="mt">معدن</option></select>
+      <label>القسم (رجالي / حريمي / أطفال)</label><div class="cats" id="ncats"></div><div id="nvis"></div><div id="ngrp"></div><label for="nt">النوع</label><select id="nt"><option value="o">نظر</option><option value="s">شمس</option></select><label for="nmt">الخامة</label><select id="nmt"></select>
       <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><label for="nq">عدد القطع المتاحة (اختياري)</label><input id="nq" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مش عايز تكتب"><div class="sw"><span>🔥 داخلة في نسبة الخصم العامة</span><input id="noff" type="checkbox"></div>
       <label for="nsp">السعر بعد الخصم (لو النضارة عليها عرض)</label><input id="nsp" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مفيش عرض">
       <p class="hint">سيب أي خانة فاضية = السعر العادي. لو كتبت سعر بعد الخصم، النضارة هيظهر عليها السعر القديم مشطوب والجديد وكلمة "عرض".</p>
@@ -183,6 +190,13 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="pd"><form method="dialog" id="pdf"></form></dialog>
 
 <script>
+const DMATS=[{k:'a',n:'Acetate'},{k:'tr',n:'TR'},{k:'mt',n:'Metal'},{k:'k',n:'Kids'},{k:'p',n:'Plastic'},{k:'si',n:'Silicone'}];
+const MATL=()=>(SITE&&SITE.mats&&SITE.mats.length)?SITE.mats:DMATS;
+const matOpts=sel=>MATL().filter(x=>x.k!=='k').map(x=>'<option value="'+esc(x.k)+'"'+((sel||'a')===x.k?' selected':'')+'>'+esc(x.n)+'</option>').join('');
+function matsDraw(){const L=MATL();$('matsEd').innerHTML=L.map((x,i)=>'<div class="mrow"><input type="text" data-mi="'+i+'" value="'+esc(x.n)+'" aria-label="اسم البند">'+(['a','k'].includes(x.k)?'':'<button type="button" class="mdel" data-md="'+i+'" aria-label="امسح البند">✕</button>')+'</div>').join('');
+  if($('nmt'))$('nmt').innerHTML=matOpts($('nmt').value)}
+function matsSet(L){SITE.mats=L;matsDraw();mark()}
+
 const grpHTML=(p,m)=>'<label>المجموعة (اختياري)</label><div class="grp2"><input type="text" id="'+p+'gc" list="gclist" placeholder="كود: مثلاً A1" value="'+esc((m&&m.gc)||'')+'"><input type="text" id="'+p+'gn" placeholder="اسم: مثلاً أسيتات كوري" value="'+esc((m&&m.gn)||'')+'"></div><p class="hint">النضارات اللي ليها نفس الكود بتتجمع في فولدر واحد في صفحة الجملة.</p>';
 const grpList=()=>{const M={};(CAT||[]).forEach(m=>{if(m.gc)M[m.gc]=m.gn||M[m.gc]||''});return M};
 const grpFill=()=>{if(!$('gclist'))return;const M=grpList();$('gclist').innerHTML=Object.keys(M).map(c=>'<option value="'+esc(c)+'">'+esc(M[c])+'</option>').join('')};
@@ -260,12 +274,17 @@ $('doLogin').onclick=async()=>{
   catch(e){msg('lmsg','الباسورد غلط')}
 };
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('doLogin').click()});
+$('matsEd').addEventListener('input',e=>{const t=e.target.closest('[data-mi]');if(!t)return;const L=MATL().map(x=>({...x}));L[+t.dataset.mi].n=t.value;SITE.mats=L;mark()});
+$('matsEd').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;const L=MATL().map(x=>({...x}));const x=L[+b.dataset.md];const used=CAT.filter(m=>(m.mt||'a')===x.k).length;if(used&&!confirm('فيه '+used+' موديل على البند ده، هيرجعوا Acetate. تمسحه؟'))return;CAT.forEach(m=>{if(m.mt===x.k)delete m.mt});L.splice(+b.dataset.md,1);matsSet(L)});
+$('matAdd').onclick=()=>{const n=prompt('اسم البند الجديد (مثلاً Reading):');if(!n||!n.trim())return;const L=MATL().map(x=>({...x}));L.push({k:'c'+Date.now().toString(36),n:n.trim()});matsSet(L)};
 $('reset').onclick=()=>{if(confirm('هتمسح المفتاح المتسجّل على الموبايل ده وتعمل تجهيز من الأول. موافق؟')){localStorage.removeItem(LS);authView()}};
 $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
   $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
   gmsg('بنحمّل البيانات...',true);
-  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('')}
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');
+    try{const r=await fetch('https://api.github.com/repos/'+REPO,{cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'}});const j=await r.json();
+      if(!(j.permissions&&j.permissions.push))gmsg('⚠️ المفتاح المتسجّل مالوش صلاحية يحفظ على الموقع (alameer-optical)، فالحفظ مش هيشتغل. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical.')}catch(x){}}
   catch(e){gmsg('مشكلة في التحميل: '+e.message)}
 }
 /* تابات */
@@ -274,6 +293,7 @@ function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه 
 /* ملء */
 function fill(){
   const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';
+  matsDraw();
   $('price').value=SITE.price;$('slide').value=SITE.slide||30;{const P=SITE.pay||{};$('payShip').value=P.ship||'';$('payInsta').value=P.insta||'';$('payInstaL').value=P.instaL||'';$('payWallet').value=P.wallet||'';$('payCard').value=P.card||''}$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
@@ -307,7 +327,7 @@ $('mlist').addEventListener('click',e=>{
 });
 function editM(m){
   const f=$('pdf');
-  f.innerHTML='<h2>تعديل موديل '+esc(m.id)+'</h2><label>رقم الموديل</label><input type="text" id="e_id" value="'+esc(m.id)+'"><label>الشكل</label><input type="text" id="e_sh" value="'+esc(m.sh)+'">'+visHTML('e_v',m.v)+grpHTML('e_',m)+'<label>النوع</label><select id="e_t"><option value="o">نظر</option><option value="s"'+(m.t==='s'?' selected':'')+'>شمس</option></select><label>الخامة</label><select id="e_mt">'+[['a','أسيتات'],['tr','TR'],['p','بلاستيك'],['si','سيليكون'],['mt','معدن']].map(x=>'<option value="'+x[0]+'"'+((m.mt||'a')===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><label>القسم</label><div class="cats">'+CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+((m.g||['m','w']).includes(c[0])?'checked':'')+'>'+c[1]+'</label>').join('')+'</div><div class="row"><div><label>سعر القطاعي</label><input type="number" id="e_p" placeholder="العادي" value="'+(m.p||'')+'"></div><div><label>سعر الجملة</label><input type="number" id="e_w" placeholder="'+(WSD?'العادي':'محتاج الكود')+'" '+(WSD?'':'disabled ')+'value="'+((WSD&&WSD.per[m.id])||'')+'"></div></div><label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700"><input type="checkbox" id="e_new" style="width:20px;height:20px"'+(isNewA(m)?' checked':'')+'> اكتب عليه «جديد» (10 أيام'+(isNewA(m)?'، فاضل '+daysLeft(m)+' يوم':' من النهارده')+')</label><label>عدد القطع المتاحة (اختياري)</label><input type="number" min="0" inputmode="numeric" id="e_q" placeholder="سيبه فاضي لو مش عايز تكتب" value="'+(m.q!=null?m.q:'')+'"><label>السعر بعد الخصم (فاضي = مفيش عرض)</label><input type="number" id="e_sp" value="'+(m.sp||'')+'"><label>الألوان</label><div class="photos">'+m.im.map((x,i)=>'<div class="ph"><img src="'+BASEURL+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""><input type="text" data-i="'+i+'" value="'+esc(x[1])+'"><button type="button" class="btn rd" data-rm="'+i+'" style="padding:6px 10px">مسح</button></div>').join('')+'</div><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
+  f.innerHTML='<h2>تعديل موديل '+esc(m.id)+'</h2><label>رقم الموديل</label><input type="text" id="e_id" value="'+esc(m.id)+'"><label>الشكل</label><input type="text" id="e_sh" value="'+esc(m.sh)+'">'+visHTML('e_v',m.v)+grpHTML('e_',m)+'<label>النوع</label><select id="e_t"><option value="o">نظر</option><option value="s"'+(m.t==='s'?' selected':'')+'>شمس</option></select><label>الخامة</label><select id="e_mt">'+matOpts(m.mt)+'</select><label>القسم</label><div class="cats">'+CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+((m.g||['m','w']).includes(c[0])?'checked':'')+'>'+c[1]+'</label>').join('')+'</div><div class="row"><div><label>سعر القطاعي</label><input type="number" id="e_p" placeholder="العادي" value="'+(m.p||'')+'"></div><div><label>سعر الجملة</label><input type="number" id="e_w" placeholder="'+(WSD?'العادي':'محتاج الكود')+'" '+(WSD?'':'disabled ')+'value="'+((WSD&&WSD.per[m.id])||'')+'"></div></div><label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700"><input type="checkbox" id="e_new" style="width:20px;height:20px"'+(isNewA(m)?' checked':'')+'> اكتب عليه «جديد» (10 أيام'+(isNewA(m)?'، فاضل '+daysLeft(m)+' يوم':' من النهارده')+')</label><label>عدد القطع المتاحة (اختياري)</label><input type="number" min="0" inputmode="numeric" id="e_q" placeholder="سيبه فاضي لو مش عايز تكتب" value="'+(m.q!=null?m.q:'')+'"><label>السعر بعد الخصم (فاضي = مفيش عرض)</label><input type="number" id="e_sp" value="'+(m.sp||'')+'"><label>الألوان</label><div class="photos">'+m.im.map((x,i)=>'<div class="ph"><img src="'+BASEURL+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt=""><input type="text" data-i="'+i+'" value="'+esc(x[1])+'"><button type="button" class="btn rd" data-rm="'+i+'" style="padding:6px 10px">مسح</button></div>').join('')+'</div><p></p><div style="display:flex;gap:8px"><button class="btn" value="ok">تمام</button><button class="btn ln" value="cancel">إلغاء</button></div>';
   const rm=new Set();
   f.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(m.im.length-rm.size<=1)return alert('لازم تفضل صورة واحدة على الأقل');rm.add(+b.dataset.rm);b.closest('.ph').style.opacity=.3;b.disabled=true});
   grpFill();grpBind('e_');const d=$('pd');d.showModal();
@@ -443,7 +463,7 @@ $('save').onclick=async()=>{
     PENDING=[];
     window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';
     gmsg('اتحفظ. التعديلات هتظهر على الموقع خلال دقيقة تقريباً.',true);
-  }catch(e){gmsg('الحفظ ماتمّش: '+e.message+' — جرّب تاني')}
+  }catch(e){gmsg(/^(401|403|404)\b/.test(e.message)?'الحفظ ماتمّش لأن المفتاح مالوش صلاحية على alameer-optical. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical. ('+e.message+')':'الحفظ ماتمّش: '+e.message+' — جرّب تاني')}
   $('save').disabled=false;
 };
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
