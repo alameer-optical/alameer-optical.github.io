@@ -125,7 +125,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     </div>
     <div class="card">
       <h2>🏷️ البنود (الأصناف)</h2>
-      <p class="hint">دي البنود اللي بتظهر لتجار الجملة وفي اختيار «الخامة». تقدر تغيّر أي اسم، أو تضيف بند جديد زي Reading. «Kids» مربوط بعلامة «أطفالي» في القسم.</p>
+      <p class="hint">كل بند ليه اسمين: الشمال بالإنجليزي وده اللي بيظهر في القطاعي، واليمين بالعربي وده اللي بيظهر لتجار الجملة. تقدر تغيّر أي اسم، أو تضيف بند جديد زي Reading / قراءة. «Kids» مربوط بعلامة «أطفالي» في القسم.</p>
       <div id="matsEd"></div>
       <button class="btn ln" type="button" id="matAdd" style="margin-top:8px">+ ضيف بند جديد</button>
     </div>
@@ -190,10 +190,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="pd"><form method="dialog" id="pdf"></form></dialog>
 
 <script>
-const DMATS=[{k:'a',n:'Acetate'},{k:'tr',n:'TR'},{k:'mt',n:'Metal'},{k:'k',n:'Kids'},{k:'p',n:'Plastic'},{k:'si',n:'Silicone'}];
+const DMATS=[{k:'a',n:'Acetate',a:'أسيتات'},{k:'tr',n:'TR',a:'تي آر'},{k:'mt',n:'Metal',a:'معدن'},{k:'k',n:'Kids',a:'أطفال'},{k:'p',n:'Plastic',a:'بلاستيك'},{k:'si',n:'Silicone',a:'سيليكون'}];const MAR=x=>x.a||(DMATS.find(d=>d.k===x.k)||{}).a||'';
 const MATL=()=>(SITE&&SITE.mats&&SITE.mats.length)?SITE.mats:DMATS;
 const matOpts=sel=>MATL().filter(x=>x.k!=='k').map(x=>'<option value="'+esc(x.k)+'"'+((sel||'a')===x.k?' selected':'')+'>'+esc(x.n)+'</option>').join('');
-function matsDraw(){const L=MATL();$('matsEd').innerHTML=L.map((x,i)=>'<div class="mrow"><input type="text" data-mi="'+i+'" value="'+esc(x.n)+'" aria-label="اسم البند">'+(['a','k'].includes(x.k)?'':'<button type="button" class="mdel" data-md="'+i+'" aria-label="امسح البند">✕</button>')+'</div>').join('');
+function matsDraw(){const L=MATL();$('matsEd').innerHTML=L.map((x,i)=>'<div class="mrow"><input type="text" dir="ltr" data-mi="'+i+'" value="'+esc(x.n)+'" aria-label="اسم البند بالإنجليزي (القطاعي)" placeholder="English"><input type="text" data-ma="'+i+'" value="'+esc(MAR(x))+'" aria-label="اسم البند بالعربي (الجملة)" placeholder="بالعربي">'+(['a','k'].includes(x.k)?'':'<button type="button" class="mdel" data-md="'+i+'" aria-label="امسح البند">✕</button>')+'</div>').join('');
   if($('nmt'))$('nmt').innerHTML=matOpts($('nmt').value)}
 function matsSet(L){SITE.mats=L;matsDraw();mark()}
 
@@ -274,9 +274,9 @@ $('doLogin').onclick=async()=>{
   catch(e){msg('lmsg','الباسورد غلط')}
 };
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('doLogin').click()});
-$('matsEd').addEventListener('input',e=>{const t=e.target.closest('[data-mi]');if(!t)return;const L=MATL().map(x=>({...x}));L[+t.dataset.mi].n=t.value;SITE.mats=L;mark()});
+$('matsEd').addEventListener('input',e=>{const t=e.target.closest('[data-mi],[data-ma]');if(!t)return;const L=MATL().map(x=>({...x,a:MAR(x)}));if(t.dataset.mi!==undefined)L[+t.dataset.mi].n=t.value;else L[+t.dataset.ma].a=t.value;SITE.mats=L;mark()});
 $('matsEd').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;const L=MATL().map(x=>({...x}));const x=L[+b.dataset.md];const used=CAT.filter(m=>(m.mt||'a')===x.k).length;if(used&&!confirm('فيه '+used+' موديل على البند ده، هيرجعوا Acetate. تمسحه؟'))return;CAT.forEach(m=>{if(m.mt===x.k)delete m.mt});L.splice(+b.dataset.md,1);matsSet(L)});
-$('matAdd').onclick=()=>{const n=prompt('اسم البند الجديد (مثلاً Reading):');if(!n||!n.trim())return;const L=MATL().map(x=>({...x}));L.push({k:'c'+Date.now().toString(36),n:n.trim()});matsSet(L)};
+$('matAdd').onclick=()=>{const n=prompt('اسم البند الجديد بالإنجليزي، ده اللي هيظهر في القطاعي (مثلاً Reading):');if(!n||!n.trim())return;const a=prompt('واسمه بالعربي، ده اللي هيظهر في الجملة (مثلاً قراءة):')||'';const L=MATL().map(x=>({...x,a:MAR(x)}));L.push({k:'c'+Date.now().toString(36),n:n.trim(),a:a.trim()});matsSet(L)};
 $('reset').onclick=()=>{if(confirm('هتمسح المفتاح المتسجّل على الموبايل ده وتعمل تجهيز من الأول. موافق؟')){localStorage.removeItem(LS);authView()}};
 $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
