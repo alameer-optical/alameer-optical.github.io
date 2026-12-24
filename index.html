@@ -1084,7 +1084,8 @@ function setWS(v){WS=v;try{localStorage.setItem('amr_mode',v?'ws':'r')}catch(e){
 let WSP={};
 const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price):0;
 const inTyp=()=>CAT.filter(m=>!WSP.t||typeOf(m)===WSP.t);
-const wsList=()=>CAT.filter(m=>(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||isNew(m))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
+const lastDay=()=>CAT.reduce((a,m)=>String(m.at||'')>a?String(m.at):a,'');
+const wsList=()=>CAT.filter(m=>(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||(WSP.n===2?m.at===lastDay():isNew(m)))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 const TN={o:'طبي (نظر)',s:'شمس'};
 const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'">'+(isNew(m)?'<span class="nw">جديد</span>':'')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button></div>';
 let WLB={id:'',k:0};
@@ -1133,7 +1134,7 @@ function wsDraw(){
     h=pblk+h;
     h+='<h3>أو</h3>'+fb('wall','1','كل ال'+TN[WSP.t].split(' ')[0],inT);
     f.innerHTML=h;return}
-  const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?'أحدث الموديلات':lab)+' · '+L.length+' موديل';
+  const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?(WSP.n===2?(lastDay()===new Date(Date.now()+2*36e5).toISOString().slice(0,10)?'نزل النهارده':'آخر حاجة نزلت'):'أحدث الموديلات'):lab)+' · '+L.length+' موديل';
   {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.gp||m.gc===o.gp)&&(!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
    const row=(k,title,opts,all)=>{const vis=opts.filter(o=>all||!o[0]||cnt2(k,o[0])||WSP[k]===o[0]);if(vis.length<2)return '';return '<div class="wrow"><span>'+title+'</span><div>'+vis.map(o=>'<button type="button" data-ck="'+k+'" data-cv="'+esc(o[0])+'" aria-pressed="'+(String(WSP[k]||'')===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div></div>'};
    let h='';
@@ -1321,7 +1322,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
-  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;if(/new/i.test(location.hash)){WSP={n:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
+  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;if(/new|today/i.test(location.hash)){WSP={n:/today/i.test(location.hash)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
