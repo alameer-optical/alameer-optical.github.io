@@ -190,7 +190,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <dialog id="pd"><form method="dialog" id="pdf"></form></dialog>
 
 <script>
-const DMATS=[{k:'a',n:'Acetate',a:'أسيتات'},{k:'tr',n:'TR',a:'تي آر'},{k:'mt',n:'Metal',a:'معدن'},{k:'k',n:'Kids',a:'أطفال'},{k:'p',n:'Plastic',a:'بلاستيك'},{k:'si',n:'Silicone',a:'سيليكون'}];const MAR=x=>x.a||(DMATS.find(d=>d.k===x.k)||{}).a||'';
+const DMATS=[{k:'a',n:'Acetate',a:'أسيتات'},{k:'tr',n:'TR',a:'تي آر'},{k:'mt',n:'Metal',a:'معدن'},{k:'k',n:'Kids',a:'أطفال'},{k:'p',n:'Plastic',a:'بلاستيك'},{k:'si',n:'Silicone',a:'سيليكون'},{k:'pc',n:'PC',a:'PC'}];const MAR=x=>x.a||(DMATS.find(d=>d.k===x.k)||{}).a||'';
 const MATL=()=>(SITE&&SITE.mats&&SITE.mats.length)?SITE.mats:DMATS;
 const matOpts=sel=>MATL().filter(x=>x.k!=='k').map(x=>'<option value="'+esc(x.k)+'"'+((sel||'a')===x.k?' selected':'')+'>'+esc(x.n)+'</option>').join('');
 function matsDraw(){const L=MATL();$('matsEd').innerHTML=L.map((x,i)=>'<div class="mrow"><input type="text" dir="ltr" data-mi="'+i+'" value="'+esc(x.n)+'" aria-label="اسم البند بالإنجليزي (القطاعي)" placeholder="English"><input type="text" data-ma="'+i+'" value="'+esc(MAR(x))+'" aria-label="اسم البند بالعربي (الجملة)" placeholder="بالعربي">'+(['a','k'].includes(x.k)?'':'<button type="button" class="mdel" data-md="'+i+'" aria-label="امسح البند">✕</button>')+'</div>').join('');
