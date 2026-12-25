@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7XQWSV4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأمير للنظارات | بصريات الأمير – وسط البلد من 1998</title>
@@ -1019,7 +1025,8 @@ function renderShapes(){
 $('shapes').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;shape=c.dataset.s;shown=STEP;$('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));rerender()});
 $('moreb').onclick=()=>{shown+=STEP;render()};
 /* المودال */
-function open(id,k){
+function trk(n,p){try{if(location.hostname.endsWith('github.io'))gtag('event',n,Object.assign({section:WS?'wholesale':'retail'},p||{}))}catch(e){}}
+function open(id,k){trk('view_model',{model:id});
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
   $('pvt').textContent='موديل '+m.id+' · '+LN(m.sh);
   const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';if(WS){const bl=$('pvbgl');bl.style.backgroundImage='url("'+big+'")';bl.classList.add('on')}pi.alt='موديل '+m.id+' '+im[1];
@@ -1156,7 +1163,7 @@ $('wsv').addEventListener('click',e=>{
   if(d.wt)wsGo({t:d.wt});else if(d.wm)wsGo({t:WSP.t,mt:d.wm});else if(d.wg)wsGo({t:WSP.t,g:d.wg});else if(d.wp)wsGo({t:WSP.t,pr:+d.wp});else if(d.wall)wsGo({t:WSP.t,all:1});else if(d.wn)wsGo({t:WSP.t,n:1});else if(d.wgp)wsGo({t:WSP.t,gp:d.wgp});
   else if(d.lv!==undefined)wsGo(d.lv===''?{}:{t:WSP.t});
   else if(d.add!==undefined){const k=+d.k||0,f=CART.find(x=>x.id===d.add&&x.k===k);if(f)f.q++;else CART.push({id:d.add,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}saveCart();b.classList.add('on');b.textContent='✓';const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');const tl=CART.reduce((a,x)=>a+x.q,0);toast('اتضافت للسلة ✓ (في السلة '+tl+')');return}
-  else if(d.qid!==undefined){const k=+d.qk||0,dd=+d.qd,f=CART.find(x=>x.id===d.qid&&x.k===k);if(dd>0){if(f)f.q++;else CART.push({id:d.qid,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');toast('اتضافت للسلة ✓ (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}else if(f){f.q--;if(f.q<1)CART.splice(CART.indexOf(f),1);toast('اتشالت واحدة (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}saveCart();const w=b.closest('.gq');if(w)w.innerHTML=gqH(d.qid,k);return}
+  else if(d.qid!==undefined){const k=+d.qk||0,dd=+d.qd,f=CART.find(x=>x.id===d.qid&&x.k===k);if(dd>0){trk('add_to_cart_model',{model:d.qid});if(f)f.q++;else CART.push({id:d.qid,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');toast('اتضافت للسلة ✓ (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}else if(f){f.q--;if(f.q<1)CART.splice(CART.indexOf(f),1);toast('اتشالت واحدة (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}saveCart();const w=b.closest('.gq');if(w)w.innerHTML=gqH(d.qid,k);return}
   else if(d.id&&b.classList.contains('gimg')){wlbOpen(d.id,+d.k||0);try{history.pushState({ws:WSP,lb:1},'')}catch(x){}}
   else if(d.id){wsGo(Object.assign({},WSP,{mo:d.id}))}
 });
@@ -1212,12 +1219,12 @@ $('cart').addEventListener('click',e=>{if(e.target===$('cart'))$('cart').close()
 const addPV=()=>{if(!PV)return false;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q=Math.max(f.q,PVQ);else CART.push({id:PV.id,k:PV.k,q:PVQ});saveCart();return true};
 $('pvbuy').onclick=()=>{if(!addPV())return;$('pv').close();openCart();setTimeout(()=>{$('cform').scrollIntoView({behavior:'smooth',block:'start'});$('cn').focus({preventScroll:true})},250)};
 let PVQ=1;$('pvq').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;PVQ=Math.max(1,Math.min(999,PVQ+ +b.dataset.q));$('pvqn').textContent=PVQ});
-$('pvadd').onclick=()=>{if(!PV)return;const q=PVQ;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q+=q;else CART.push({id:PV.id,k:PV.k,q});try{localStorage.removeItem('amr_sent')}catch(e){}saveCart();PVQ=1;$('pvqn').textContent=1;const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
+$('pvadd').onclick=()=>{if(!PV)return;trk('add_to_cart_model',{model:PV.id});const q=PVQ;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k);if(f)f.q+=q;else CART.push({id:PV.id,k:PV.k,q});try{localStorage.removeItem('amr_sent')}catch(e){}saveCart();PVQ=1;$('pvqn').textContent=1;const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
   {const btn=$('pvadd'),lab=btn.querySelector('.pvat');btn.classList.add('added');lab.textContent='✓ اتضافت للسلة';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('added');lab.textContent='ضيفها للسلة'},1800);
    const e=document.createElement('span');e.className='pvfly';e.textContent='🛒✅';btn.appendChild(e);setTimeout(()=>e.remove(),1100);pvIn()}toast((q>1?q+' قطع ':'')+'اتضافت للسلة ✓ – تقدر تختار لون أو موديل تاني');const b=$('cartb');b.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450})};
 document.querySelectorAll('input[name=cd]').forEach(r=>r.onchange=()=>{$('caddr').hidden=document.querySelector('input[name=cd]:checked').value==='shop'});
 try{const c=JSON.parse(localStorage.getItem('amr_cust')||'{}');['cn','cp','ca'].forEach(k=>{if(c[k])$(k).value=c[k]})}catch(e){}
-$('cform').addEventListener('submit',e=>{e.preventDefault();
+$('cform').addEventListener('submit',e=>{e.preventDefault();trk('send_order_whatsapp',{items:CART.reduce((a,x)=>a+x.q,0)});
   const L=CART.map(line).filter(Boolean);if(!L.length)return;
   const ship=document.querySelector('input[name=cd]:checked').value==='ship';
   if(!WS&&ship&&!$('ca').value.trim()){$('ca').focus();toast('اكتب العنوان');return}
@@ -1323,7 +1330,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
-  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;if(/new|today/i.test(location.hash)){WSP={n:/today/i.test(location.hash)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
+  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;trk('open_wholesale',{link:location.hash.slice(1)});if(/new|today/i.test(location.hash)){WSP={n:/today/i.test(location.hash)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
