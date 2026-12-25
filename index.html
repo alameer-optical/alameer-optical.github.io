@@ -534,6 +534,13 @@ body.ordmode{overflow:hidden}
 @keyframes nwp{50%{box-shadow:0 4px 22px rgba(227,194,110,.8)}}
 .pc{position:relative}.wgrid button{position:relative;width:100%}.wc{position:relative}
 .pc .nw{top:auto;bottom:auto;top:52px}.nw.old{background:rgba(255,255,255,.92);color:#5b5447;box-shadow:0 2px 8px rgba(0,0,0,.08);animation:none}
+.wgrid .wc{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(27,34,48,.08);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 16px 30px -18px rgba(27,34,48,.5);transition:transform .2s}
+.wgrid .wc>button{flex:0 0 auto;border:0;border-radius:0;background:transparent;box-shadow:none}.wgrid .wc>button:hover{transform:none}.wgrid .wc:hover{transform:translateY(-2px)}
+.wgrid .wc>button small{padding-bottom:6px}
+.wcf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 10px 10px;margin-top:auto}
+.wcf .nw{position:static;font-size:12.5px;padding:4px 11px;animation:none;box-shadow:0 3px 10px rgba(199,154,59,.3)}.wcf .nw.old{background:#f3f1ec;box-shadow:none}
+.wcf .wwa{position:static;width:38px;height:38px;flex:0 0 auto;box-shadow:0 4px 12px rgba(37,211,102,.4)}.wcf .wwa svg{width:21px;height:21px}
+
 .fold button.nwf .orbs i{box-shadow:0 0 0 2px #e3c26e,0 0 18px rgba(227,194,110,.6)}
 .wsask{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 4px;font-weight:700;font-size:16px;color:#e9e6df}
 .wsask svg{width:22px;height:22px;fill:#1faa53}.wsask a{color:#1faa53}
@@ -1095,7 +1102,7 @@ const lastDay=()=>CAT.reduce((a,m)=>String(m.at||'')>a?String(m.at):a,'');
 const AMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const atTxt=d=>{const p=String(d).split('-');return p.length<3?d:(+p[2])+' '+AMN[(+p[1]-1)%12]};
 const wsList=()=>CAT.filter(m=>(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||(WSP.n===2?m.at===lastDay():isNew(m)))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 const TN={o:'طبي (نظر)',s:'شمس'};
-const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'">'+(m.at?'<span class="nw'+(isNew(m)?'':' old')+'">'+atTxt(m.at)+'</span>':'')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button></div>';
+const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'"><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small></button><div class="wcf">'+(m.at?'<span class="nw'+(isNew(m)?'':' old')+'">'+atTxt(m.at)+'</span>':'<span></span>')+'<a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a></div></div>';
 let WLB={id:'',k:0};
 function wlbBuild(){const m=CAT.find(x=>x.id===WLB.id);if(!m)return;const t=$('wlbt');if(t.dataset.id!==m.id){t.dataset.id=m.id;t.innerHTML=m.im.map((im,j)=>'<div class="wls"><img src="'+BASE+esc(m.d)+'/'+esc(im[0])+'.webp" alt="" decoding="async"'+(Math.abs(j-WLB.k)>1?' loading="lazy"':'')+' draggable="false"></div>').join('')}}
 function wlbPos(anim,dx){const t=$('wlbt');t.style.transition=anim?'transform .55s cubic-bezier(.22,.9,.24,1)':'none';t.style.transform='translate3d(calc('+(WLB.k*100)+'% + '+(dx||0)+'px),0,0)';[...t.children].forEach((c,j)=>c.classList.toggle('on',j===WLB.k))}
