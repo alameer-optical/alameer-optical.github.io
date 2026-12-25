@@ -465,6 +465,26 @@ body.wsmode .pvb{display:flex;flex-direction:column}body.wsmode #pvwa{order:-1}
 body.wsmode .hdr .logo::after{content:"قسم التجار";display:block}
 @media (prefers-reduced-motion:reduce){.wc,.fold button,.wsring{animation:none}}
 body.wsmode .gdiv{display:none!important}
+.fold.mg{grid-template-columns:1fr;gap:14px}
+.fold button.mega{flex-direction:row;align-items:center;justify-content:space-between;text-align:start;min-height:178px;padding:20px 22px;border-radius:26px;gap:10px;overflow:hidden}
+.fold button.mega.t-o{background:radial-gradient(130% 150% at 0% 100%,#f1dfae 0,#faf3e2 42%,#fff 78%);border-color:rgba(199,154,59,.25)}
+.fold button.mega.t-s{background:radial-gradient(130% 150% at 0% 100%,#cddff6 0,#edf3fb 42%,#fff 78%);border-color:rgba(61,111,196,.18)}
+.fold button.mega::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%);transform:translateX(130%);animation:mgsh 6s ease-in-out infinite;pointer-events:none}
+.fold button.mega.t-s::after{animation-delay:3s}
+@keyframes mgsh{0%,70%{transform:translateX(130%)}90%,100%{transform:translateX(-130%)}}
+.mgx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fold button.mega .mgx b{font-size:27px;margin:0;line-height:1.2;white-space:nowrap}
+.fold button.mega .mgx small{font-size:14px;color:#6b7482}
+.mgx em{margin-top:14px;font-style:normal;font-weight:800;font-size:14px;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#e3c26e,#c79a3b);color:#1a140a;box-shadow:0 8px 18px -6px rgba(199,154,59,.6)}
+.fold button.mega:disabled .mgx em{background:#e6ebf3;color:#6b7482;box-shadow:none}
+.mgp{position:relative;flex:0 0 50%;height:140px;animation:mgfl 5.5s ease-in-out infinite}
+.t-s .mgp{animation-delay:-2.5s}
+@keyframes mgfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mgp i{position:absolute;top:50%;left:50%;width:68%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:0 16px 28px -12px rgba(27,34,48,.5);transform:translate(-50%,-50%) translateX(calc((var(--i) - 1)*-36%)) rotate(calc((var(--i) - 1)*-9deg)) scale(calc(1 - (var(--i) - 1)*(var(--i) - 1)*.08));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mgp i img{width:100%;height:100%;object-fit:cover;display:block}
+.fold button.mega:not(:disabled):hover .mgp i,.fold button.mega:not(:disabled):active .mgp i{transform:translate(-50%,-50%) translateX(calc((var(--i) - 1)*-46%)) rotate(calc((var(--i) - 1)*-13deg)) scale(calc(1.04 - (var(--i) - 1)*(var(--i) - 1)*.08))}
+.mgsun{position:absolute;inset:0;margin:auto;width:86%;color:#7d93b8;filter:drop-shadow(0 10px 14px rgba(61,111,196,.25))}
+@media(min-width:700px){.fold.mg{grid-template-columns:1fr 1fr}}
 .fold button.big{min-height:150px}.fold button.big b{font-size:22px}
 .wgh{grid-column:1/-1;margin:18px 2px 2px;font-size:13px;font-weight:700;color:#6b7482;display:flex;gap:8px;align-items:center}.wgh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(27,34,48,.15),transparent)}
 .wgc{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:#a8792a;background:rgba(199,154,59,.12);border-radius:999px;padding:1px 8px;margin-bottom:2px}
@@ -1114,6 +1134,10 @@ function g3d(g){const cs=[...g.querySelectorAll('.gal')];if(!('IntersectionObser
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   cs.forEach(c=>{const mv=e=>{const p=e.touches?e.touches[0]:e,r=c.getBoundingClientRect();const x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')};const rs=()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')};
     c.addEventListener('pointermove',mv);c.addEventListener('pointerleave',rs);c.addEventListener('touchmove',mv,{passive:true});c.addEventListener('touchend',rs)})}
+const SGL='<svg viewBox="0 0 120 50" class="mgsun"><path d="M6 12h108M10 12c0 18 6 30 22 30s24-10 24-24c0-4-1-6-4-6M110 12c0 18-6 30-22 30S64 32 64 18c0-4 1-6 4-6M52 18c3-4 13-4 16 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 16c2 14 8 22 18 22s18-8 19-20zM106 16c-2 14-8 22-18 22s-18-8-19-20z" fill="currentColor" opacity=".35"/></svg>';
+function mega(t,label,ms){const n=ms.length;const pool=(window.__RND||ms).filter(m=>ms.includes(m));const L=pool.slice(0,3);
+  const ph=n?L.map((m,i)=>'<i style="--i:'+i+';z-index:'+(i===1?3:2-i)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join(''):SGL;
+  return '<button type="button" class="mega t-'+t+'" data-wt="'+t+'"'+(n?'':' disabled')+'><span class="mgx"><b>'+esc(label)+'</b><small>'+(n?n+' موديل':'هتنزل قريب')+'</small><em>'+(n?'ادخل ‹':'قريباً')+'</em></span><span class="mgp">'+ph+'</span></button>'}
 const gqN=(id,k)=>{const f=CART.find(x=>x.id===id&&x.k===k);return f?f.q:0};
 const gqH=(id,k)=>{const n=gqN(id,k);return (n?'<button type="button" class="gqb" data-qid="'+esc(id)+'" data-qk="'+k+'" data-qd="-1" aria-label="شيل واحدة">−</button><b>'+n+'</b>':'')+'<button type="button" class="gqb p" data-qid="'+esc(id)+'" data-qk="'+k+'" data-qd="1" aria-label="ضيف واحدة">+</button>'};
 function wsDraw(){
@@ -1128,13 +1152,13 @@ function wsDraw(){
     return '<button type="button" data-'+attr+'="'+esc(val)+'"'+(cls?' class="'+cls+'"':'')+(n?'':' disabled')+'>'+orb(ms,val)+'<b>'+esc(label)+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
   const qq=($('wsq').value||'').trim();
   if(qq){const L=CAT.filter(m=>m.id.includes(qq));$('wst').textContent='بحث: '+qq+' · '+L.length+' موديل';cr.hidden=true;$('wsbk').hidden=true;g.innerHTML=L.map(wcard).join('')||'<p class="wsno">مفيش موديل بالرقم ده.</p>';return}
-  g.classList.toggle('galm',!!WSP.mo);g.classList.toggle('mo',!!WSP.mo);
+  f.classList.remove('mg');g.classList.toggle('galm',!!WSP.mo);g.classList.toggle('mo',!!WSP.mo);
   if(WSP.mo){const m=CAT.find(x=>x.id===WSP.mo);$('wshero').hidden=true;cr.hidden=true;$('wsbk').hidden=false;
     if(!m){g.innerHTML='<p class="wsno">الموديل ده مش موجود.</p>';return}
     $('wst').textContent='موديل '+m.id+' · '+m.im.length+' صورة';
     g.innerHTML=m.im.map((im,k)=>'<div class="gal" style="--fd:-'+(k*1.3%6.5).toFixed(1)+'s;--sd:'+(1+k*.9%5).toFixed(1)+'s"><button type="button" class="gimg" data-id="'+esc(m.id)+'" data-k="'+k+'" aria-label="كبّر صورة '+esc(im[1])+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></button><span class="gcl">'+esc(im[1])+'</span><span class="gq" data-gq="'+k+'">'+gqH(m.id,k)+'</span></div>').join('');g3d(g);return}
   if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';
-    f.innerHTML=['o','s'].map(t=>fb('wt',t,TN[t],CAT.filter(m=>typeOf(m)===t),'big')).join('');
+    f.classList.add('mg');f.innerHTML=['o','s'].map(t=>mega(t,TN[t],CAT.filter(m=>typeOf(m)===t))).join('');
     if(!window.__RND){const a=CAT.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}window.__RND=a}
     g.innerHTML='<h3 class="wgh">موديلات من التشكيلة</h3>'+window.__RND.filter(m=>CAT.includes(m)).map(wcard).join('');return}
   if(!lab){$('wst').textContent=TN[WSP.t];
