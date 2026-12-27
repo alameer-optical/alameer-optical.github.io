@@ -60,6 +60,14 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .grp2{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .mrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}.mrow input{flex:1}.mdel{width:40px;height:40px;border-radius:10px;border:1px solid #e5c9c9;background:#fff5f5;color:#b42318;font-weight:700;cursor:pointer}
 </style>
+<style>
+.ph .phw{position:relative;display:block;line-height:0}
+.ph .spn{display:none}
+.ph.ld .spn{display:block;position:absolute;inset:0;border-radius:10px;background:rgba(255,255,255,.55)}
+.ph.ld .spn::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;border:3.5px solid rgba(199,154,59,.25);border-top-color:#c79a3b;animation:phspin .8s linear infinite}
+.ph.ld input{background:#fffaf0;color:#8a6220}
+@keyframes phspin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 <datalist id="gclist"></datalist>
@@ -381,8 +389,8 @@ async function aiColor(img){const key=aiKey();if(!key)throw new Error('no key');
     catch(e){if(String(e.message).startsWith('KEY'))throw e;last=e.name==='AbortError'?'اتأخر في الرد':e.message}}
   throw new Error(last||'failed')}
 async function smartColor(img){if(aiKey()){try{const c=await aiColor(img);window.AIERR='';return c}catch(e){console.warn('Gemini',e);window.AIERR=String(e.message||e);if(window.AIERR.startsWith('KEY'))$('aist').innerHTML='⚠️ Gemini رفض المفتاح: '+esc(window.AIERR.slice(5,160))+' — دوس «غيّر المفتاح» وحط واحد جديد.';else $('aist').innerHTML='⚠️ Gemini ما ردّش ('+esc(window.AIERR.slice(0,160))+')، فاستخدمت التخمين العادي للصورة دي. جرّب «اقرا ألوان الصور تاني».'}}return detectColor(img)}
-async function aiDetectAll(list){drawNew();aiUI();if(aiKey()&&list.length)$('aist').innerHTML='🤖 Gemini بيقرا الألوان… ثواني';
-  await Promise.all(list.map(async(x,i)=>{await new Promise(r=>setTimeout(r,i*350));try{const img=await loadImg(x.url);const c=await smartColor(img);if(x.auto&&!x.c){x.c=c}}catch(er){if(x.auto&&!x.c)x.c=''}drawNew()}));if(!window.AIERR)aiUI()}
+async function aiDetectAll(list){list.forEach(x=>x.ld=true);drawNew();aiUI();if(aiKey()&&list.length)$('aist').innerHTML='🤖 Gemini بيقرا الألوان… ثواني';
+  await Promise.all(list.map(async(x,i)=>{await new Promise(r=>setTimeout(r,i*350));x.ld=true;drawNew();try{const img=await loadImg(x.url);const c=await smartColor(img);if(x.auto&&!x.c){x.c=c}}catch(er){if(x.auto&&!x.c)x.c=''}x.ld=false;drawNew()}));if(!window.AIERR)aiUI()}
 setTimeout(aiUI,0);
 /* اللون بيتعرف لوحده */
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}return[h,s,l]}
@@ -431,7 +439,7 @@ function zoom(i){
   const d=$('pd');d.showModal();
   d.onclose=()=>{if(d.returnValue==='ok'){const v=$('z_c').value.trim();if(v!==x.c){x.c=v;x.auto=false}drawNew()}};
 }
-function drawNew(){$('nphotos').innerHTML=NEW.map((x,i)=>'<div class="ph"><img src="'+x.url+'" alt="" data-z="'+i+'" style="cursor:zoom-in"><input type="text" data-i="'+i+'" placeholder="'+(x.auto&&!x.c?'بنتعرّف على اللون...':'اللون (اختياري)')+'" value="'+esc(x.c)+'"><button type="button" class="btn rd" data-x="'+i+'" style="padding:6px 10px">شيل</button></div>').join('');
+function drawNew(){$('nphotos').innerHTML=NEW.map((x,i)=>'<div class="ph'+(x.ld?' ld':'')+'"><span class="phw"><img src="'+x.url+'" alt="" data-z="'+i+'" style="cursor:zoom-in"><i class="spn"></i></span><input type="text" data-i="'+i+'" placeholder="'+(x.ld?'🤖 بيقرا اللون…':x.auto&&!x.c?'بنتعرّف على اللون...':'اللون (اختياري)')+'" value="'+esc(x.c)+'"><button type="button" class="btn rd" data-x="'+i+'" style="padding:6px 10px">شيل</button></div>').join('');
   $('nphotos').querySelectorAll('input').forEach(x=>x.oninput=()=>{const o=NEW[+x.dataset.i];o.c=x.value;o.auto=false});
   $('nphotos').querySelectorAll('[data-z]').forEach(im=>im.onclick=()=>zoom(+im.dataset.z));
   $('nphotos').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{NEW.splice(+b.dataset.x,1);drawNew()})}
