@@ -1707,5 +1707,70 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
 
 </script>
 
+<style>
+/* ===== Wholesale: Daniel-Parker style palette (grey/white 3D, black + red) ===== */
+body.wsmode{--dk:#0b0b0b;--dm:#5c5c59;--dr:#d3222a;--dup:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 22px 34px -12px rgba(0,0,0,.27),0 0 0 1px rgba(0,0,0,.07);background:#e6e6e3}
+body.wsmode .hdr{background:#fff;box-shadow:0 1px 0 #ddd,0 12px 20px -16px rgba(0,0,0,.33)}
+body.wsmode .hdr .logo::after{color:var(--dr)}
+body.wsmode .wsv{background:linear-gradient(#fff 0 90px,#f0f0ee 460px,#e6e6e3 1100px) #e6e6e3;color:var(--dk)}
+body.wsmode .wsv::before,body.wsmode .wsv::after{display:none}
+body.wsmode .wslg img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+body.wsmode .wsht2 small{color:var(--dr)}body.wsmode .wsht2 b{color:var(--dk)}body.wsmode .wsht2 span{color:var(--dm)}
+body.wsmode .wsh{background:#fff;border:0;border-radius:24px;box-shadow:var(--dup)}
+body.wsmode .wsh::after{display:none}
+body.wsmode .wsh small{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--dr)}
+body.wsmode .wsh h2{color:var(--dk)}
+body.wsmode .wsh button{color:#fff;border:0;background:linear-gradient(#333,#0b0b0b);box-shadow:0 1px 0 rgba(255,255,255,.33) inset,0 4px 0 #000,0 12px 16px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+body.wsmode .wsh button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.33) inset,0 0 0 #000}
+body.wsmode .wsrch{background:#fff;border:0;color:var(--dm);box-shadow:inset 0 2px 5px rgba(0,0,0,.2),0 1px 0 #fff}
+body.wsmode .wsrch input{color:var(--dk)}
+body.wsmode .wsrch:focus-within{box-shadow:inset 0 2px 5px rgba(0,0,0,.2),0 0 0 3px rgba(211,34,42,.25)}
+body.wsmode .crumb{color:var(--dm)}body.wsmode .crumb button{color:var(--dr)}
+body.wsmode .fold h3{color:var(--dm)}body.wsmode .fold h3::after{background:linear-gradient(90deg,rgba(0,0,0,.15),transparent)}
+body.wsmode .fold button{color:var(--dk);background:linear-gradient(#fff,#ebebe8);border-color:transparent;box-shadow:var(--dup)}
+body.wsmode .fold button::before{display:none}
+body.wsmode .fold button small{color:var(--dm)}
+body.wsmode .fold button:not(:disabled):hover{box-shadow:var(--dup);transform:translateY(-3px)}
+body.wsmode .fold button:not(:disabled):active{transform:translateY(4px)}
+body.wsmode .fold button:disabled b{color:#8a8a86}
+body.wsmode .fold button.mega.t-o{background:radial-gradient(90% 70% at 50% 85%,#fff,#e6e6e2 60%,#d3d3ce)}
+body.wsmode .fold button.mega.t-s{color:#fff;background:radial-gradient(90% 70% at 50% 85%,#5a5a56,#1c1c1b 60%,#080808);box-shadow:0 1px 0 rgba(255,255,255,.27) inset,0 6px 0 -1px #000,0 24px 36px -12px rgba(0,0,0,.5)}
+body.wsmode .fold button.mega.t-s .mgx small{color:rgba(255,255,255,.72)}
+body.wsmode .fold button.mega.t-s:disabled b{color:#fff}
+body.wsmode .fold button.mega.t-s::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%)}
+body.wsmode .fold button.mega .mgx small{color:var(--dm)}
+body.wsmode .mgx em{background:linear-gradient(#333,#0b0b0b);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.33) inset,0 4px 0 #000,0 12px 16px -8px rgba(0,0,0,.45)}
+body.wsmode .fold button.mega.t-s .mgx em{background:linear-gradient(#fff,#dcdcd8);color:var(--dk);box-shadow:0 4px 0 #8a8a86,0 12px 16px -8px rgba(0,0,0,.6)}
+body.wsmode .fold button.mega:disabled .mgx em{background:#e6e6e3;color:var(--dm);box-shadow:none}
+body.wsmode .fold button.mega.t-s:disabled .mgx em{background:rgba(255,255,255,.14);color:#fff}
+body.wsmode .mgsun{color:#bdbdb8;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+body.wsmode .mgp i{box-shadow:0 16px 28px -12px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.07)}
+body.wsmode .orbs i,body.wsmode .orbs.l i,body.wsmode .fold button.grp .orbs i,body.wsmode .fold button.pr .orbs i,body.wsmode .nwf .orbs i{border-color:#fff;box-shadow:0 12px 18px -6px rgba(0,0,0,.33),0 0 0 1px rgba(0,0,0,.08)}
+body.wsmode .orbs i.e{background:radial-gradient(circle at 35% 30%,#fff,#e6e6e3 55%,#c9c9c4);box-shadow:0 12px 18px -6px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.08)}
+body.wsmode .orbs i.e::before{border-color:rgba(0,0,0,.25)}
+body.wsmode .wchips{background:rgba(240,240,238,.9)}
+body.wsmode .wrow>span{color:var(--dm)}
+body.wsmode .wrow button{color:var(--dk);background:linear-gradient(#fff,#e4e4e0);border:0;box-shadow:0 3px 0 #bdbdb8,0 5px 8px rgba(0,0,0,.13)}
+body.wsmode .wrow button[aria-pressed=true]{background:linear-gradient(#333,#0b0b0b);color:#fff;box-shadow:0 3px 0 #000,0 6px 10px -4px rgba(0,0,0,.45)}
+body.wsmode .wgrid button,body.wsmode .wgrid .wc{color:var(--dk)}
+body.wsmode .wgrid .wc{background:#fff;border:0;border-radius:24px;box-shadow:var(--dup)}
+body.wsmode .wgrid small,body.wsmode .wsno{color:var(--dm)}
+body.wsmode .wpr{color:var(--dr)}
+body.wsmode .nw{background:var(--dr);color:#fff;box-shadow:0 4px 12px rgba(211,34,42,.35)}
+body.wsmode .nw.old,body.wsmode .wcf .nw.old{background:#f0f0ee;color:var(--dm);box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+body.wsmode .top{background:#fff;border-bottom:0;box-shadow:0 1px 0 #ddd,0 12px 20px -16px rgba(0,0,0,.33)}
+body.wsmode .top .ib{color:var(--dk);background:linear-gradient(#fff,#e9e9e6);border:0;box-shadow:0 3px 0 #c9c9c4,0 6px 10px -4px rgba(0,0,0,.2)}
+body.wsmode .top .cc{background:var(--dr);color:#fff}
+body.wsmode .gqb,body.wsmode #wsv .gqb,body.wsmode #wlb #wlbq button.gqb{border:0;background:linear-gradient(#fff,#e4e4e0);color:var(--dk);box-shadow:0 3px 0 #bdbdb8,0 5px 8px rgba(0,0,0,.13)}
+body.wsmode .gqb.p,body.wsmode #wsv .gqb.p,body.wsmode #wlb #wlbq button.gqb.p{background:linear-gradient(#333,#0b0b0b);color:#fff;box-shadow:0 3px 0 #000,0 6px 10px -4px rgba(0,0,0,.45)}
+body.wsmode .gqb:active{transform:translateY(3px);box-shadow:none}
+body.wsmode #wsv .gq b,body.wsmode #wlb .gq b{color:var(--dr);font-weight:800}
+body.wsmode #wsv .gcl,body.wsmode #wlbc{color:var(--dm)}
+body.wsmode .galm.mo .gal{background:#fff;box-shadow:var(--dup)}
+body.wsmode .galm.mo .gimg{background:radial-gradient(120% 90% at 50% 40%,#fff 0,#f0f0ee 70%,#e6e6e3 100%)}
+body.wsmode .wsload{background:#f0f0ee;color:var(--dk)}body.wsmode .wsload b{color:var(--dk)}body.wsmode .wsload small{color:var(--dm)}
+body.wsmode .wsring{border-color:rgba(0,0,0,.1);border-top-color:var(--dr)}
+body.wsmode #pv::backdrop{background:rgba(230,230,227,.6)}
+</style>
 </body>
 </html>
