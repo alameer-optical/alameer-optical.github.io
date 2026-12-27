@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>window.WSH=location.hash;(()=>{const m=location.pathname.match(/\/gomla(?:\/(new|today))?\/?$/);if(m&&!/^#(gomla|ws|o=)/.test(location.hash))WSH='#gomla'+(m[1]?'-'+m[1]:'')})();</script>
+
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N7XQWSV4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -394,7 +396,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 </div></section>
 <div class="wsload" id="wsload" hidden><div><span class="wsring"></span><b>قسم التجار</b><small>بنجهّز التشكيلة…</small></div></div>
 <div class="ordv" id="ordv" hidden><div class="wrap"><div class="ordh"><b>صور الطلب</b><small id="ordn"></small></div><div class="ordg" id="ordg"></div></div></div>
-<script>if(/^#o=/.test(location.hash))document.body.classList.add('ordmode');if(/^#(gomla|ws)/.test(location.hash)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
+<script>if(/^#o=/.test(location.hash))document.body.classList.add('ordmode');if(/^#(gomla|ws)/.test(WSH)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
 <div class="pvbgl" id="pvbgl" aria-hidden="true"></div>
 <section class="band wsv" id="wsv" hidden><div class="wrap">
   <div class="wshero" id="wshero"><div class="wslg" aria-hidden="true"><img id="wsLogo" alt="" decoding="async"></div><div class="wsht2"><small>الأمير للنظارات · من 1998</small><b>تشكيلة الجملة</b><span>كل الموديلات بألوانها، اختار القسم وابدأ</span></div></div>
@@ -1401,7 +1403,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
-  else if(/^#(gomla|ws)/.test(location.hash)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;trk('open_wholesale',{link:location.hash.slice(1)});if(/new|today/i.test(location.hash)){WSP={n:/today/i.test(location.hash)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
+  else if(/^#(gomla|ws)/.test(WSH)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;trk('open_wholesale',{link:WSH.slice(1)});if(/new|today/i.test(WSH)){WSP={n:/today/i.test(WSH)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
   else{try{sessionStorage.removeItem('amr_link');sessionStorage.removeItem('amr_tc')}catch(e){}document.body.classList.remove('wslink','wsmode')}
 }).catch(e=>{$('grid').innerHTML='<p class="muted">حصلت مشكلة في تحميل النظارات، حدّث الصفحة.</p>'});
 }
