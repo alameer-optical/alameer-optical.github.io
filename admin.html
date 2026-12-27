@@ -152,9 +152,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><label for="nq">عدد القطع المتاحة (اختياري)</label><input id="nq" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مش عايز تكتب"><div class="sw"><span>🔥 داخلة في نسبة الخصم العامة</span><input id="noff" type="checkbox"></div>
       <label for="nsp">السعر بعد الخصم (لو النضارة عليها عرض)</label><input id="nsp" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مفيش عرض">
       <p class="hint">سيب أي خانة فاضية = السعر العادي. لو كتبت سعر بعد الخصم، النضارة هيظهر عليها السعر القديم مشطوب والجديد وكلمة "عرض".</p>
+      <div id="aibox" style="border:1.5px solid #c79a3b55;border-radius:14px;padding:10px 12px;margin:6px 0 12px;background:#fffaf0"><b style="font-size:15px">🤖 قراءة الألوان بالذكاء الاصطناعي (Gemini)</b><p class="hint" id="aist" style="margin:4px 0 8px"></p><div id="aiset" style="display:flex;gap:6px"><input id="aikey" type="password" placeholder="الصق مفتاح Gemini هنا" autocomplete="off" style="flex:1"><button type="button" class="btn dk" id="aisave" style="padding:6px 12px">حفظ</button></div><button type="button" class="btn ln" id="aiclr" style="padding:4px 10px;font-size:13px;margin-top:6px" hidden>غيّر المفتاح</button></div>
       <label for="nfiles">الصور (صورة لكل لون)</label><input id="nfiles" type="file" accept="image/*" multiple>
       <div class="photos" id="nphotos"></div>
-      <p class="hint">دوس على أي صورة تكبر وتكتب لونها. اللون بيتعرف لوحده، ولو سبته فاضي بيتكتب تلقائي. الصور بتتصغّر لوحدها قبل الرفع.</p>
+      <button type="button" class="btn ln" id="aire" style="padding:6px 12px;margin:6px 0" hidden>🤖 اقرا ألوان الصور تاني</button><p class="hint">دوس على أي صورة تكبر وتكتب لونها. اللون بيتعرف لوحده، ولو سبته فاضي بيتكتب تلقائي. الصور بتتصغّر لوحدها قبل الرفع.</p>
       <p></p><button class="btn dk" id="addM" type="button">ضيف النظارة</button>
       <div id="amsg"></div>
     </div>
@@ -345,9 +346,44 @@ $('nfiles').addEventListener('change',async e=>{
   const fs=[...e.target.files];e.target.value='';
   for(const f of fs){const url=URL.createObjectURL(f);const x={f,url,c:'',auto:true};NEW.push(x);}
   drawNew();
-  for(const x of NEW.filter(x=>x.auto&&!x.c)){try{x.c=detectColor(await loadImg(x.url))}catch(er){}}
-  drawNew();
+  await aiDetectAll(NEW.filter(x=>x.auto&&!x.c));
 });
+
+/* ===== قراءة الألوان بالذكاء الاصطناعي (Gemini) — المفتاح بيتحفظ على الجهاز ده بس ===== */
+const AIK='amr_gkey';const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
+function aiUI(){const k=aiKey();$('aiset').hidden=!!k;$('aiclr').hidden=!k;$('aire').hidden=!k||!NEW.length;
+  $('aist').innerHTML=k?'شغّال ✓ — كل صورة بتترفع، Gemini بيقرا لونها بدقة (مدرّج، تايجر، مجزع، شفاف، لونين…). تقدر تعدّل أي لون بإيدك.':'مش متوصّل. من غيره الموقع بيخمّن اللون تخمين بسيط. اعمل مفتاح مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> والصقه هنا.'}
+$('aisave').onclick=()=>{const v=$('aikey').value.trim();if(!/^AIza[\w-]{20,}$/.test(v)){alert('المفتاح شكله مش مظبوط. لازم يبدأ بـ AIza');return}try{localStorage.setItem(AIK,v)}catch(e){}$('aikey').value='';aiUI()};
+$('aiclr').onclick=()=>{if(confirm('تشيل مفتاح Gemini من الجهاز ده؟')){try{localStorage.removeItem(AIK)}catch(e){}aiUI()}};
+$('aire').onclick=async()=>{NEW.forEach(x=>{if(x.auto)x.c=''});await aiDetectAll(NEW.filter(x=>x.auto))};
+const AI_PROMPT=`إنت خبير نضارات في محل في مصر. بص على فريم النضارة في الصورة واكتب اسم لونه بس، بالعامية المصرية زي ما التجار بيقولوا.
+القواعد:
+- اكتب اللون بس. ممنوع أي كلام تاني، ولا ماركة، ولا شكل، ولا نقط، ولا علامات تنصيص.
+- الألوان المسموحة: أسود، بني، بني غامق، عسلي، بيج، رمادي، كحلي، أزرق، لبني، أخضر، زيتي، نبيتي، عنابي، أحمر، بينك، موف، شامبين، أبيض، أوف وايت، دهبي، فضي، جن ميتال، شفاف.
+- لو اللون بيتدرّج من غامق لفاتح أو لشفاف: اكتب اللون وبعده «مدرّج» (مثال: أسود مدرّج، بني مدرّج، كحلي مدرّج).
+- لو الفريم منقوش بقع زي جلد السلحفاة (تورتويز): لو بني/عسلي اكتب «بني تايجر»، ولو لون تاني اكتب اللون وبعده «مجزع» (مثال: أسود مجزع، رمادي مجزع).
+- لو الفريم شفاف ملوّن: اكتب اللون وبعده «شفاف» (مثال: رمادي شفاف، موف شفاف). لو شفاف من غير لون اكتب «شفاف».
+- لو فيه خطوط: «مخطط». مربعات: «كاروهات». شكل رخام: «رخامي».
+- لو الفريم لونين مختلفين واضحين (زي واجهة لون والدراعات لون، أو معدن دهبي/فضي): اكتب الأساسي الأول وبعده × والتاني (مثال: أسود × دهبي، بني تايجر × دهبي، كحلي × فضي).
+- بص على لون الفريم نفسه، مش العدسات ولا الخلفية ولا اللوجو.
+أمثلة إجابات صح: أسود | بني تايجر | أسود مدرّج | رمادي شفاف | أسود × دهبي | كحلي مدرّج | أسود مجزع`;
+async function aiB64(img){const M=768,sc=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+function aiClean(t){t=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean)[0]||'';t=t.replace(/["'«»“”.:،,!*`]/g,'').replace(/^(اللون|لون الفريم|الإجابة)\s*/,'').replace(/\s*[xX×]\s*/g,' × ').replace(/هافانا/g,'بني تايجر').replace(/\s+/g,' ').trim();
+  if(!t||t.length>40||/[a-zA-Z]{3}/.test(t))return'';return t}
+async function aiColor(img){const key=aiKey();if(!key)throw new Error('no key');const data=await aiB64(img);
+  const models=['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'];let last;
+  for(const mdl of models)for(const think of [true,false]){
+    const gc={temperature:0,maxOutputTokens:60};if(think)gc.thinkingConfig={thinkingBudget:0};
+    try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mdl+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:AI_PROMPT},{inline_data:{mime_type:'image/jpeg',data}}]}],generationConfig:gc})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){last=(j.error&&j.error.message)||('HTTP '+r.status);if(r.status===400&&think)continue;if(r.status===401||r.status===403)throw new Error('KEY: '+last);break}
+      const txt=(((j.candidates||[])[0]||{}).content||{}).parts;const out=aiClean((txt||[]).map(p=>p.text||'').join(''));if(out)return out;last='empty';break}
+    catch(e){if(String(e.message).startsWith('KEY'))throw e;last=e.message}}
+  throw new Error(last||'failed')}
+async function smartColor(img){if(aiKey()){try{return await aiColor(img)}catch(e){console.warn('Gemini',e);if(String(e.message).startsWith('KEY'))$('aist').innerHTML='⚠️ Gemini رفض المفتاح: '+esc(e.message.slice(5,120))+' — دوس «غيّر المفتاح» وحط واحد جديد.'}}return detectColor(img)}
+async function aiDetectAll(list){drawNew();aiUI();
+  await Promise.all(list.map(async(x,i)=>{await new Promise(r=>setTimeout(r,i*350));try{const img=await loadImg(x.url);const c=await smartColor(img);if(x.auto&&!x.c){x.c=c}}catch(er){}drawNew()}));aiUI()}
+setTimeout(aiUI,0);
 /* اللون بيتعرف لوحده */
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h*=60}return[h,s,l]}
 function cname(r,g,b){
@@ -382,7 +418,7 @@ function detectColor(img){
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v/n]);
   const has=k=>(top.find(t=>t[0]===k)||[0,0])[1];
   const brown=has('بني')+has('عسلي')+has('بيج');
-  if(brown>.08&&(has('أسود')+has('بني غامق'))>.2&&has('بني غامق')+brown>.22)return'هافانا';
+  if(brown>.08&&(has('أسود')+has('بني غامق'))>.2&&has('بني غامق')+brown>.22)return'بني تايجر';
   const a=top[0][0];
   const b=top.find((t,i)=>i>0&&t[1]>(NEUTRAL.has(t[0])?.35:.15)&&t[0].split(' ')[0]!==a.split(' ')[0]&&!(a==='أسود'&&t[0]==='رمادي غامق'));
   let out=b?a+' × '+b[0]:a;
@@ -422,7 +458,7 @@ $('addM').onclick=async()=>{
       const img=await loadImg(NEW[i].url);const stem='p'+Date.now().toString(36)+i;
       PENDING.push({path:'img/a/'+slug+'/'+stem+'.webp',b64:await toWebp(img,1400)},{path:'img/a/'+slug+'/'+stem+'_t.webp',b64:await toWebp(img,560)});
       (window.PREV=window.PREV||{})[slug+'/'+stem]=NEW[i].url;
-      let cl=NEW[i].c.trim();if(!cl){try{cl=detectColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
+      let cl=NEW[i].c.trim();if(!cl){try{cl=await smartColor(img)}catch(er){cl=''}}ims.push([stem,cl||('لون '+(i+1))]);
     }
     if(ex){ex.im=ex.im.concat(ims)}else{
       const m={id,d:slug,sh:$('nsh').value,im:ims,at:new Date().toISOString().slice(0,10)};const g=[...$('ncats').querySelectorAll('input:checked')].map(x=>x.value);if(g.length&&!(g.length===2&&g.includes('m')&&g.includes('w')))m.g=g;if($('nt').value==='s')m.t='s';{const v=visVal('n_v');if(v!=='b')m.v=v}grpRead('n_',m);if($('nmt').value!=='a')m.mt=$('nmt').value;const p=+$('np').value;if(p>0)m.p=p;const sp=+$('nsp').value;if(sp>0)m.sp=sp;if($('noff').checked)m.off=true;if($('nq').value.trim()!=='')m.q=Math.max(0,+$('nq').value);const w=+$('nw').value;if(w>0){if(!WSD)throw new Error('اكتب كود التجار في تاب الأسعار الأول');WSD.per[id]=w}
