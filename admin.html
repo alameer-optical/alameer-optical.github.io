@@ -353,7 +353,7 @@ $('nfiles').addEventListener('change',async e=>{
 const AIK='amr_gkey';const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
 function aiUI(){const k=aiKey();$('aiset').hidden=!!k;$('aiclr').hidden=!k;$('aire').hidden=!k||!NEW.length;
   $('aist').innerHTML=k?'شغّال ✓ — كل صورة بتترفع، Gemini بيقرا لونها بدقة (مدرّج، تايجر، مجزع، شفاف، لونين…). تقدر تعدّل أي لون بإيدك.':'مش متوصّل. من غيره الموقع بيخمّن اللون تخمين بسيط. اعمل مفتاح مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> والصقه هنا.'}
-$('aisave').onclick=()=>{const v=$('aikey').value.trim();if(!/^AIza[\w-]{20,}$/.test(v)){alert('المفتاح شكله مش مظبوط. لازم يبدأ بـ AIza');return}try{localStorage.setItem(AIK,v)}catch(e){}$('aikey').value='';aiUI()};
+$('aisave').onclick=()=>{const v=$('aikey').value.replace(/\s+/g,'');if(!/^[\w.\-]{20,}$/.test(v)){alert('المفتاح شكله مش مظبوط. انسخه تاني كامل من غير مسافات');return}try{localStorage.setItem(AIK,v)}catch(e){}$('aikey').value='';aiUI()};
 $('aiclr').onclick=()=>{if(confirm('تشيل مفتاح Gemini من الجهاز ده؟')){try{localStorage.removeItem(AIK)}catch(e){}aiUI()}};
 $('aire').onclick=async()=>{NEW.forEach(x=>{if(x.auto)x.c=''});await aiDetectAll(NEW.filter(x=>x.auto))};
 const AI_PROMPT=`إنت خبير نضارات في محل في مصر. بص على فريم النضارة في الصورة واكتب اسم لونه بس، بالعامية المصرية زي ما التجار بيقولوا.
