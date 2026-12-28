@@ -226,7 +226,7 @@ html[dir=ltr] .lngb{font-family:"Cairo",sans-serif!important;font-size:17px!impo
 </style>
 <section class="hero" id="home"><div class="aur3d" aria-hidden="true"></div><div class="wrap">
   <div class="hbrand">
-    <h1><img class="logo-h" data-logo alt="الأمير للنظارات" width="400" height="225"><span class="vh">الأمير للنظارات – بصريات الأمير، وسط البلد</span></h1>
+    <h1><span class="rtdp" aria-hidden="true"><span class="rtw">AL-AMEER</span><span class="rtl"><i></i><span>OPTICS</span><i></i></span></span><img class="logo-h" data-logo alt="الأمير للنظارات" width="400" height="225"><span class="vh">الأمير للنظارات – بصريات الأمير، وسط البلد</span></h1>
     <div class="stage g3" id="g3" aria-hidden="true">
       <div class="aura"></div><div class="orb r1"></div><div class="orb r2"></div><div class="orb r3"></div>
       <div class="scene"><div class="rig" id="rig">
@@ -1014,7 +1014,7 @@ dialog.tpk::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 <footer class="foot"><div class="wrap" style="padding-inline:max(5vw,16px)">
   <div class="fgrid">
     <div>
-      <a class="brand" href="#home"><img class="logo logo-f" data-logo alt="الأمير للنظارات" width="400" height="225"></a>
+      <a class="brand" href="#home"><span class="rtw rtwf" aria-hidden="true">AL-AMEER</span><img class="logo logo-f" data-logo alt="الأمير للنظارات" width="400" height="225"></a>
       <p style="margin-top:14px;max-width:24em">الأمير للنظارات – بصريات الأمير. نظارات طبية وشمس وعدسات لاصقة في قلب وسط البلد من 1998.</p>
     </div>
     <div><h3>العنوان</h3><p>32 ش عبد العزيز جاويش، باب اللوق<br>خلف عمارة استراند</p></div>
@@ -2026,6 +2026,62 @@ body.wsmode .gdl:active{transform:scale(.9)}
 
 body.wsmode .gdl{left:auto!important;right:10px!important;inset-inline-end:auto!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#1a1a1a!important;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
 .wlbdl{background:transparent!important;color:#1a1a1a!important;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+
+/* ===================== RETAIL: wholesale look (light · black · gold) ===================== */
+body:not(.wsmode){--bg:#fff;--soft:#f4f4f1;--line:#e3e3df;--ink:#0b0b0b;--mute:#6b6b67;--gold:#a67c30;--gold2:#d6b062;--blue:#0b0b0b;--navy:#111;background:#e6e6e3!important;color:#0b0b0b}
+body:not(.wsmode) .offer{background:#111!important;color:#d6b062!important;border-bottom:0!important}
+body:not(.wsmode) .otrack span::before{content:"✦"!important;color:#d6b062!important}
+body:not(.wsmode) .top{background:#fff!important;border-bottom:1px solid #e3e3df!important}
+body:not(.wsmode) .top .logo{display:none!important}
+body:not(.wsmode) .top .wsword{display:block!important;white-space:nowrap;font:700 21px/1 Cinzel,Georgia,serif;letter-spacing:1.5px;background:linear-gradient(180deg,#ecd28d 0%,#d6b062 45%,#a67c30 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body:not(.wsmode) .top .ib,body:not(.wsmode) #lngb{background:#fff!important;color:#111!important;border:1px solid #e3e3df!important;border-radius:999px!important;box-shadow:none!important}
+body:not(.wsmode) .mnu span{background:#111!important}
+body:not(.wsmode) .hero{background:transparent!important;color:#0b0b0b!important}
+body:not(.wsmode) .hero .aur3d{display:none!important}
+body:not(.wsmode) .hero .logo-h{display:none!important}
+body:not(.wsmode) .rtdp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rtdp{display:none}
+body:not(.wsmode) .rtw{font:700 clamp(48px,13vw,86px)/1 Cinzel,Georgia,serif;letter-spacing:3px;background:linear-gradient(180deg,#f1dc9e 0%,#d6b062 38%,#b78d3c 70%,#8f6a25 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(166,124,48,.25))}
+body:not(.wsmode) .rtl{display:flex;align-items:center;gap:14px;font:700 15px/1 Cinzel,Georgia,serif;letter-spacing:6px;color:#a67c30}
+body:not(.wsmode) .rtl i{width:46px;height:2px;background:linear-gradient(90deg,transparent,#c79d4f)}
+body:not(.wsmode) .rtl i:last-child{background:linear-gradient(90deg,#c79d4f,transparent)}
+body:not(.wsmode) .hero .seal{color:#6b6b67!important;background:none!important;border-color:#d8d8d3!important}
+body:not(.wsmode) .hero p,body:not(.wsmode) .hero .htitle{color:#5c5c59!important}
+body:not(.wsmode) .hero .deal,body:not(.wsmode) .hero .deal *{color:#d6b062!important}
+body:not(.wsmode) .hero .deal{background:#111!important;border:0!important;box-shadow:0 14px 30px -16px rgba(0,0,0,.5)!important}
+body:not(.wsmode) .btn.b1{background:#111!important;color:#d6b062!important;border:0!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)!important;border-radius:999px!important}
+body:not(.wsmode) .btn.b-blk{background:#111!important;color:#fff!important}
+body:not(.wsmode) .stage .pill{background:#fff!important;color:#111!important;border:1px solid #e3e3df!important}
+body:not(.wsmode) .trust{background:#fff!important;color:#111!important;border-color:#e3e3df!important}
+body:not(.wsmode) .trust svg{color:#a67c30!important}
+body:not(.wsmode) .band{background:transparent!important}
+body:not(.wsmode) .shh h2{color:#0b0b0b!important}
+body:not(.wsmode) .ctabs button,body:not(.wsmode) .chip{background:#fff!important;color:#111!important;border:1px solid #e3e3df!important;box-shadow:none!important}
+body:not(.wsmode) .ctabs button[aria-pressed=true],body:not(.wsmode) .chip[aria-pressed=true],body:not(.wsmode) .chip.on{background:#111!important;color:#fff!important;border-color:#111!important}
+body:not(.wsmode) .pc{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 1px 0 #fff inset,0 18px 34px -20px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05)!important;overflow:hidden}
+body:not(.wsmode) .pc .ph{background:#f2f2ef!important}
+body:not(.wsmode) .pc .pr{color:#0b0b0b!important;font-weight:800}
+body:not(.wsmode) .pc .tag{background:#111!important;color:#d6b062!important}
+body:not(.wsmode) .pc .nw{background:none!important;box-shadow:none!important;animation:none!important;color:#a67c30!important;font-weight:800!important;padding:0!important;top:auto!important;bottom:8px!important;inset-inline-start:10px!important;inset-inline-end:auto!important;text-shadow:0 0 4px #fff,0 0 2px #fff}
+body:not(.wsmode) .pc .g2{background:#111!important;color:#d6b062!important}
+
+body:not(.wsmode) .hero .wrap{grid-template-columns:1fr!important;justify-items:center;text-align:center}
+body:not(.wsmode) .hero .hbrand{display:flex!important;flex-direction:column;align-items:center;width:100%}
+body:not(.wsmode) .hero h1{width:100%;display:flex;justify-content:center;margin:0}
+body:not(.wsmode) .hero .stage{display:none!important}
+body:not(.wsmode) .hero .htx{width:100%;max-width:560px}
+body:not(.wsmode) .rtw{white-space:nowrap}
+body:not(.wsmode) .top .wsword{font-size:17px!important;letter-spacing:1px!important}
+body:not(.wsmode) .pc .nw{top:10px!important;bottom:auto!important;inset-inline-end:10px!important;inset-inline-start:auto!important;font-size:12px!important}
+
+.rtwf{display:none}
+body:not(.wsmode) .foot .logo-f{display:none!important}
+body:not(.wsmode) .foot .rtwf{display:block;font-size:34px!important;letter-spacing:2px}
+body:not(.wsmode) .about{background:#111!important}
+body:not(.wsmode) .svc,body:not(.wsmode) .svc>*,body:not(.wsmode) .scard{background:#fff}
+
+body:not(.wsmode) .btn.b-buy{background:#111!important;color:#d6b062!important;border:0!important;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)!important}
+body:not(.wsmode) #pv .pr,body:not(.wsmode) .pvp{color:#0b0b0b}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
