@@ -1838,5 +1838,7 @@ body.wsmode .fold button.mega.t-s .mgx small{color:rgba(255,255,255,.7)}
 body.wsmode .fold.mg{grid-template-columns:1fr}
 @media (min-width:821px){body.wsmode .fold.mg{grid-template-columns:1fr 1fr}}
 </style>
+<script>/* الجملة: اللوجو يرجّع لأول صفحة الجملة، مش للقطاعي */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.brand');if(!a||!document.body.classList.contains('wsmode'))return;e.preventDefault();e.stopPropagation();try{if(typeof wsGo==='function'){wsGo({});scrollTo({top:0,behavior:'smooth'});return}}catch(x){}location.href='/gomla'},true);</script>
 </body>
 </html>
