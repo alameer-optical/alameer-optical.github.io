@@ -1862,11 +1862,6 @@ body.wsmode #wsf2 .g-gen .wgb{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.wsmode #wsf2 .g-new .wgb,body.wsmode #wsf2 .g-all .wgb{grid-template-columns:1fr}
 body.wsmode #wsf2 .g-col .wgb{display:block}
 body.wsmode #wsf2 .g-pr{--ac:#c79a3b}body.wsmode #wsf2 .g-col{--ac:#d3222a}body.wsmode #wsf2 .g-mat{--ac:#3a76c4}body.wsmode #wsf2 .g-gen{--ac:#5b2a9e}body.wsmode #wsf2 .g-new{--ac:#1faa52}body.wsmode #wsf2 .g-all{--ac:#0b0b0b}body.wsmode #wsf2 .g-grp{--ac:#8a6220}
-body.wsmode #wsf2 .wgp .wgb>button{min-height:0;padding:8px 6px 10px;border-radius:18px}
-body.wsmode #wsf2 .wgp .wgb>button .orbs{height:64px;transform:scale(.8);margin:-6px 0 -4px}
-body.wsmode #wsf2 .wgp .wgb>button b{font-size:15px}
-body.wsmode #wsf2 .g-new .wgb>button,body.wsmode #wsf2 .g-all .wgb>button{flex-direction:row;justify-content:flex-start;gap:10px;text-align:start;padding:8px 12px}
-body.wsmode #wsf2 .g-new .wgb>button .orbs,body.wsmode #wsf2 .g-all .wgb>button .orbs{width:150px;flex:none}
 body.wsmode #wsf2 .emp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 body.wsmode #wsf2 .emp .mini{font-size:12px;color:#8a8a86;background:#f4f4f2;border:1px dashed #d6d6d2;border-radius:999px;padding:3px 10px;opacity:.75}
 body.wsmode #wsf2 .emp .mini b{font-weight:700;color:#6b6b67}
@@ -1896,13 +1891,16 @@ body.wsmode #wsf2 .cmain button.off{opacity:.45}
 body.wsmode #wsf2 .wgp button::before{display:none}
 </style>
 <style>
-/* edit #1: panels without card container */
-body.wsmode #wsf2 .wgp{background:none!important;box-shadow:none!important;border-top:0!important;border-radius:0!important;padding:0!important}
-body.wsmode #wsf2 .wgp header{margin:4px 2px 12px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--ac,#0b0b0b) 35%,transparent)}
-body.wsmode #wsf2 .wgp header i{width:34px;height:34px;font-size:18px;border-radius:10px}
-body.wsmode #wsf2:has(.wgp){gap:26px}
-body.wsmode #wsf2 .wgp .wgb>button,body.wsmode #wsf2 .cmain button{background:linear-gradient(#fff,#efefec)!important;box-shadow:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 18px 26px -12px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.06)!important}
-body.wsmode #wsf2 .wgp .wgb>button:active,body.wsmode #wsf2 .cmain button:active{transform:translateY(4px)}
+/* sections: original folder look, soft separation */
+body.wsmode #wsf2 .wgp{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.18))!important;box-shadow:none!important;border:0!important;border-radius:30px!important;padding:14px 10px 16px!important}
+body.wsmode #wsf2:has(.wgp){gap:16px}
+body.wsmode #wsf2 .wgp header{margin:0 6px 12px;gap:8px}
+body.wsmode #wsf2 .wgp header i{width:auto;height:auto;background:none!important;font-size:16px;opacity:.85}
+body.wsmode #wsf2 .wgp header b{font:700 15px/1.3 Cairo,sans-serif!important;color:#5c5c59!important}
+body.wsmode #wsf2 .wgp header small{display:inline!important;margin-inline-start:6px;font-size:12px;color:#9a9a96}
+body.wsmode #wsf2 .wgp header div{display:flex;align-items:baseline;flex-wrap:wrap}
+body.wsmode #wsf2 .wgb{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body.wsmode #wsf2 .g-new .wgb,body.wsmode #wsf2 .g-all .wgb{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style>
 </body>
 </html>
