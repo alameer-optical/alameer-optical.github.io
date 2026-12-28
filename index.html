@@ -1212,13 +1212,16 @@ function wsDraw(){
     const P=(ic,t,sub,body,cls)=>'<section class="wgp '+(cls||'')+'"><header><i>'+ic+'</i><div><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></header><div class="wgb">'+body+'</div></section>';
     const tiles=arr=>{const full=arr.filter(a=>a[3].length),emp=arr.filter(a=>!a[3].length);return full.map(a=>fb(a[0],a[1],a[2],a[3])).join('')+(emp.length?'<div class="emp">'+emp.map(a=>'<span class="mini"><b>'+esc(a[2])+'</b> · قريباً</span>').join('')+'</div>':'')};
     const sw=c=>'<span class="sw sw-'+c[0]+'" style="--c:'+(c[3].startsWith('#')?c[3]:'#999')+'"></span>';
-    const cBtn=(c,big)=>{const n=inT.filter(m=>hasCol(m,c[0])).length;return '<button type="button" data-wcl="'+c[0]+'" class="'+(big?'cbig':'csm')+(n?'':' off')+'"'+(n?'':' disabled')+'>'+sw(c)+'<b>'+esc(c[1])+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
+    const cPics=c=>{const sc=l=>{l=String(l).trim();if(l===c[1]||c[2].includes(l))return 0;if(!l.includes('×')&&!(c[0]!=='tg'&&/تايجر|هافانا/.test(l)))return 1;return 2};const o=[];for(const m of inT){let best=-1,bs=9;m.im.forEach((x,k)=>{if(!colFams(x[1]).has(c[0]))return;const v=sc(x[1]);if(v<bs){bs=v;best=k}});if(best>=0)o.push([m,best,bs])}o.sort((x,y)=>x[2]-y[2]);return o};
+    const cBtn=(c,big)=>{const ps=cPics(c),n=ps.length;
+      if(big)return '<button type="button" data-wcl="'+c[0]+'" class="cfold'+(n?'':' off')+'"'+(n?'':' disabled')+'><span class="orbs">'+(ps.slice(0,4).map((p,i)=>'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(p[0],p[1]))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>')+'</span><b>'+esc(c[1])+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>';
+      return '<button type="button" data-wcl="'+c[0]+'" class="csm'+(n?'':' off')+'"'+(n?'':' disabled')+'>'+(n?'<span class="cth"><img loading="lazy" decoding="async" src="'+esc(thumb(ps[0][0],ps[0][1]))+'" alt=""></span>':sw(c))+'<b>'+esc(c[1])+'</b>'+(n?'<small>'+n+'</small>':'')+'</button>'};
     let h='';
     {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=P('🗂️','المجموعات','',gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join(''),'g-grp')}
     const nw=inT.filter(isNew);if(nw.length)h+=P('✨','وصل حديثاً','آخر 10 أيام',fb('wn','1','جديد',nw,'nwf'),'g-new');
     if(prs.length)h+=P('💰','حسب السعر','سعر القطعة جملة',prs.map(p=>fb('wp',p,'فئة '+num(p)+' ج',inT.filter(m=>wsPrice(m)===p),'pr')).join(''),'g-pr');
     {const main=CFAM.filter(c=>['k','br','tg'].includes(c[0])),rest=CFAM.filter(c=>!['k','br','tg'].includes(c[0])).sort((a,b)=>inT.filter(m=>hasCol(m,b[0])).length-inT.filter(m=>hasCol(m,a[0])).length);
-     h+=P('🎨','حسب اللون','',(`<div class="cmain">${main.map(c=>cBtn(c,1)).join('')}</div><p class="csub">ألوان تانية</p><div class="crest">${rest.map(c=>cBtn(c,0)).join('')}</div>`),'g-col')}
+     h+=P('🎨','حسب اللون','',main.map(c=>cBtn(c,1)).join('')+`<div class="crestw"><p class="csub">ألوان تانية</p><div class="crest">${rest.map(c=>cBtn(c,0)).join('')}</div></div>`,'g-col')}
     if(WSP.t==='o')h+=P('🧪','حسب الخامة','',tiles(MATS.map(x=>['wm',x[0],x[1],inT.filter(m=>matOf(m)===x[0])])),'g-mat');
     h+=P('👓','رجالي ولا حريمي','',tiles(['m','w','k'].map(x=>['wg',x,GN[x],inT.filter(m=>catOf(m).includes(x))])),'g-gen');
     h+=P('📦','كل ال'+TN[WSP.t].split(' ')[0],'',fb('wall','1','كل الموديلات',inT),'g-all');
@@ -1901,6 +1904,14 @@ body.wsmode #wsf2 .wgp header small{display:inline!important;margin-inline-start
 body.wsmode #wsf2 .wgp header div{display:flex;align-items:baseline;flex-wrap:wrap}
 body.wsmode #wsf2 .wgb{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
 body.wsmode #wsf2 .g-new .wgb,body.wsmode #wsf2 .g-all .wgb{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+</style>
+<style>
+/* color folders with real glasses */
+body.wsmode #wsf2 .g-col .wgb{display:grid!important}
+body.wsmode #wsf2 .crestw{grid-column:1/-1}
+body.wsmode #wsf2 .crest .cth{flex:none;width:44px;height:30px;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 3px 6px -2px rgba(0,0,0,.25)}
+body.wsmode #wsf2 .crest .cth img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+body.wsmode #wsf2 .crest button{padding:4px 12px 4px 5px!important}
 </style>
 </body>
 </html>
