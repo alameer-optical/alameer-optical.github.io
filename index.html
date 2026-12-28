@@ -1178,6 +1178,8 @@ function dlName(m,im){return (String(m.id)+' - '+String(im[1])).replace(/[\\\/:*
 function dlToast(){let t=document.getElementById('dlt');if(!t){t=document.createElement('div');t.id='dlt'}t.textContent='✓ الصورة بتتحمّل';const d=document.getElementById('wlb');(d&&d.open?d:document.body).appendChild(t);t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gdl,.wlbdl');if(!b)return;e.stopPropagation();
  if(b.id==='wlbdl'){const m=CAT.find(x=>x.id===WLB.id);if(!m){e.preventDefault();return}const im=m.im[WLB.k];b.href=imgURL(m,im);b.download=dlName(m,im)}setTimeout(dlToast,50)},true);
+
+document.getElementById('pvbig').addEventListener('click',e=>{if(e.target.closest('button'))return;if(typeof PV==='undefined'||!PV||!PV.id)return;e.preventDefault();wlbOpen(PV.id,PV.k)});
 $('pv').addEventListener('close',()=>clearInterval(PVT));
 $('pv').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(1);auto()}if(e.key==='ArrowRight'){go(-1);auto()}});
 $('pvx').onclick=()=>$('pv').close();
@@ -2086,6 +2088,9 @@ body:not(.wsmode) #pv .pr,body:not(.wsmode) .pvp{color:#0b0b0b}
 body:not(.wsmode) #sbtn,body:not(.wsmode) #sbar,body:not(.wsmode) .hero .cta{display:none!important}
 
 .pc .tag{display:none!important}
+
+#pvbig img{cursor:zoom-in}
+body:not(.wsmode) .wlbdl{display:none!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
