@@ -674,7 +674,7 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .lns b{display:block;font-size:17px}.lns small{color:var(--mute);font-size:13.5px;line-height:1.5;display:block}
 .lns em{font-style:normal;color:var(--blue);font-weight:700;font-size:13px}
 </style>
-<dialog id="wlb" aria-label="صورة النضارة"><div id="wlbw"><div id="wlbt" dir="rtl"></div></div><button type="button" class="wlbx" aria-label="اقفل">✕</button><button type="button" class="wlbz" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" class="zp"/></svg></button><span id="wlbzt" aria-hidden="true">اضغط مرتين أو افتح بصوابعك عشان تقرّب</span><button type="button" class="wlba r" data-ls="-1" aria-label="اللي قبلها">‹</button><button type="button" class="wlba l" data-ls="1" aria-label="اللي بعدها">›</button><span id="wlbn" dir="ltr"></span><div id="wlbh" aria-hidden="true"><i>‹</i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0-.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4.5 13.5a1.5 1.5 0 0 1 2.4-1.8L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>اسحب عشان تقلّب</b><i>›</i></div><div id="wlbd" dir="rtl"></div><div id="wlbq"><span id="wlbc"></span><span class="gq" id="wlbg"></span></div></dialog>
+<dialog id="wlb" aria-label="صورة النضارة"><div id="wlbw"><div id="wlbt" dir="rtl"></div></div><button type="button" class="wlbx" aria-label="اقفل">✕</button><a class="wlbdl" id="wlbdl" href="#" download aria-label="حمّل الصورة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a><button type="button" class="wlbz" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" class="zp"/></svg></button><span id="wlbzt" aria-hidden="true">اضغط مرتين أو افتح بصوابعك عشان تقرّب</span><button type="button" class="wlba r" data-ls="-1" aria-label="اللي قبلها">‹</button><button type="button" class="wlba l" data-ls="1" aria-label="اللي بعدها">›</button><span id="wlbn" dir="ltr"></span><div id="wlbh" aria-hidden="true"><i>‹</i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0-.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4.5 13.5a1.5 1.5 0 0 1 2.4-1.8L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>اسحب عشان تقلّب</b><i>›</i></div><div id="wlbd" dir="rtl"></div><div id="wlbq"><span id="wlbc"></span><span class="gq" id="wlbg"></span></div></dialog>
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
   <div class="in">
@@ -1173,6 +1173,11 @@ $('pvn').onclick=()=>{go(1);auto()};$('pvpv').onclick=()=>{go(-1);auto()};
  w.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Z.s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
  const tip=$('wlbzt');let tipT;new MutationObserver(()=>{let z0=0;try{z0=sessionStorage.zt;sessionStorage.zt=1}catch(x){}if(d.open&&!z0){tip.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('on'),2600)}}).observe(d,{attributes:true,attributeFilter:['open']});
  d.addEventListener('close',()=>zReset())}
+
+function dlName(m,im){return (String(m.id)+' - '+String(im[1])).replace(/[\\\/:*?"<>|#&']+/g,'').replace(/\s+/g,' ').trim()+'.webp'}
+function dlToast(){let t=document.getElementById('dlt');if(!t){t=document.createElement('div');t.id='dlt'}t.textContent='✓ الصورة بتتحمّل';const d=document.getElementById('wlb');(d&&d.open?d:document.body).appendChild(t);t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gdl,.wlbdl');if(!b)return;e.stopPropagation();
+ if(b.id==='wlbdl'){const m=CAT.find(x=>x.id===WLB.id);if(!m){e.preventDefault();return}const im=m.im[WLB.k];b.href=imgURL(m,im);b.download=dlName(m,im)}setTimeout(dlToast,50)},true);
 $('pv').addEventListener('close',()=>clearInterval(PVT));
 $('pv').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(1);auto()}if(e.key==='ArrowRight'){go(-1);auto()}});
 $('pvx').onclick=()=>$('pv').close();
@@ -1245,7 +1250,7 @@ function wsDraw(){
   if(WSP.mo){const m=CAT.find(x=>x.id===WSP.mo);$('wshero').hidden=true;cr.hidden=true;$('wsbk').hidden=false;
     if(!m){g.innerHTML='<p class="wsno">الموديل ده مش موجود.</p>';return}
     $('wst').textContent='موديل '+m.id+' · '+m.im.length+' صورة';
-    g.innerHTML=m.im.map((im,k)=>'<div class="gal" style="--fd:-'+(k*1.3%6.5).toFixed(1)+'s;--sd:'+(1+k*.9%5).toFixed(1)+'s"><button type="button" class="gimg" data-id="'+esc(m.id)+'" data-k="'+k+'" aria-label="كبّر صورة '+esc(im[1])+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></button><span class="gcl">'+esc(im[1])+'</span><span class="gq" data-gq="'+k+'" data-gid="'+esc(m.id)+'" data-gk="'+k+'">'+gqH(m.id,k)+'</span></div>').join('');g3d(g);return}
+    g.innerHTML=m.im.map((im,k)=>'<div class="gal" style="--fd:-'+(k*1.3%6.5).toFixed(1)+'s;--sd:'+(1+k*.9%5).toFixed(1)+'s"><button type="button" class="gimg" data-id="'+esc(m.id)+'" data-k="'+k+'" aria-label="كبّر صورة '+esc(im[1])+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></button><a class="gdl" href="'+esc(imgURL(m,im))+'" download="'+esc(dlName(m,im))+'" aria-label="حمّل الصورة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a><span class="gcl">'+esc(im[1])+'</span><span class="gq" data-gq="'+k+'" data-gid="'+esc(m.id)+'" data-gk="'+k+'">'+gqH(m.id,k)+'</span></div>').join('');g3d(g);return}
   if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';ouReset();
     f.classList.add('mg');f.innerHTML=['o','s'].map(t=>mega(t,t==='o'?'نظر':TN[t],CAT.filter(m=>typeOf(m)===t))).join('');
     if(!window.__RND){const a=CAT.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}window.__RND=a}
@@ -1320,7 +1325,7 @@ $('wsf').addEventListener('submit',e=>{e.preventDefault();tryWS($('wsc').value)}
 $('wsout').onclick=()=>{setWS(null);try{sessionStorage.removeItem('amr_tc')}catch(e){}window.scrollTo({top:0,behavior:'smooth'})};
 /* السلة */
 let CART=[];try{CART=JSON.parse(localStorage.getItem('amr_cart')||'[]')}catch(e){}
-const imgURL=(m,im)=>new URL(BASE+m.d+'/'+im[0]+'.webp',location.href).href;
+const imgURL=(m,im)=>new URL(BASE+m.d+'/'+im[0]+'.webp',document.baseURI).href;
 const markSent=()=>{try{localStorage.setItem('amr_sent',JSON.stringify({t:Date.now(),n:CART.reduce((a,x)=>a+x.q,0)}))}catch(e){}};
 const saveCart=()=>{try{localStorage.setItem('amr_cart',JSON.stringify(CART))}catch(e){}badge()};
 function badge(){const n=CART.reduce((a,x)=>a+x.q,0);$('cc').textContent=n;$('cc').hidden=!n}
@@ -2007,6 +2012,17 @@ body.wsmode .gqs .gqb,body.wsmode #wlb #wlbq .gqs button.gqb{color:#fff!importan
 body.wsmode .gqs .gqb.p,body.wsmode #wlb #wlbq .gqs button.gqb.p{color:#d6b062!important}
 body.wsmode .gqs .gqb:active{background:rgba(255,255,255,.12)!important}
 body.wsmode .gqs b,body.wsmode #wsv .gqs b,body.wsmode #wlb .gqs b{color:#fff!important;border-inline:1px solid rgba(255,255,255,.16)!important}
+
+/* download buttons */
+body.wsmode .gal{position:relative}
+.gdl{display:none}
+body.wsmode .gdl{display:flex;position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:38px;height:38px;border-radius:12px;border:0;align-items:center;justify-content:center;background:rgba(17,17,17,.82);color:#d6b062;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s}
+body.wsmode .gdl:active{transform:scale(.9)}
+.wlbdl{position:absolute;z-index:3;top:14px;inset-inline-end:68px;width:46px;height:46px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.78);color:#d6b062;cursor:pointer}
+#wlb .wlbz{background:rgba(17,17,17,.78);color:#fff}
+#dlt{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111;color:#d6b062;font:700 14px Cairo,sans-serif;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99}
+#dlt.on{opacity:1;transform:translateX(-50%) translateY(0);animation:dlh 2.2s forwards}
+@keyframes dlh{0%,80%{opacity:1}100%{opacity:0}}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
