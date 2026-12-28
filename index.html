@@ -1959,12 +1959,12 @@ body.wsmode #wsf2 .crest button{padding:4px 12px 4px 5px!important}
 
 /* ===== flat modern buttons (wholesale) ===== */
 body.wsmode .gq .gqb,body.wsmode #wsv .gqb,body.wsmode #wlb #wlbq button.gqb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .2s,color .2s;-webkit-tap-highlight-color:transparent}
-body.wsmode .gqb.gqa,body.wsmode #wsv .gqb.gqa,body.wsmode #wlb #wlbq button.gqb.gqa{width:auto!important;min-width:0!important;height:38px!important;padding:0 16px!important;gap:7px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important;border:0!important;border-radius:999px!important;background:#111!important;color:#fff!important;font-size:13.5px!important;font-weight:700!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)!important}
-body.wsmode .gqb.gqa svg{color:var(--dr)!important}
-body.wsmode .gqs{display:inline-flex!important;align-items:center!important;gap:2px!important;height:38px!important;padding:3px!important;border-radius:999px!important;background:#111!important;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)!important}
-body.wsmode .gqs .gqb,body.wsmode #wlb #wlbq .gqs button.gqb{width:32px!important;height:32px!important;border-radius:50%!important;background:transparent!important;color:#fff!important}
-body.wsmode .gqs .gqb.p,body.wsmode #wlb #wlbq .gqs button.gqb.p{background:var(--dr)!important;color:#fff!important}
-body.wsmode .gqs b,body.wsmode #wsv .gqs b,body.wsmode #wlb .gqs b{min-width:26px!important;text-align:center!important;color:#fff!important;font-size:15px!important;font-weight:800!important}
+
+
+
+
+
+
 body.wsmode .gq .gqb:active,body.wsmode #wlb .gqb:active{transform:scale(.9)!important}
 body.wsmode .wsh button,body.wsmode #cartb{background:#111;color:#fff;border:0;border-radius:999px;box-shadow:0 8px 18px -10px rgba(0,0,0,.55);transition:transform .15s}
 body.wsmode .wsh button:active,body.wsmode #cartb:active{transform:scale(.95)}
@@ -1978,11 +1978,23 @@ body.wsmode .qty button:last-child{background:#111;color:#fff;border-color:#111}
 
 /* gold harmony */
 body.wsmode .wsword{background:linear-gradient(180deg,#ecd28d 0%,#d6b062 45%,#a67c30 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
-body.wsmode .gqs .gqb.p,body.wsmode #wlb #wlbq .gqs button.gqb.p{background:var(--gold)!important;color:#111!important}
-body.wsmode .gqb.gqa svg{color:#d6b062!important}
+
+
 body.wsmode .wsdpw{background:linear-gradient(180deg,#f1dc9e 0%,#d6b062 38%,#b78d3c 70%,#8f6a25 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 6px 14px rgba(166,124,48,.25))}
 body.wsmode .wsdpl i{background:linear-gradient(90deg,transparent,#c79d4f)!important}
 body.wsmode .wsdpl i:last-child{background:linear-gradient(90deg,#c79d4f,transparent)!important}
+
+/* quantity: outlined segmented control + date as plain text */
+body.wsmode .gqb.gqa,body.wsmode #wsv .gqb.gqa,body.wsmode #wlb #wlbq button.gqb.gqa{width:auto!important;min-width:0!important;height:38px!important;padding:0 14px!important;gap:6px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important;border:1.5px solid #1a1a1a!important;border-radius:12px!important;background:#fff!important;color:#1a1a1a!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
+body.wsmode .gqb.gqa svg{color:#a67c30!important}
+body.wsmode .gqb.gqa:active{background:#1a1a1a!important;color:#fff!important}
+body.wsmode .gqs{display:inline-flex!important;align-items:stretch!important;height:38px!important;border:1.5px solid #1a1a1a!important;border-radius:12px!important;background:#fff!important;overflow:hidden!important;box-shadow:none!important;padding:0!important;gap:0!important}
+body.wsmode .gqs .gqb,body.wsmode #wlb #wlbq .gqs button.gqb{width:34px!important;height:auto!important;border-radius:0!important;background:transparent!important;color:#1a1a1a!important}
+body.wsmode .gqs .gqb:active{background:#f3efe4!important;transform:none!important}
+body.wsmode .gqs .gqb.p{color:#a67c30!important}
+body.wsmode .gqs b,body.wsmode #wsv .gqs b,body.wsmode #wlb .gqs b{min-width:32px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-inline:1px solid #e3e3df!important;color:#1a1a1a!important;font-size:15px!important;font-weight:800!important}
+body.wsmode .nw,body.wsmode .wcf .nw,body.wsmode .wgrid .wc>button .nw{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;animation:none!important;color:#a67c30!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.2px}
+body.wsmode .nw.old,body.wsmode .wcf .nw.old{color:var(--dm)!important;font-weight:600!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
