@@ -66,18 +66,15 @@ html.pgh *{animation-play-state:paused!important}
 @media (max-width:820px),(hover:none){*,*::before,*::after,::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  body.wsmode #pv::backdrop{background:rgba(238,242,246,.9)!important}}
 
-/* cover animation variants (wholesale) */
-body.wsmode.an-flip .orbs i,body.wsmode.an-fan .orbs i,body.wsmode.an-tilt .orbs i,body.wsmode.an-none .orbs i{animation:none}
-body.wsmode.an-flip .orbs i img{transition:opacity .35s ease,transform .35s ease}
-body.wsmode.an-flip .orbs i.sw img{opacity:0;transform:scale(.85) rotateY(70deg)}
-body.wsmode.an-fan .orbs i{transition:transform .7s cubic-bezier(.2,.9,.25,1.25);transition-delay:calc(var(--i)*70ms);transform:translateX(calc(var(--i)*22px)) rotate(calc(var(--i)*-3deg))}
-html[dir=ltr] body.wsmode.an-fan .orbs i{transform:translateX(calc(var(--i)*-22px)) rotate(calc(var(--i)*3deg))}
-body.wsmode.an-fan .orbs.open i,body.wsmode.an-fan button:hover .orbs i{transform:translateY(calc(var(--i)%2*-4px)) rotate(calc((var(--i) - 1.5)*5deg))}
-body.wsmode.an-tilt .orbs{perspective:420px}
-body.wsmode.an-tilt .orbs i{animation:tlt 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.35s)}
+/* cover animation: fan open then 3D tilt (wholesale) */
+body.wsmode .orbs{perspective:420px}
+body.wsmode .orbs i{animation:none;transition:translate .7s cubic-bezier(.2,.9,.25,1.25),rotate .7s cubic-bezier(.2,.9,.25,1.25);transition-delay:calc(var(--i)*70ms);translate:calc(var(--i)*22px) 0;rotate:calc(var(--i)*-3deg)}
+html[dir=ltr] body.wsmode .orbs i{translate:calc(var(--i)*-22px) 0;rotate:calc(var(--i)*3deg)}
+body.wsmode .orbs.open i,html[dir=ltr] body.wsmode .orbs.open i{translate:0 0;rotate:calc((var(--i) - 1.5)*5deg)}
+body.wsmode .orbs.open.tl i{animation:tlt 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.35s)}
 @keyframes tlt{0%,100%{transform:rotateY(-22deg) rotateX(4deg)}50%{transform:rotateY(22deg) rotateX(-4deg)}}
-@media (prefers-reduced-motion:reduce){body.wsmode .orbs i{animation:none!important;transition:none!important}}
-</style>
+@media (prefers-reduced-motion:reduce){body.wsmode .orbs i{animation:none!important;transition:none!important;translate:0 0!important}}
+html.noio body.wsmode .orbs i{translate:0 0;rotate:calc((var(--i) - 1.5)*5deg)}</style>
 <script>
 /* ===== AR/EN language switch: runtime translator (dictionary in data/en.json) ===== */
 (()=>{let L='ar';try{L=localStorage.getItem('amr_lang')||'ar'}catch(e){}
@@ -1932,12 +1929,9 @@ body.wsmode #wsf2 .crest .cth img{width:100%;height:100%;object-fit:cover;transf
 body.wsmode #wsf2 .crest button{padding:4px 12px 4px 5px!important}
 </style>
 <script>
-(function(){var q=new URLSearchParams(location.search).get('anim');var M={'1':'an-flip','2':'an-fan','3':'an-tilt','0':'an-none'};var c=M[q];if(!c)return;
-function on(){document.body.classList.add(c);
- if(c==='an-fan'){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('open')},250)}else e.target.classList.remove('open')})},{threshold:.5});
-  var seen=new WeakSet();setInterval(function(){document.querySelectorAll('body.wsmode .orbs').forEach(function(o){if(!seen.has(o)){seen.add(o);io.observe(o)}})},400)}
- if(c==='an-flip'){var t=0;setInterval(function(){t++;document.querySelectorAll('body.wsmode .orbs').forEach(function(o,j){if((t+j)%3)return;var is=[].slice.call(o.querySelectorAll('i'));var im=is.map(function(i){return i.querySelector('img')}).filter(Boolean);if(im.length<2)return;
-  is.forEach(function(i){i.classList.add('sw')});setTimeout(function(){var f=im[0].src;for(var k=0;k<im.length-1;k++)im[k].src=im[k+1].src;im[im.length-1].src=f;is.forEach(function(i){i.classList.remove('sw')})},380)})},1100)}}
+(function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var o=e.target;if(e.isIntersecting){clearTimeout(o._t);o._t=setTimeout(function(){o.classList.add('open');o._t=setTimeout(function(){o.classList.add('tl')},1100)},200)}else{clearTimeout(o._t);o.classList.remove('open','tl')}})},{threshold:.4});
+ var seen=new WeakSet();setInterval(function(){document.querySelectorAll('body.wsmode .orbs').forEach(function(o){if(!seen.has(o)){seen.add(o);io.observe(o)}})},400)}
 if(document.body)on();else document.addEventListener('DOMContentLoaded',on)})();
 </script></body>
 </html>
