@@ -1043,7 +1043,13 @@ function priceOf(m){
 }
 const priceHTML=p=>(p.old?'<s>'+num(p.old)+' ج</s>':'')+'<span class="now">'+num(p.now)+' ج</span>'+(p.old&&p.old>p.now?'<span class="save">وفّرت '+num(p.old-p.now)+' ج</span>':'');
 const thumb=(m,k)=>BASE+m.d+'/'+m.im[k||0][0]+'_t.webp';
-const orb=(ms,seed,cls)=>{const n=ms.length;const off=n?[...String(seed)].reduce((a,c)=>a+c.charCodeAt(0),0)%n:0;const th=ms.slice(off).concat(ms.slice(0,off)).slice(0,4).map((m,i)=>'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>';return '<span class="orbs'+(cls?' '+cls:'')+'">'+th+'</span>'};
+const OU={m:new Set(),k:new Set()};const ouReset=()=>{OU.m.clear();OU.k.clear()};
+const hs=x=>[...String(x)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0;
+const pickK=(m,seed,famUsed)=>{const ks=m.im.map((x,k)=>k).filter(k=>m.im[k][1]!=='صورة إضافية');if(!ks.length)return 0;const o=hs(seed+m.id)%ks.length;const rot=ks.slice(o).concat(ks.slice(0,o));const fam=k=>[...colFams(m.im[k][1])][0]||m.im[k][1];
+  return rot.find(k=>!OU.k.has(m.id+'|'+k)&&!famUsed.has(fam(k)))??rot.find(k=>!famUsed.has(fam(k)))??rot.find(k=>!OU.k.has(m.id+'|'+k))??rot[0]};
+const orb=(ms,seed,cls)=>{const n=ms.length;const off=n?hs(seed)%n:0;const rot=ms.slice(off).concat(ms.slice(0,off));
+  const pick=rot.filter(m=>!OU.m.has(m.id)).concat(rot.filter(m=>OU.m.has(m.id))).slice(0,4);const famUsed=new Set();
+  const th=pick.map((m,i)=>{const k=pickK(m,seed,famUsed);famUsed.add([...colFams(m.im[k][1])][0]||m.im[k][1]);OU.m.add(m.id);OU.k.add(m.id+'|'+k);return '<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></i>'}).join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>';return '<span class="orbs'+(cls?' '+cls:'')+'">'+th+'</span>'};
 function filter(){list=CAT.filter(m=>(!cat||catOf(m).includes(cat))&&(!typ||typeOf(m)===typ)&&(!shape||m.sh===shape)&&(!q||m.id.toLowerCase().includes(q.toLowerCase())||m.im.some(x=>x[1].includes(q)||EN(x[1]).toLowerCase().includes(q.toLowerCase()))||EN(m.sh||'').toLowerCase().includes(q.toLowerCase())))}
 function card(m,i){
   const cs=uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية'));const p=priceOf(m);
@@ -1202,19 +1208,19 @@ function wsDraw(){
     if(!m){g.innerHTML='<p class="wsno">الموديل ده مش موجود.</p>';return}
     $('wst').textContent='موديل '+m.id+' · '+m.im.length+' صورة';
     g.innerHTML=m.im.map((im,k)=>'<div class="gal" style="--fd:-'+(k*1.3%6.5).toFixed(1)+'s;--sd:'+(1+k*.9%5).toFixed(1)+'s"><button type="button" class="gimg" data-id="'+esc(m.id)+'" data-k="'+k+'" aria-label="كبّر صورة '+esc(im[1])+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m,k))+'" alt=""></button><span class="gcl">'+esc(im[1])+'</span><span class="gq" data-gq="'+k+'" data-gid="'+esc(m.id)+'" data-gk="'+k+'">'+gqH(m.id,k)+'</span></div>').join('');g3d(g);return}
-  if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';
+  if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';ouReset();
     f.classList.add('mg');f.innerHTML=['o','s'].map(t=>mega(t,t==='o'?'نظر':TN[t],CAT.filter(m=>typeOf(m)===t))).join('');
     if(!window.__RND){const a=CAT.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}window.__RND=a}
     g.innerHTML='<h3 class="wgh">موديلات من التشكيلة</h3>'+window.__RND.filter(m=>CAT.includes(m)).map(wcard).join('');return}
-  if(!lab){$('wst').textContent=TN[WSP.t];
+  if(!lab){$('wst').textContent=TN[WSP.t];ouReset();
     const inT=CAT.filter(m=>typeOf(m)===WSP.t);
     const prs=[...new Set(inT.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);
     const P=(ic,t,sub,body,cls)=>'<section class="wgp '+(cls||'')+'"><header><i>'+ic+'</i><div><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></header><div class="wgb">'+body+'</div></section>';
     const tiles=arr=>{const full=arr.filter(a=>a[3].length),emp=arr.filter(a=>!a[3].length);return full.map(a=>fb(a[0],a[1],a[2],a[3])).join('')+(emp.length?'<div class="emp">'+emp.map(a=>'<span class="mini"><b>'+esc(a[2])+'</b> · قريباً</span>').join('')+'</div>':'')};
     const sw=c=>'<span class="sw sw-'+c[0]+'" style="--c:'+(c[3].startsWith('#')?c[3]:'#999')+'"></span>';
-    const cPics=c=>{const sc=l=>{l=String(l).trim();if(l===c[1]||c[2].includes(l))return 0;if(!l.includes('×')&&!(c[0]!=='tg'&&/تايجر|هافانا/.test(l)))return 1;return 2};const o=[];for(const m of inT){let best=-1,bs=9;m.im.forEach((x,k)=>{if(!colFams(x[1]).has(c[0]))return;const v=sc(x[1]);if(v<bs){bs=v;best=k}});if(best>=0)o.push([m,best,bs])}o.sort((x,y)=>x[2]-y[2]);return o};
+    const cPics=c=>{const sc=l=>{l=String(l).trim();if(l===c[1]||c[2].includes(l))return 0;if(!l.includes('×')&&!(c[0]!=='tg'&&/تايجر|هافانا/.test(l)))return 1;return 2};const o=[];for(const m of inT){let best=-1,bs=9;m.im.forEach((x,k)=>{if(!colFams(x[1]).has(c[0]))return;const v=sc(x[1]);if(v<bs){bs=v;best=k}});if(best>=0)o.push([m,best,bs])}const br=m=>String(m.id).split(/[\s\d]/)[0];o.sort((x,y)=>(x[2]>1)-(y[2]>1)||(OU.m.has(x[0].id)-OU.m.has(y[0].id))||hs(c[0]+x[0].id)-hs(c[0]+y[0].id));const seen=new Set(),A=[],B=[];for(const p of o){(seen.has(br(p[0]))?B:A).push(p);seen.add(br(p[0]))}return A.concat(B)};
     const cBtn=(c,big)=>{const ps=cPics(c),n=ps.length;
-      if(big)return '<button type="button" data-wcl="'+c[0]+'" class="cfold'+(n?'':' off')+'"'+(n?'':' disabled')+'><span class="orbs">'+(ps.slice(0,4).map((p,i)=>'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(p[0],p[1]))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>')+'</span><b>'+esc(c[1])+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>';
+      if(big)return '<button type="button" data-wcl="'+c[0]+'" class="cfold'+(n?'':' off')+'"'+(n?'':' disabled')+'><span class="orbs">'+(ps.slice(0,4).map((p,i)=>(OU.m.add(p[0].id),OU.k.add(p[0].id+'|'+p[1]),'')+'<i style="--i:'+i+'"><img loading="lazy" decoding="async" src="'+esc(thumb(p[0],p[1]))+'" alt=""></i>').join('')||'<i class="e"></i><i class="e" style="--i:1"></i><i class="e" style="--i:2"></i>')+'</span><b>'+esc(c[1])+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>';
       return '<button type="button" data-wcl="'+c[0]+'" class="csm'+(n?'':' off')+'"'+(n?'':' disabled')+'>'+(n?'<span class="cth"><img loading="lazy" decoding="async" src="'+esc(thumb(ps[0][0],ps[0][1]))+'" alt=""></span>':sw(c))+'<b>'+esc(c[1])+'</b>'+(n?'<small>'+n+'</small>':'')+'</button>'};
     let h='';
     {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=P('🗂️','المجموعات','',gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join(''),'g-grp')}
