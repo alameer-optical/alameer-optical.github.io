@@ -1792,7 +1792,7 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
 
 <style>
 /* ===== Wholesale: Daniel-Parker style palette (grey/white 3D, black + red) ===== */
-body.wsmode{--dk:#0b0b0b;--dm:#5c5c59;--dr:#d3222a;--dup:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 22px 34px -12px rgba(0,0,0,.27),0 0 0 1px rgba(0,0,0,.07);background:#e6e6e3}
+body.wsmode{--dk:#0b0b0b;--dm:#5c5c59;--dr:#a67c30;--gold:linear-gradient(135deg,#ecd28d 0%,#d6b062 35%,#c79d4f 60%,#a67c30 100%);--dup:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 22px 34px -12px rgba(0,0,0,.27),0 0 0 1px rgba(0,0,0,.07);background:#e6e6e3}
 body.wsmode .hdr{background:#fff;box-shadow:0 1px 0 #ddd,0 12px 20px -16px rgba(0,0,0,.33)}
 body.wsmode .hdr .logo::after{color:var(--dr)}
 body.wsmode .wsv{background:linear-gradient(#fff 0 90px,#f0f0ee 460px,#e6e6e3 1100px) #e6e6e3;color:var(--dk)}
@@ -1876,7 +1876,7 @@ body.wsmode .wshero,body.wsmode .wsrch{display:none!important}
 body.wsmode .wsdp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 22px}
 body.wsmode .wsdpw{font:700 clamp(50px,14vw,88px)/1 Cinzel,Georgia,serif;letter-spacing:3px;color:#0b0b0b;text-shadow:0 1px 0 #fff,0 10px 22px rgba(0,0,0,.12)}
 body.wsmode .wsdpl{display:flex;align-items:center;gap:14px;margin-top:12px}
-body.wsmode .wsdpl span{font:800 26px Cairo,sans-serif;color:#d3222a}
+body.wsmode .wsdpl span{font:800 26px Cairo,sans-serif;color:#a67c30}
 body.wsmode .wsdpl i{width:46px;height:2px;background:linear-gradient(90deg,transparent,#0b0b0b)}
 body.wsmode .wsdpl i:last-child{background:linear-gradient(90deg,#0b0b0b,transparent)}
 body.wsmode .wsh small{display:none}body.wsmode:has(#wsbk:not([hidden])) .wsdp{display:none}
@@ -1908,7 +1908,7 @@ body.wsmode #wsf2 .wgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)
 body.wsmode #wsf2 .g-gen .wgb{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.wsmode #wsf2 .g-new .wgb,body.wsmode #wsf2 .g-all .wgb{grid-template-columns:1fr}
 body.wsmode #wsf2 .g-col .wgb{display:block}
-body.wsmode #wsf2 .g-pr{--ac:#c79a3b}body.wsmode #wsf2 .g-col{--ac:#d3222a}body.wsmode #wsf2 .g-mat{--ac:#3a76c4}body.wsmode #wsf2 .g-gen{--ac:#5b2a9e}body.wsmode #wsf2 .g-new{--ac:#1faa52}body.wsmode #wsf2 .g-all{--ac:#0b0b0b}body.wsmode #wsf2 .g-grp{--ac:#8a6220}
+body.wsmode #wsf2 .g-pr{--ac:#c79a3b}body.wsmode #wsf2 .g-col{--ac:#a67c30}body.wsmode #wsf2 .g-mat{--ac:#3a76c4}body.wsmode #wsf2 .g-gen{--ac:#5b2a9e}body.wsmode #wsf2 .g-new{--ac:#1faa52}body.wsmode #wsf2 .g-all{--ac:#0b0b0b}body.wsmode #wsf2 .g-grp{--ac:#8a6220}
 body.wsmode #wsf2 .emp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 body.wsmode #wsf2 .emp .mini{font-size:12px;color:#8a8a86;background:#f4f4f2;border:1px dashed #d6d6d2;border-radius:999px;padding:3px 10px;opacity:.75}
 body.wsmode #wsf2 .emp .mini b{font-weight:700;color:#6b6b67}
@@ -1975,6 +1975,14 @@ body.wsmode .wrow button[aria-pressed=true]{background:#111;color:#fff;border-co
 body.wsmode .top .ib{background:#fff;color:#111;border:1px solid #e3e3df;box-shadow:none}
 body.wsmode .qty button{width:30px;height:30px;border-radius:50%;border:1px solid #e3e3df;background:#fff;color:#111;box-shadow:none}
 body.wsmode .qty button:last-child{background:#111;color:#fff;border-color:#111}
+
+/* gold harmony */
+body.wsmode .wsword{background:linear-gradient(180deg,#ecd28d 0%,#d6b062 45%,#a67c30 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.08))}
+body.wsmode .gqs .gqb.p,body.wsmode #wlb #wlbq .gqs button.gqb.p{background:var(--gold)!important;color:#111!important}
+body.wsmode .gqb.gqa svg{color:#d6b062!important}
+body.wsmode .wsdpw{background:linear-gradient(180deg,#f1dc9e 0%,#d6b062 38%,#b78d3c 70%,#8f6a25 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 6px 14px rgba(166,124,48,.25))}
+body.wsmode .wsdpl i{background:linear-gradient(90deg,transparent,#c79d4f)!important}
+body.wsmode .wsdpl i:last-child{background:linear-gradient(90deg,#c79d4f,transparent)!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
