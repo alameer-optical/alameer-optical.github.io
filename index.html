@@ -1895,5 +1895,14 @@ body.wsmode #wsf2 .crest button.off small{display:none}
 body.wsmode #wsf2 .cmain button.off{opacity:.45}
 body.wsmode #wsf2 .wgp button::before{display:none}
 </style>
+<style>
+/* edit #1: panels without card container */
+body.wsmode #wsf2 .wgp{background:none!important;box-shadow:none!important;border-top:0!important;border-radius:0!important;padding:0!important}
+body.wsmode #wsf2 .wgp header{margin:4px 2px 12px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--ac,#0b0b0b) 35%,transparent)}
+body.wsmode #wsf2 .wgp header i{width:34px;height:34px;font-size:18px;border-radius:10px}
+body.wsmode #wsf2:has(.wgp){gap:26px}
+body.wsmode #wsf2 .wgp .wgb>button,body.wsmode #wsf2 .cmain button{background:linear-gradient(#fff,#efefec)!important;box-shadow:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 18px 26px -12px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.06)!important}
+body.wsmode #wsf2 .wgp .wgb>button:active,body.wsmode #wsf2 .cmain button:active{transform:translateY(4px)}
+</style>
 </body>
 </html>
