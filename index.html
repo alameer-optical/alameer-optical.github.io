@@ -74,7 +74,15 @@ body.wsmode .orbs.open i,html[dir=ltr] body.wsmode .orbs.open i{translate:0 0;ro
 body.wsmode .orbs.open.tl i{animation:tlt 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.35s)}
 @keyframes tlt{0%,100%{transform:rotateY(-22deg) rotateX(4deg)}50%{transform:rotateY(22deg) rotateX(-4deg)}}
 @media (prefers-reduced-motion:reduce){body.wsmode .orbs i{animation:none!important;transition:none!important;translate:0 0!important}}
-html.noio body.wsmode .orbs i{translate:0 0;rotate:calc((var(--i) - 1.5)*5deg)}</style>
+html.noio body.wsmode .orbs i{translate:0 0;rotate:calc((var(--i) - 1.5)*5deg)}.wlbz{top:14px;inset-inline-end:14px;width:46px;height:46px}
+#wlb.zm .wlbz .zp{d:path("M15.5 15.5 21 21M7.5 10.5h6")}
+#wlb.zm #wlbh,#wlb.zm #wlbq,#wlb.zm #wlbd,#wlb.zm .wlba{opacity:0!important;pointer-events:none!important;animation:none!important}
+#wlb.zm #wlbw{cursor:grab}
+.wls img{transform-origin:50% 50%;will-change:transform}
+.wls img.zt{transition:transform .3s cubic-bezier(.22,.9,.24,1)}
+#wlbzt{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:rgba(20,20,20,.7);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;z-index:4}
+#wlbzt.on{opacity:1}
+</style>
 <script>
 /* ===== AR/EN language switch: runtime translator (dictionary in data/en.json) ===== */
 (()=>{let L='ar';try{L=localStorage.getItem('amr_lang')||'ar'}catch(e){}
@@ -666,7 +674,7 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .lns b{display:block;font-size:17px}.lns small{color:var(--mute);font-size:13.5px;line-height:1.5;display:block}
 .lns em{font-style:normal;color:var(--blue);font-weight:700;font-size:13px}
 </style>
-<dialog id="wlb" aria-label="صورة النضارة"><div id="wlbw"><div id="wlbt" dir="rtl"></div></div><button type="button" class="wlbx" aria-label="اقفل">✕</button><button type="button" class="wlba r" data-ls="-1" aria-label="اللي قبلها">‹</button><button type="button" class="wlba l" data-ls="1" aria-label="اللي بعدها">›</button><span id="wlbn" dir="ltr"></span><div id="wlbh" aria-hidden="true"><i>‹</i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0-.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4.5 13.5a1.5 1.5 0 0 1 2.4-1.8L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>اسحب عشان تقلّب</b><i>›</i></div><div id="wlbd" dir="rtl"></div><div id="wlbq"><span id="wlbc"></span><span class="gq" id="wlbg"></span></div></dialog>
+<dialog id="wlb" aria-label="صورة النضارة"><div id="wlbw"><div id="wlbt" dir="rtl"></div></div><button type="button" class="wlbx" aria-label="اقفل">✕</button><button type="button" class="wlbz" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" class="zp"/></svg></button><span id="wlbzt" aria-hidden="true">اضغط مرتين أو افتح بصوابعك عشان تقرّب</span><button type="button" class="wlba r" data-ls="-1" aria-label="اللي قبلها">‹</button><button type="button" class="wlba l" data-ls="1" aria-label="اللي بعدها">›</button><span id="wlbn" dir="ltr"></span><div id="wlbh" aria-hidden="true"><i>‹</i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0-.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4.5 13.5a1.5 1.5 0 0 1 2.4-1.8L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>اسحب عشان تقلّب</b><i>›</i></div><div id="wlbd" dir="rtl"></div><div id="wlbq"><span id="wlbc"></span><span class="gq" id="wlbg"></span></div></dialog>
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
   <div class="in">
@@ -1144,6 +1152,27 @@ const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
 $('pvn').onclick=()=>{go(1);auto()};$('pvpv').onclick=()=>{go(-1);auto()};
 {let sx=null;const bg=$('pvbig');bg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});bg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);auto()}})}
+
+{const d=$('wlb'),w=$('wlbw');const Z={s:1,x:0,y:0};let pend=null,pinch=null,pan=null,lastT=0;
+ const img=()=>{const c=$('wlbt').children[WLB.k];return c&&c.querySelector('img')};
+ const lim=()=>{const i=img();if(!i)return;const r=i.getBoundingClientRect(),W=r.width/Z.s,H=r.height/Z.s;const mx=Math.max(0,(W*Z.s-innerWidth)/2+20),my=Math.max(0,(H*Z.s-innerHeight)/2+20);const ex=(W*(Z.s-1))/2,ey=(H*(Z.s-1))/2;const X=Math.max(ex,mx),Y=Math.max(ey,my);Z.x=Math.min(X,Math.max(-X,Z.x));Z.y=Math.min(Y,Math.max(-Y,Z.y))};
+ const ap=a=>{const i=img();if(!i)return;i.classList.toggle('zt',!!a);i.style.transform=Z.s>1.01?'translate3d('+Z.x+'px,'+Z.y+'px,0) scale('+Z.s+')':'';d.classList.toggle('zm',Z.s>1.01)};
+ const zoomAt=(ns,cx,cy,a)=>{const i=img();if(!i)return;ns=Math.min(6,Math.max(1,ns));const r=i.getBoundingClientRect();const ox=r.left+r.width/2-Z.x,oy=r.top+r.height/2-Z.y;const px=cx-ox,py=cy-oy;Z.x=px-(px-Z.x)*(ns/Z.s);Z.y=py-(py-Z.y)*(ns/Z.s);Z.s=ns;if(ns<=1.01){Z.s=1;Z.x=0;Z.y=0}lim();ap(a)};
+ window.zReset=()=>{[...$('wlbt').querySelectorAll('img')].forEach(i=>{i.style.transform='';i.classList.remove('zt')});Z.s=1;Z.x=0;Z.y=0;d.classList.remove('zm')};
+ window.zToggle=()=>{if(Z.s>1.01)zoomAt(1,innerWidth/2,innerHeight/2,1);else zoomAt(3,innerWidth/2,innerHeight/2,1)};
+ window.zTap=e=>{const now=Date.now();if(pend){clearTimeout(pend);pend=null;if(Z.s>1.01)zoomAt(1,e.clientX,e.clientY,1);else zoomAt(3.2,e.clientX,e.clientY,1);return}
+   pend=setTimeout(()=>{pend=null;if(Z.s<=1.01)d.close()},300)};
+ const D=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ d.addEventListener('touchstart',e=>{if(!e.target.closest('#wlbw'))return;if(e.touches.length===2){e.stopPropagation();const[a,b]=e.touches;pinch={d:D(a,b),s:Z.s};pan=null}else if(Z.s>1.01&&e.touches.length===1){e.stopPropagation();pan={x:e.touches[0].clientX,y:e.touches[0].clientY,zx:Z.x,zy:Z.y,m:0}}},{capture:true,passive:true});
+ d.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.stopPropagation();if(e.cancelable)e.preventDefault();const[a,b]=e.touches;zoomAt(pinch.s*D(a,b)/pinch.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);d._drag=1}else if(pan&&e.touches.length===1){e.stopPropagation();if(e.cancelable)e.preventDefault();const t=e.touches[0];Z.x=pan.zx+t.clientX-pan.x;Z.y=pan.zy+t.clientY-pan.y;if(Math.abs(t.clientX-pan.x)+Math.abs(t.clientY-pan.y)>6)pan.m=1;lim();ap()}},{capture:true,passive:false});
+ const tend=e=>{if(pinch){e.stopPropagation();if(e.touches.length<2){pinch=null;if(Z.s<1.05)zoomAt(1,innerWidth/2,innerHeight/2,1);setTimeout(()=>{d._drag=0},350);d._drag=1}}else if(pan){e.stopPropagation();if(pan.m){d._drag=1;setTimeout(()=>{d._drag=0},60)}pan=null}};
+ d.addEventListener('touchend',tend,{capture:true});d.addEventListener('touchcancel',tend,{capture:true});
+ d.addEventListener('mousedown',e=>{if(Z.s>1.01&&e.target.closest('#wlbw')){e.stopPropagation();e.preventDefault();pan={x:e.clientX,y:e.clientY,zx:Z.x,zy:Z.y,m:0}}},true);
+ addEventListener('mousemove',e=>{if(pan&&Z.s>1.01&&d.open){Z.x=pan.zx+e.clientX-pan.x;Z.y=pan.zy+e.clientY-pan.y;if(Math.abs(e.clientX-pan.x)+Math.abs(e.clientY-pan.y)>4)pan.m=1;lim();ap()}},true);
+ addEventListener('mouseup',e=>{if(pan&&d.open){if(pan.m){d._drag=1;setTimeout(()=>{d._drag=0},60)}pan=null;e.stopPropagation()}},true);
+ w.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Z.s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
+ const tip=$('wlbzt');let tipT;new MutationObserver(()=>{let z0=0;try{z0=sessionStorage.zt;sessionStorage.zt=1}catch(x){}if(d.open&&!z0){tip.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.remove('on'),2600)}}).observe(d,{attributes:true,attributeFilter:['open']});
+ d.addEventListener('close',()=>zReset())}
 $('pv').addEventListener('close',()=>clearInterval(PVT));
 $('pv').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(1);auto()}if(e.key==='ArrowRight'){go(-1);auto()}});
 $('pvx').onclick=()=>$('pv').close();
@@ -1184,7 +1213,7 @@ const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'"><button ty
 let WLB={id:'',k:0};
 function wlbBuild(){const m=CAT.find(x=>x.id===WLB.id);if(!m)return;const t=$('wlbt');if(t.dataset.id!==m.id){t.dataset.id=m.id;t.innerHTML=m.im.map((im,j)=>'<div class="wls"><img src="'+BASE+esc(m.d)+'/'+esc(im[0])+'.webp" alt="" decoding="async"'+(Math.abs(j-WLB.k)>1?' loading="lazy"':'')+' draggable="false"></div>').join('')}}
 function wlbPos(anim,dx){const t=$('wlbt');t.style.transition=anim?'transform .55s cubic-bezier(.22,.9,.24,1)':'none';t.style.transform='translate3d(calc('+(WLB.k*100)+'% + '+(dx||0)+'px),0,0)';[...t.children].forEach((c,j)=>c.classList.toggle('on',j===WLB.k))}
-function wlbShow(anim){const m=CAT.find(x=>x.id===WLB.id);if(!m)return;wlbBuild();wlbPos(anim);{const q=$('wlbg');q.dataset.gid=m.id;q.dataset.gk=WLB.k;q.innerHTML=gqH(m.id,WLB.k);$('wlbc').textContent=m.im[WLB.k][1];$('wlbq').hidden=!WS}$('wlbn').textContent=(WLB.k+1)+' / '+m.im.length;$('wlbd').innerHTML=m.im.map((x,i)=>'<i'+(i===WLB.k?' class="on"':'')+'></i>').join('')}
+function wlbShow(anim){if(window.zReset)zReset();const m=CAT.find(x=>x.id===WLB.id);if(!m)return;wlbBuild();wlbPos(anim);{const q=$('wlbg');q.dataset.gid=m.id;q.dataset.gk=WLB.k;q.innerHTML=gqH(m.id,WLB.k);$('wlbc').textContent=m.im[WLB.k][1];$('wlbq').hidden=!WS}$('wlbn').textContent=(WLB.k+1)+' / '+m.im.length;$('wlbd').innerHTML=m.im.map((x,i)=>'<i'+(i===WLB.k?' class="on"':'')+'></i>').join('')}
 function wlbOpen(id,k){WLB={id,k};const d=$('wlb');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}wlbShow(false);const h=$('wlbh'),w=$('wlbw');h.classList.remove('on');w.classList.remove('nud');void h.offsetWidth;h.classList.add('on');w.classList.add('nud')}
 function wlbStep(s){const m=CAT.find(x=>x.id===WLB.id);if(!m)return;const n=WLB.k+s;if(n<0||n>=m.im.length){wlbPos(true);return}WLB.k=n;$('wlbh').classList.remove('on');$('wlbw').classList.remove('nud');wlbShow(true)}
 function g3d(g){const cs=[...g.querySelectorAll('.gal')];if(!('IntersectionObserver' in window)){cs.forEach(c=>c.classList.add('in'));return}
@@ -1268,7 +1297,7 @@ $('wsv').addEventListener('click',e=>{
   else if(d.id){wsGo(Object.assign({},WSP,{mo:d.id}))}
 });
 addEventListener('popstate',e=>{if(!WS)return;const st=e.state||{};{const lb=$('wlb');if(lb&&lb.open){lb._pop=1;lb.close()}}if(st.lb)return;const pv=$('pv');if(pv.open){pv._pop=1;pv.close()}if(st.pv)return;WSP=st.ws||{};wsDraw()});
-{const d=$('wlb');d.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.ls){wlbStep(+b.dataset.ls);return}if(b&&b.dataset.qid!==undefined){gqDo(b.dataset.qid,+b.dataset.qk||0,+b.dataset.qd);return}if(e.target.closest('#wlbq'))return;if(d._drag){d._drag=0;return}if(b||e.target===d||e.target.id==='wlbw'||e.target.classList.contains('wls'))d.close()});
+{const d=$('wlb');d.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.ls){wlbStep(+b.dataset.ls);return}if(b&&b.dataset.qid!==undefined){gqDo(b.dataset.qid,+b.dataset.qk||0,+b.dataset.qd);return}if(e.target.closest('#wlbq'))return;if(b&&b.classList.contains('wlbz')){zToggle();return}if(d._drag){d._drag=0;return}if(b){d.close();return}if(e.target===d||e.target.id==='wlbw'||e.target.classList.contains('wls'))zTap(e)});
   {const w=$('wlbw');let x0=null,y0=0,t0=0,dx=0,lock=0;
    const st=(x,y)=>{x0=x;y0=y;t0=Date.now();dx=0;lock=0};
    const mv=(x,y,e)=>{if(x0==null)return;const ddx=x-x0,ddy=y-y0;if(!lock){if(Math.abs(ddx)<6&&Math.abs(ddy)<6)return;lock=Math.abs(ddx)>Math.abs(ddy)?1:2;if(lock===1){$('wlbh').classList.remove('on');w.classList.remove('nud')}}if(lock!==1)return;if(e&&e.cancelable)e.preventDefault();const m=CAT.find(q=>q.id===WLB.id),n=m?m.im.length:1;dx=ddx;if((WLB.k===0&&dx<0)||(WLB.k===n-1&&dx>0))dx=dx*.3;wlbPos(false,dx)};
