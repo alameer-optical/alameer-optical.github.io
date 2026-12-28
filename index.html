@@ -1160,7 +1160,10 @@ const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price):0;
 const inTyp=()=>CAT.filter(m=>!WSP.t||typeOf(m)===WSP.t);
 const lastDay=()=>CAT.reduce((a,m)=>String(m.at||'')>a?String(m.at):a,'');
 const AMN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const atTxt=d=>{const p=String(d).split('-');return p.length<3?d:(+p[2])+' '+AMN[(+p[1]-1)%12]};
-const wsList=()=>CAT.filter(m=>(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||(WSP.n===2?m.at===lastDay():isNew(m)))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
+const CFAM=[['k','أسود',['أسود'],'#141414'],['br','بني',['بني','عسلي','كاكاوي'],'#6b3f22'],['tg','بني تايجر',[],'tg'],['gy','رمادي',['رمادي','جن','جن ميتال'],'#8b8b86'],['nv','كحلي',['كحلي'],'#1f2f5a'],['bl','أزرق',['أزرق','لبني'],'#3a76c4'],['rd','أحمر ونبيتي',['أحمر','نبيتي','عنابي','بوردو'],'#8e1b2b'],['pk','بينك',['بينك','بينكي','روز','وردي'],'#e7a2b6'],['pu','موف',['موف','بنفسجي'],'#8e6bb0'],['gr','أخضر وزيتي',['أخضر','زيتي'],'#4d6b36'],['be','بيج وشامبين',['بيج','شامبين','أوف','أبيض'],'#dcc9a6'],['cr','شفاف',['شفاف','كريستال'],'cr'],['go','دهبي',['دهبي','ذهبي'],'go'],['sv','فضي',['فضي'],'sv']];
+const colFams=lbl=>{const o=new Set();String(lbl||'').split('×').forEach((sg,i)=>{sg=sg.trim();if(/تايجر|هافانا/.test(sg)){o.add('tg');return}if(i>0)return;const w=sg.split(/\s+/)[0];const f=CFAM.find(c=>c[2].includes(w));if(f)o.add(f[0])});return o};
+const hasCol=(m,c)=>m.im.some(x=>colFams(x[1]).has(c));
+const wsList=()=>CAT.filter(m=>(!WSP.cl||hasCol(m,WSP.cl))&&(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||(WSP.n===2?m.at===lastDay():isNew(m)))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 const TN={o:'طبي (نظر)',s:'شمس'};
 const wcard=(m,i)=>'<div class="wc" style="--d:'+Math.min(i||0,12)+'"><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small>'+(m.at?'<span class="nw'+(isNew(m)?'':' old')+'">'+atTxt(m.at)+'</span>':'')+'</button><div class="wcf"><span class="gq wcq" data-gid="'+esc(m.id)+'" data-gk="0">'+gqH(m.id,0)+'</span><a class="wwa" href="https://wa.me/'+WA+'?text='+encodeURIComponent('(جملة) عاوز أسأل على سعر موديل '+m.id)+'" target="_blank" rel="noopener" aria-label="اسأل على سعر موديل '+esc(m.id)+' واتساب"><svg><use href="#wa"/></svg></a></div></div>';
 let WLB={id:'',k:0};
@@ -1185,7 +1188,7 @@ const gqH=(id,k)=>{const n=gqN(id,k);return (n?'<button type="button" class="gqb
 function wsDraw(){
   const f=$('wsf2'),g=$('wsg'),cr=$('wscr');
   const GRP=c=>{const m=CAT.find(x=>x.gc===c);return m?(m.gn||c):c};
-  const parts=[WSP.gp&&GRP(WSP.gp),WSP.n&&'جديد',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
+  const parts=[WSP.cl&&(CFAM.find(c=>c[0]===WSP.cl)||[])[1],WSP.gp&&GRP(WSP.gp),WSP.n&&'جديد',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
   $('wsbk').hidden=!WSP.t&&!WSP.mo&&!WSP.n;$('wshero').hidden=!!(WSP.t||WSP.n||($('wsq').value||'').trim());$('wsch').innerHTML='';
   const crumbs=[['','الأقسام']];if(WSP.t)crumbs.push(['t',TN[WSP.t]]);if(lab)crumbs.push(['x',lab]);
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
@@ -1206,22 +1209,28 @@ function wsDraw(){
   if(!lab){$('wst').textContent=TN[WSP.t];
     const inT=CAT.filter(m=>typeOf(m)===WSP.t);
     const prs=[...new Set(inT.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);
-    let h='';const nw=inT.filter(isNew);if(nw.length)h+='<h3>وصل حديثاً</h3>'+fb('wn','1','جديد',nw,'nwf');
-    if(WSP.t==='o'){h+='<h3>حسب البند</h3>'+MATS.map(x=>fb('wm',x[0],x[1],inT.filter(m=>matOf(m)===x[0]))).join('')+fb('wg','k',GN.k,inT.filter(m=>catOf(m).includes('k')));
-      h+='<h3>رجالي ولا حريمي</h3>'+['m','w'].map(x=>fb('wg',x,GN[x],inT.filter(m=>catOf(m).includes(x)))).join('')}
-    else h+='<h3>رجالي ولا حريمي</h3>'+['m','w'].map(x=>fb('wg',x,GN[x],inT.filter(m=>catOf(m).includes(x)))).join('')+fb('wg','k',GN.k,inT.filter(m=>catOf(m).includes('k')));
-    const pblk=prs.length?'<h3>حسب السعر</h3>'+prs.map(p=>fb('wp',p,'فئة '+num(p)+' ج',inT.filter(m=>wsPrice(m)===p),'pr')).join(''):'';
-    {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h='<h3>المجموعات</h3>'+gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join('')+h}
-    h=pblk+h;
-    h+='<h3>أو</h3>'+fb('wall','1','كل ال'+TN[WSP.t].split(' ')[0],inT);
+    const P=(ic,t,sub,body,cls)=>'<section class="wgp '+(cls||'')+'"><header><i>'+ic+'</i><div><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></header><div class="wgb">'+body+'</div></section>';
+    const tiles=arr=>{const full=arr.filter(a=>a[3].length),emp=arr.filter(a=>!a[3].length);return full.map(a=>fb(a[0],a[1],a[2],a[3])).join('')+(emp.length?'<div class="emp">'+emp.map(a=>'<span class="mini"><b>'+esc(a[2])+'</b> · قريباً</span>').join('')+'</div>':'')};
+    const sw=c=>'<span class="sw sw-'+c[0]+'" style="--c:'+(c[3].startsWith('#')?c[3]:'#999')+'"></span>';
+    const cBtn=(c,big)=>{const n=inT.filter(m=>hasCol(m,c[0])).length;return '<button type="button" data-wcl="'+c[0]+'" class="'+(big?'cbig':'csm')+(n?'':' off')+'"'+(n?'':' disabled')+'>'+sw(c)+'<b>'+esc(c[1])+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
+    let h='';
+    {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=P('🗂️','المجموعات','',gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join(''),'g-grp')}
+    const nw=inT.filter(isNew);if(nw.length)h+=P('✨','وصل حديثاً','آخر 10 أيام',fb('wn','1','جديد',nw,'nwf'),'g-new');
+    if(prs.length)h+=P('💰','حسب السعر','سعر القطعة جملة',prs.map(p=>fb('wp',p,'فئة '+num(p)+' ج',inT.filter(m=>wsPrice(m)===p),'pr')).join(''),'g-pr');
+    {const main=CFAM.filter(c=>['k','br','tg'].includes(c[0])),rest=CFAM.filter(c=>!['k','br','tg'].includes(c[0])).sort((a,b)=>inT.filter(m=>hasCol(m,b[0])).length-inT.filter(m=>hasCol(m,a[0])).length);
+     h+=P('🎨','حسب اللون','',(`<div class="cmain">${main.map(c=>cBtn(c,1)).join('')}</div><p class="csub">ألوان تانية</p><div class="crest">${rest.map(c=>cBtn(c,0)).join('')}</div>`),'g-col')}
+    if(WSP.t==='o')h+=P('🧪','حسب الخامة','',tiles(MATS.map(x=>['wm',x[0],x[1],inT.filter(m=>matOf(m)===x[0])])),'g-mat');
+    h+=P('👓','رجالي ولا حريمي','',tiles(['m','w','k'].map(x=>['wg',x,GN[x],inT.filter(m=>catOf(m).includes(x))])),'g-gen');
+    h+=P('📦','كل ال'+TN[WSP.t].split(' ')[0],'',fb('wall','1','كل الموديلات',inT),'g-all');
     f.innerHTML=h;return}
   const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?(WSP.n===2?(lastDay()===new Date(Date.now()+2*36e5).toISOString().slice(0,10)?'نزل النهارده':'آخر حاجة نزلت'):'أحدث الموديلات'):lab)+' · '+L.length+' موديل';
-  {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.gp||m.gc===o.gp)&&(!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
+  {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.cl||hasCol(m,o.cl))&&(!o.gp||m.gc===o.gp)&&(!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
    const row=(k,title,opts,all)=>{const vis=opts.filter(o=>all||!o[0]||cnt2(k,o[0])||WSP[k]===o[0]);if(vis.length<2)return '';return '<div class="wrow"><span>'+title+'</span><div>'+vis.map(o=>'<button type="button" data-ck="'+k+'" data-cv="'+esc(o[0])+'" aria-pressed="'+(String(WSP[k]||'')===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div></div>'};
    let h='';
    {const gs=[...new Set(T.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=row('gp','المجموعة',[['','الكل']].concat(gs.map(c=>[c,GRP(c)])));}
    if(WSP.t==='o')h+=row('mt','البند',[['','الكل']].concat(MATS.map(x=>[x[0],x[1]])),1);
    h+=row('g','النوع',[['','الكل'],['m','رجالي'],['w','حريمي'],['k',GN.k]]);
+   h+=row('cl','اللون',[['','الكل']].concat(CFAM.map(c=>[c[0],c[1]])));
    const prs=[...new Set(T.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);if(prs.length>1)h+=row('pr','السعر',[['','الكل']].concat(prs.map(p=>[p,num(p)+' ج'])));
    if(T.some(isNew))h+=row('n','',[['','كل الموديلات'],[1,'الجديد بس']]);
    $('wsch').innerHTML=h;}
@@ -1232,8 +1241,8 @@ $('wsq').addEventListener('input',()=>wsDraw());
 $('wsv').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='wsbk'){history.back();return}
-  if(d.ck){const n=Object.assign({},WSP);let v=d.cv;if(d.ck==='pr'||d.ck==='n')v=+v||0;if(v)n[d.ck]=v;else delete n[d.ck];if(!n.mt&&!n.g&&!n.pr&&!n.n&&!n.gp)n.all=1;else delete n.all;wsGo(n);return}
-  if(d.wt)wsGo({t:d.wt});else if(d.wm)wsGo({t:WSP.t,mt:d.wm});else if(d.wg)wsGo({t:WSP.t,g:d.wg});else if(d.wp)wsGo({t:WSP.t,pr:+d.wp});else if(d.wall)wsGo({t:WSP.t,all:1});else if(d.wn)wsGo({t:WSP.t,n:1});else if(d.wgp)wsGo({t:WSP.t,gp:d.wgp});
+  if(d.ck){const n=Object.assign({},WSP);let v=d.cv;if(d.ck==='pr'||d.ck==='n')v=+v||0;if(v)n[d.ck]=v;else delete n[d.ck];if(!n.mt&&!n.g&&!n.pr&&!n.n&&!n.gp&&!n.cl)n.all=1;else delete n.all;wsGo(n);return}
+  if(d.wt)wsGo({t:d.wt});else if(d.wm)wsGo({t:WSP.t,mt:d.wm});else if(d.wg)wsGo({t:WSP.t,g:d.wg});else if(d.wp)wsGo({t:WSP.t,pr:+d.wp});else if(d.wall)wsGo({t:WSP.t,all:1});else if(d.wn)wsGo({t:WSP.t,n:1});else if(d.wgp)wsGo({t:WSP.t,gp:d.wgp});else if(d.wcl)wsGo({t:WSP.t,cl:d.wcl});
   else if(d.lv!==undefined)wsGo(d.lv===''?{}:{t:WSP.t});
   else if(d.add!==undefined){const k=+d.k||0,f=CART.find(x=>x.id===d.add&&x.k===k);if(f)f.q++;else CART.push({id:d.add,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}saveCart();b.classList.add('on');b.textContent='✓';const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');const tl=CART.reduce((a,x)=>a+x.q,0);toast('اتضافت للسلة ✓ (في السلة '+tl+')');return}
   else if(d.qid!==undefined){gqDo(d.qid,+d.qk||0,+d.qd);return}
@@ -1840,5 +1849,51 @@ body.wsmode .fold.mg{grid-template-columns:1fr}
 </style>
 <script>/* الجملة: اللوجو يرجّع لأول صفحة الجملة، مش للقطاعي */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.brand');if(!a||!document.body.classList.contains('wsmode'))return;e.preventDefault();e.stopPropagation();try{if(typeof wsGo==='function'){wsGo({});scrollTo({top:0,behavior:'smooth'});return}}catch(x){}location.href='/gomla'},true);</script>
+<style>
+/* ===== Wholesale level-1: organised panels ===== */
+body.wsmode #wsf2:has(.wgp){display:flex;flex-direction:column;gap:18px}
+body.wsmode #wsf2 .wgp{background:#fff;border-radius:26px;padding:16px 14px 16px;box-shadow:0 1px 0 #fff inset,0 2px 0 #dcdcd8,0 6px 0 -1px #c9c9c4,0 22px 34px -14px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);border-top:5px solid var(--ac,#0b0b0b)}
+body.wsmode #wsf2 .wgp header{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+body.wsmode #wsf2 .wgp header i{font-style:normal;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--ac,#0b0b0b) 12%,#fff);font-size:20px}
+body.wsmode #wsf2 .wgp header b{display:block;font:800 19px/1.2 Cairo,sans-serif;color:#0b0b0b}
+body.wsmode #wsf2 .wgp header small{display:block;font-size:12.5px;color:#7a7a76}
+body.wsmode #wsf2 .wgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.wsmode #wsf2 .g-gen .wgb{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.wsmode #wsf2 .g-new .wgb,body.wsmode #wsf2 .g-all .wgb{grid-template-columns:1fr}
+body.wsmode #wsf2 .g-col .wgb{display:block}
+body.wsmode #wsf2 .g-pr{--ac:#c79a3b}body.wsmode #wsf2 .g-col{--ac:#d3222a}body.wsmode #wsf2 .g-mat{--ac:#3a76c4}body.wsmode #wsf2 .g-gen{--ac:#5b2a9e}body.wsmode #wsf2 .g-new{--ac:#1faa52}body.wsmode #wsf2 .g-all{--ac:#0b0b0b}body.wsmode #wsf2 .g-grp{--ac:#8a6220}
+body.wsmode #wsf2 .wgp .wgb>button{min-height:0;padding:8px 6px 10px;border-radius:18px}
+body.wsmode #wsf2 .wgp .wgb>button .orbs{height:64px;transform:scale(.8);margin:-6px 0 -4px}
+body.wsmode #wsf2 .wgp .wgb>button b{font-size:15px}
+body.wsmode #wsf2 .g-new .wgb>button,body.wsmode #wsf2 .g-all .wgb>button{flex-direction:row;justify-content:flex-start;gap:10px;text-align:start;padding:8px 12px}
+body.wsmode #wsf2 .g-new .wgb>button .orbs,body.wsmode #wsf2 .g-all .wgb>button .orbs{width:150px;flex:none}
+body.wsmode #wsf2 .emp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+body.wsmode #wsf2 .emp .mini{font-size:12px;color:#8a8a86;background:#f4f4f2;border:1px dashed #d6d6d2;border-radius:999px;padding:3px 10px;opacity:.75}
+body.wsmode #wsf2 .emp .mini b{font-weight:700;color:#6b6b67}
+body.wsmode #wsf2 button.mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px!important;background:#f4f4f2!important;box-shadow:none!important;border:1.5px dashed #d6d6d2!important;opacity:.6;transform:none!important}
+body.wsmode #wsf2 button.mini b{font-size:13.5px!important;color:#6b6b67}
+body.wsmode #wsf2 button.mini small{font-size:11px}
+/* colors */
+.sw{display:block;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.28),inset 0 6px 10px rgba(255,255,255,.28),0 6px 12px -4px rgba(0,0,0,.35),0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.08)}
+.sw-tg{background:radial-gradient(circle at 22% 30%,#2a1407 0 14%,transparent 15%),radial-gradient(circle at 68% 24%,#3b1d0b 0 12%,transparent 13%),radial-gradient(circle at 48% 62%,#2a1407 0 16%,transparent 17%),radial-gradient(circle at 80% 72%,#1e0d04 0 11%,transparent 12%),radial-gradient(circle at 20% 80%,#4a250e 0 10%,transparent 11%),linear-gradient(135deg,#c8792b,#8a4a16)!important}
+.sw-cr{background:repeating-conic-gradient(#e9e9e6 0 25%,#fff 0 50%) 50%/10px 10px!important;opacity:.9}
+.sw-go{background:linear-gradient(135deg,#f3dc9a,#c79a3b 50%,#8a6220)!important}
+.sw-sv{background:linear-gradient(135deg,#fafafa,#b9b9b6 50%,#8d8d8a)!important}
+body.wsmode #wsf2 .cmain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.wsmode #wsf2 .cmain button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px!important;border-radius:20px!important;min-height:0!important}
+body.wsmode #wsf2 .cmain .sw{width:58px;height:58px}
+body.wsmode #wsf2 .cmain b{font-size:15.5px!important;color:#0b0b0b}
+body.wsmode #wsf2 .csub{margin:14px 4px 8px;font-size:13px;font-weight:700;color:#7a7a76}
+body.wsmode #wsf2 .crest{display:flex;flex-wrap:wrap;gap:8px}
+body.wsmode #wsf2 .crest button{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:7px;width:auto!important;min-height:0!important;padding:6px 12px 6px 8px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 2px 0 #dcdcd8,0 6px 10px -6px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.07)!important}
+body.wsmode #wsf2 .crest .sw{width:24px;height:24px;box-shadow:inset 0 -3px 5px rgba(0,0,0,.25),0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.08)}
+body.wsmode #wsf2 .crest b{font-size:13.5px!important}
+body.wsmode #wsf2 .crest small{font-size:11.5px!important;color:#7a7a76}
+body.wsmode #wsf2 .crest button.off{opacity:.42;box-shadow:none!important;background:#f4f4f2!important;padding:4px 10px 4px 6px!important}
+body.wsmode #wsf2 .crest button.off .sw{width:16px;height:16px}
+body.wsmode #wsf2 .crest button.off small{display:none}
+body.wsmode #wsf2 .cmain button.off{opacity:.45}
+body.wsmode #wsf2 .wgp button::before{display:none}
+</style>
 </body>
 </html>
