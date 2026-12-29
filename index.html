@@ -1074,7 +1074,7 @@ function render(){
   $('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p class="muted">مفيش نظارات بالبحث ده.</p>';
   $('cnt').textContent=list.length+' موديل';
   $('moreb').parentElement.style.display=list.length>shown?'':'none';
-  $('shtitle').textContent=fshp?(window.ENG?'Frames for '+fshp.en+' faces':'نضارات للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
+  $('shtitle').textContent=fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
 }
 function renderBest(){
   const ids=(SITE.top||[]).map(String);const ms=ids.map(id=>CAT.find(m=>m.id===id)).filter(Boolean);
@@ -1177,10 +1177,11 @@ function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.E
    while(pick.length<3&&r<12){for(const p of pools){const m=p.find(x=>!used.has(x.id)&&!pick.includes(x));if(m&&pick.length<3)pick.push(m)}r++}
    if(pick.length<3)for(const p of pools)for(const m of p)if(pick.length<3&&!pick.includes(m))pick.push(m);
    pick.forEach(m=>used.add(m.id));const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);
-   return '<article class="fcard"><div class="fnum" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="ftop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b><span class="fshp">'+f[4].map(x=>LN(x)).join(' · ')+'</span></div></div><p>'+(E?f[5]:f[6])+'</p><div class="fmods">'+pick.map(m=>'<button type="button" class="fm" data-id="'+esc(m.id)+'"><span><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><i class="prc">'+priceHTML(priceOf(m))+'</i></button>').join('')+'</div><button type="button" class="fall" data-f="'+f[0]+'">'+(E?'All '+n+' frames':'كل الموديلات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('')}
+   return '<article class="fcard"><div class="fnum" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="ftop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b><span class="fshp">'+f[4].map(x=>LN(x)).join(' · ')+'</span></div></div><p>'+(E?f[5]:f[6])+'</p><div class="fmods">'+pick.map(m=>'<button type="button" class="fm" data-id="'+esc(m.id)+'"><span><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><i class="prc">'+priceHTML(priceOf(m))+'</i></button>').join('')+'</div><button type="button" class="fall" data-f="'+f[0]+'">'+(E?'All '+n+' frames':'كل الموديلات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button><div class="fgen"><small>'+(E?'Who are they for?':'النضارة لمين؟')+'</small><div>'+[['m',E?'Men':'رجالي','👨'],['w',E?'Women':'حريمي','👩'],['k',E?'Kids':'أطفال','🧒'],['',E?'All':'الكل','✨']].map(x=>'<button type="button" class="fgb" data-f="'+f[0]+'" data-g="'+x[0]+'"><i>'+x[2]+'</i>'+x[1]+'</button>').join('')+'</div></div></article>'}).join('')}
 $('ftrack')&&$('ftrack').addEventListener('click',e=>{const m=e.target.closest('.fm');if(m){open(m.dataset.id,0);auto();return}
- const a=e.target.closest('.fall');if(!a)return;const f=FACES.find(x=>x[0]===a.dataset.f);fshp={s:f[4],en:f[1],ar:f[2]};shape='';shown=STEP;
- $('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.s)));rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
+ const g=e.target.closest('.fgb');if(g){const f=FACES.find(x=>x[0]===g.dataset.f);fshp={s:f[4],en:f[1],ar:f[2]};cat=g.dataset.g;shape='';shown=STEP;
+   $('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.s)));try{renderTabs()}catch(x){}rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}
+ const a=e.target.closest('.fall');if(!a)return;const card=a.closest('.fcard');card.classList.add('ask');a.focus&&a.blur();});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2228,6 +2229,16 @@ body:not(.wsmode) .fm .prc{font-style:normal;font-size:12px;font-weight:800;disp
 body:not(.wsmode) .fm .prc *{display:inline!important;font-size:12px!important;margin:0!important}
 body:not(.wsmode) .fall{align-self:flex-start;margin-top:auto;border:0;background:#111;color:#d6b062;font:inherit;font-weight:800;font-size:14px;height:42px;padding:0 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 @media(min-width:900px){ body:not(.wsmode) .ftrack{padding-inline:max(5vw,calc((100vw - 1200px)/2))} }
+
+body:not(.wsmode) .fgen{display:none;flex-direction:column;gap:8px;margin-top:auto;animation:fgin .35s ease}
+body:not(.wsmode) .fcard.ask .fall{display:none}
+body:not(.wsmode) .fcard.ask .fgen{display:flex}
+body:not(.wsmode) .fgen small{font-weight:800;color:#111;font-size:14px}
+body:not(.wsmode) .fgen>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+body:not(.wsmode) .fgb{border:1.5px solid #111;background:#fff;color:#111;border-radius:14px;font:inherit;font-weight:800;font-size:13px;padding:8px 2px;cursor:pointer;display:grid;gap:2px;justify-items:center}
+body:not(.wsmode) .fgb i{font-style:normal;font-size:20px}
+body:not(.wsmode) .fgb:active{background:#111;color:#d6b062}
+@keyframes fgin{from{opacity:0;transform:translateY(6px)}}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
