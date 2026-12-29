@@ -2125,7 +2125,7 @@ function pvBar(){if(WS||!PV)return;const E=!!window.ENG,T=cartTotals(),inC=CART.
  $('pvbs').textContent=E?'Price':'السعر';$('pvbp').innerHTML=priceHTML(priceOf(CAT.find(x=>x.id===PV.id)));
  const b=$('pvbgo');b.textContent=inC?(E?'✓ In cart':'✓ في السلة'):(E?'Add to cart':'أضف للسلة');b.classList.toggle('ok',inC);
  $('pvbnow').textContent=E?'Order now':'اطلب دلوقتي';
- const fr=$('pvfree');if(bogoOn()&&T.N%2===1){fr.hidden=false;fr.innerHTML='<b>FREE</b>'+(E?'Add one more frame, get one free →':'ضيف نضارة كمان، والتانية ببلاش ←')}else fr.hidden=true}
+ const fr=$('pvfree');if(bogoOn()&&T.N%3!==0){fr.hidden=false;fr.innerHTML='<b>FREE</b>'+(T.N%3===1?(E?'Add one more frame, and get a 3rd one free →':'اشتري واحدة كمان وخد التالتة هدية ←'):(E?'Add a 3rd frame, it’s on us →':'ضيف التالتة وخدها هدية ←'))}else fr.hidden=true}
 $('pvbgo').onclick=()=>{$('pvadd').click();setTimeout(pvBar,50)};
 $('pvbnow').onclick=()=>{if(!CART.some(x=>x.id===PV.id&&x.k===PV.k&&!x.lz))$('pvadd').click();$('pv').close();openCart();setTimeout(()=>cartStep(2),60)};
 $('pvfree')&&($('pvfree').onclick=()=>{$('pv').close();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
@@ -2142,7 +2142,7 @@ $('catnav')&&$('catnav').addEventListener('click',e=>{const b=e.target.closest('
 function renderCatHd(){if(WS)return;const E=!!window.ENG;$('chT').textContent=$('shtitle').textContent;
  const n=list.length,mn=list.length?Math.min(...list.map(m=>priceOf(m).now)):0;
  $('chD').textContent=n?(E?n+' models from EGP '+num(mn)+'. Try them at our Downtown Cairo shop, or order online with delivery to every governorate.':n+' موديل، تبدأ من '+num(mn)+' ج. جرّبها في فرعنا في وسط البلد، أو اطلبها أونلاين وتوصلك لحد البيت في كل المحافظات.'):'';
- const of=$('chOf');of.hidden=!bogoOn();if(bogoOn())of.innerHTML='<b>FREE</b><span><strong>'+(E?'Buy one, get one free →':'اشتري واحدة والتانية ببلاش ←')+'</strong><small>✓ '+(E?'The cheaper of the two is free':'الأرخص فيهم ببلاش')+'</small></span>';
+ const of=$('chOf');of.hidden=!bogoOn();if(bogoOn())of.innerHTML='<b>FREE</b><span><strong>'+(E?'Buy 2, get the 3rd free →':'اشتري 2 والتالتة هدية ←')+'</strong><small>✓ '+(E?'The cheaper of the two is free':'الأرخص فيهم ببلاش')+'</small></span>';
  $('chQ').placeholder=E?'Search by model or shape: square…':'ابحث برقم الموديل أو الشكل: مربع…';
  $('chG').innerHTML=[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>'<button type="button" data-g="'+x[0]+'" aria-pressed="'+(cat===x[0])+'">'+x[1]+'</button>').join('');
  const so=$('chSort'),opts=[['',E?'Sort':'ترتيب'],['new',E?'Newest':'الأحدث'],['lo',E?'Price: low → high':'السعر: من الأقل'],['hi',E?'Price: high → low':'السعر: من الأعلى']];
@@ -2153,7 +2153,7 @@ $('chSort')&&($('chSort').onchange=e=>{SORT=e.target.value;shown=STEP;rerender()
 $('chOf')&&($('chOf').onclick=e=>{e.preventDefault();openCart()});
 /* ---------- BOGO ---------- */
 function bogoOn(){const b=SITE.bogo||{};return !WS&&!!b.on&&(!b.end||new Date(b.end+'T23:59:59')>new Date())}
-function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;i<l.q;i++)u.push(l.fr!=null?l.fr:l.after)});u.sort((a,b)=>b-a);let f=0;for(let i=1;i<u.length;i+=2)f+=u[i];return f}
+function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;i<l.q;i++)u.push(l.fr!=null?l.fr:l.after)});u.sort((a,b)=>b-a);let f=0;for(let i=2;i<u.length;i+=3)f+=u[i];return f}
 function cartTotals(){const L=CART.map(line).filter(Boolean),B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),F=bogoFree(L),N=L.reduce((a,l)=>a+l.q,0);return{L,B,A,F,N,pay:A-F,saved:B-A+F}}
 function bogoTimer(){const b=SITE.bogo||{};if(!b.end)return '';const ms=new Date(b.end+'T23:59:59')-new Date();if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+(window.ENG?'d ':'ي '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 
@@ -2198,7 +2198,7 @@ function pvOpt(){const box=$('pvopt');if(!box||WS||!PV)return;const E=!!window.E
   else h+='<button type="button" class="pvlzgo" id="pvlzopen">'+(E?'Order with lenses →':'اطلبها بالعدسات ←')+'</button>';
   h+='</div>'}
  h+='<div class="pvfo"><h4>'+(E?'Or buy frame only':'أو اشتري الفريم بس')+' <small>('+(E?'no lenses':'من غير عدسات')+')</small></h4><b class="pvfop">'+num(p.now)+CUR+'</b>'+
-  '<button type="button" class="pvfoa" id="pvfoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 13H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>'+(E?'Add to cart':'أضف للسلة')+'</b><small>'+(bogoOn()?(E?'Pick your free 2nd frame':'واختار التانية ببلاش'):(E?'Keep shopping':'وكمّل تسوّق'))+'</small></span>'+(bogoOn()?'<em>'+(E?'2nd frame FREE':'التانية ببلاش')+'</em>':'')+'</button>'+
+  '<button type="button" class="pvfoa" id="pvfoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 13H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>'+(E?'Add to cart':'أضف للسلة')+'</b><small>'+(bogoOn()?(E?'Buy 2, get the 3rd free':'اشتري 2 والتالتة هدية'):(E?'Keep shopping':'وكمّل تسوّق'))+'</small></span>'+(bogoOn()?'<em>'+(E?'3rd FREE':'التالتة هدية')+'</em>':'')+'</button>'+
   '<button type="button" class="pvfon" id="pvfon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>'+(E?'Order frame now':'اطلب الفريم دلوقتي')+'</b><small>'+(E?'Fast checkout · 1 frame':'طلب سريع · نضارة واحدة')+'</small></span><i>'+(E?'→':'←')+'</i></button></div>';
  box.innerHTML=h}
 $('pvopt')&&$('pvopt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!PV)return;const LZG=((SITE.lenses||{}).groups||[]).filter(g=>g.items&&g.items.length);
@@ -2419,8 +2419,8 @@ function drawCart(){
   if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>عدد القطع</span><span>'+N+'</span></div>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
   $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
   $('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;
-  if(!WS){const T=cartTotals(),E=!!window.ENG;if(T.F>0)$('ctot').innerHTML='<div class="cbogo"><b>FREE</b><span>'+(E?'Buy one, get one free applied':'عرض اشتري واحدة والتانية ببلاش اتطبّق')+'<small>- '+num(T.F)+(E?' EGP':' ج')+'</small></span></div>'+$('ctot').innerHTML.replace(/<div class="big"><span>هتدفع<\/span><span>[^<]*<\/span><\/div>/,'<div class="big"><span>هتدفع</span><span>'+num(T.pay)+' ج</span></div>');
-   else if(bogoOn()&&T.N%2===1)$('ctot').innerHTML='<div class="cbogo dim"><b>FREE</b><span>'+(E?'Add one more frame, get one free':'ضيف نضارة كمان، والتانية ببلاش')+'</span></div>'+$('ctot').innerHTML;
+  if(!WS){const T=cartTotals(),E=!!window.ENG;if(T.F>0)$('ctot').innerHTML='<div class="cbogo"><b>FREE</b><span>'+(E?'Buy 2, get the 3rd free applied':'عرض اشتري 2 والتالتة هدية اتطبّق')+'<small>- '+num(T.F)+(E?' EGP':' ج')+'</small></span></div>'+$('ctot').innerHTML.replace(/<div class="big"><span>هتدفع<\/span><span>[^<]*<\/span><\/div>/,'<div class="big"><span>هتدفع</span><span>'+num(T.pay)+' ج</span></div>');
+   else if(bogoOn()&&T.N%3!==0)$('ctot').innerHTML='<div class="cbogo dim"><b>FREE</b><span>'+(T.N%3===1?(E?'Add one more frame, and get a 3rd one free':'اشتري واحدة كمان وخد التالتة هدية'):(E?'Add a 3rd frame, it’s on us':'ضيف التالتة وخدها هدية'))+'</span></div>'+$('ctot').innerHTML;
    $('cgoT').innerHTML=(E?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(E?' EGP':' ج')+'</b>'+(T.saved>0?'<small>'+(E?'You saved ':'وفّرت ')+num(T.saved)+(E?' EGP':' ج')+'</small>':'');$('cgob').textContent=E?'Checkout →':'كمّل الطلب ←';$('cart').classList.remove('st2')}
 }
 $('citems').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=CART[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<=0)CART.splice(+b.dataset.i,1);saveCart();drawCart()});
@@ -2444,7 +2444,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();if(!WS&&!$('cform').
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
   if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\n\n'}else{
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.lz?'👓 بالعدسات: '+l.lz[0]+' – '+l.lz[1]+' ('+num(l.lz[2])+' ج)\n   ':'')+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
-  {const F=bogoFree(L);if(A<B||F)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n'+(A<B?'الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n':'')+(F?'عرض اشتري واحدة والتانية ببلاش: - '+num(F)+' ج\n':'')+'الإجمالي بعد الخصم: '+num(A-F)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}}
+  {const F=bogoFree(L);if(A<B||F)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n'+(A<B?'الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n':'')+(F?'عرض اشتري 2 والتالتة هدية: - '+num(F)+' ج\n':'')+'الإجمالي بعد الخصم: '+num(A-F)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}}
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
   if(!WS)t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if(!WS&&$('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
@@ -2522,7 +2522,7 @@ badge();
 const fresh=u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>{
   SITE=s;ALL=c;if(!WS){try{localStorage.setItem('amr_mode','r')}catch(e){}}CAT=c.filter(m=>m.v!=='w');{const ML=(SITE.mats&&SITE.mats.length)?SITE.mats:DMATS;MATS=ML.filter(x=>x.k!=='k').map(x=>[x.k,MAR(x),x.n]);const kk=ML.find(x=>x.k==='k');KL=kk?MAR(kk):'';GN.k=KL||'أطفال'}
-  const P=s.promo||{};const BO=(()=>{const b=s.bogo||{};return !WS&&!!b.on&&(!b.end||new Date(b.end+'T23:59:59')>new Date())})();if(BO&&!(P.on&&P.text)){P.on=true;P.text=window.ENG?'Buy one, get one free':'اشتري واحدة والتانية ببلاش';P.sub=window.ENG?'Free delivery all over Egypt':'توصيل لكل مصر'}else if(BO){P.sub=(P.sub?P.sub+' · ':'')+(window.ENG?'Buy one, get one free':'اشتري واحدة والتانية ببلاش')};const on=P.on&&P.text;
+  const P=s.promo||{};const BO=(()=>{const b=s.bogo||{};return !WS&&!!b.on&&(!b.end||new Date(b.end+'T23:59:59')>new Date())})();if(BO&&!(P.on&&P.text)){P.on=true;P.text=window.ENG?'Buy 2, get the 3rd free':'اشتري 2 والتالتة هدية';P.sub=window.ENG?'Free delivery all over Egypt':'توصيل لكل مصر'}else if(BO){P.sub=(P.sub?P.sub+' · ':'')+(window.ENG?'Buy 2, get the 3rd free':'اشتري 2 والتالتة هدية')};const on=P.on&&P.text;
   document.querySelector('.offer').hidden=!on;$('deal').hidden=!on;
   if(on){const offs=[P.text].concat(P.sub?[P.sub]:[]).map(esc);const rep=offs.concat(offs,offs,offs);$('otrack').innerHTML=rep.concat(rep).map((t,i)=>'<span'+(i>=offs.length?' aria-hidden="true"':'')+'>'+t+'</span>').join('');
     $('deal').innerHTML='<span class="dtag">عرض</span><b>'+esc(P.text)+'</b>'+(P.sub?'<small>'+esc(P.sub)+'</small>':'');}
