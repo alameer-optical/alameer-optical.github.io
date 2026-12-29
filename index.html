@@ -2114,9 +2114,7 @@ function pvPage(m,k){if(WS)return;const E=!!window.ENG,p=priceOf(m),im=m.im[k];
  const nc=m.im.filter(x=>x[1]!=='صورة إضافية').length;$('pvsl').innerHTML='<b>'+nc+' '+(E?(nc>1?'COLOURS':'COLOUR'):(nc>1?'ألوان':'لون'))+'</b>'+(m.im.length>1?'<span>· '+(E?'SWIPE →':'اسحب ←')+'</span>':'');
  pvNav(m,k);$('pvbi').src=BASE+m.d+'/'+im[0]+'_t.webp';$('pvbn').textContent=m.id;$('pvbp').innerHTML=priceHTML(p);pvBar()}
 function pvBar(){if(WS||!PV)return;const E=!!window.ENG,T=cartTotals(),inC=CART.some(x=>x.id===PV.id&&x.k===PV.k&&!x.lz);
- $('pvbs').textContent=T.N?(E?'With your cart':'في سلتك'):(E?'Price':'السعر');
- $('pvbp').innerHTML=T.N?'EGP '+num(T.pay)+(T.saved>0?' <s>'+num(T.B)+'</s>':''):priceHTML(priceOf(CAT.find(x=>x.id===PV.id)));
- if(E)$('pvbp').innerHTML=$('pvbp').innerHTML;else if(T.N)$('pvbp').innerHTML=num(T.pay)+' ج'+(T.saved>0?' <s>'+num(T.B)+'</s>':'');
+ $('pvbs').textContent=E?'Price':'السعر';$('pvbp').innerHTML=priceHTML(priceOf(CAT.find(x=>x.id===PV.id)));
  const b=$('pvbgo');b.textContent=inC?(E?'✓ In cart':'✓ في السلة'):(E?'Add to cart':'أضف للسلة');b.classList.toggle('ok',inC);
  $('pvbnow').textContent=E?'Order now':'اطلب دلوقتي';
  const fr=$('pvfree');if(bogoOn()&&T.N%2===1){fr.hidden=false;fr.innerHTML='<b>FREE</b>'+(E?'Add one more frame, get one free →':'ضيف نضارة كمان، والتانية ببلاش ←')}else fr.hidden=true}
