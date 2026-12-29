@@ -410,6 +410,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <div class="wsbar" id="wsbar"><span>أسعار <b>الجملة</b> شغالة</span><button type="button" id="wsout">خروج</button></div>
   <div class="ctabs" id="ctabs" role="group" aria-label="الأقسام"></div>
   <div class="tools" role="group" aria-label="الشكل" id="shapes"></div>
+  <div class="fbar" id="fbar" hidden></div>
   <div class="vtog" id="vtog" role="group" aria-label="شكل العرض"><button type="button" data-v="list" aria-label="قائمة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M12 6h9M12 9h6M12 16h9M12 19h6"/></svg><span>قائمة</span></button><button type="button" data-v="grid" aria-label="مربعات"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>مربعات</span></button></div><div class="grid" id="grid"></div>
   <div class="more"><button class="btn b1" id="moreb" type="button">اعرض موديلات أكتر</button></div>
 </div></section>
@@ -1074,7 +1075,7 @@ function render(){
   $('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p class="muted">مفيش نظارات بالبحث ده.</p>';
   $('cnt').textContent=list.length+' موديل';
   $('moreb').parentElement.style.display=list.length>shown?'':'none';
-  $('shtitle').textContent=(shape&&!q)?((window.ENG?({m:'Men’s ',w:'Women’s ',k:'Kids’ '}[cat]||''):'')+LN(shape)+(window.ENG?' frames':' · '+(({m:'رجالي',w:'حريمي',k:'أطفال'}[cat])||'كل النظارات'))):fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
+  $('shtitle').textContent=fshp?(window.ENG?'Frames for '+fshp.en+' faces':'نضارات للوش ال'+fshp.ar):(shape&&!q)?((window.ENG?({m:'Men’s ',w:'Women’s ',k:'Kids’ '}[cat]||''):'')+LN(shape)+(window.ENG?' frames':' · '+(({m:'رجالي',w:'حريمي',k:'أطفال'}[cat])||'كل النظارات'))):fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
 }
 function renderBest(){
   const ids=(SITE.top||[]).map(String);const ms=ids.map(id=>CAT.find(m=>m.id===id)).filter(Boolean);
@@ -1090,7 +1091,7 @@ function renderTabs(){
     (CAT.some(m=>typeOf(m)==='s')?'<span class="tsep"></span>'+[['','نظر وشمس']].concat(TYPES).map(t=>'<button type="button" class="tt" data-t="'+t[0]+'" aria-pressed="'+(t[0]===typ)+'">'+LN(t[1])+'</button>').join(''):'');
   $('dcats').innerHTML='<a href="#shop" data-g="" data-t="">'+LN('كل النظارات')+'<small>'+CAT.length+'</small></a>'+CATS.map(c=>'<button type="button" data-pickg="'+c[0]+'"><span class="dlbl">'+orb(CAT.filter(m=>catOf(m).includes(c[0])),c[0],'l s')+LN(c[1])+'</span><small>'+(cnt(c[0])||'قريباً')+'</small></button>').join('');
 }
-function rerender(){filter();render();renderBest();try{renderRot()}catch(e){}try{renderFaces()}catch(e){}}
+function rerender(){filter();render();renderBest();try{renderRot()}catch(e){}try{renderFaces()}catch(e){}try{renderFbar()}catch(e){}}
 function setCat(g,t){cat=g;typ=t||'';q='';shown=STEP;renderTabs();rerender()}
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-g]');if(a){setCat(a.dataset.g,a.dataset.t!==undefined?a.dataset.t:typ);if(a.closest('.dpan')||a.closest('#tpk'))$('shop').scrollIntoView({behavior:'smooth'});return}
@@ -1221,11 +1222,22 @@ function fdDraw(){const d=$('fdlg'),f=FD.f,E=!!window.ENG;if(!f)return;
  f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="ffr'+(FD.sh===sh?' sel':'')+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('')+'</div>'+
  '<div class="ffh">'+(E?'Optical or sun?':'نظر ولا شمس؟')+'</div><div class="fdg fdt">'+[['',E?'All':'الكل','✨'],['o',E?'Optical':'نظر','👓'],['s',E?'Sun':'شمس','🕶️']].map(x=>'<button type="button" class="fdgb" data-t="'+x[0]+'" aria-pressed="'+(FD.t===x[0])+'">'+x[2]+' '+x[1]+'</button>').join('')+'</div>'+'<div class="ffh">'+(E?'Who are they for?':'النضارة لمين؟')+'</div><div class="fdg">'+[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>'<button type="button" class="fdgb" data-g="'+x[0]+'" aria-pressed="'+(FD.g===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
  (()=>{const n=fdCount();return '<button type="button" class="fdgo"'+(n?'':' disabled')+'>'+(n?(E?'Show '+n+' frames':'اعرض '+n+' موديل'):(E?'No frames yet':'مفيش موديلات لسه'))+'</button>'})()}
-$('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;FD.f=FACES.find(x=>x[0]===c.dataset.f);FD.sh=c.dataset.sh||'';FD.g='';FD.t='';fdDraw();const d=$('fdlg');if(!d.open)d.showModal()});
+$('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;const f=FACES.find(x=>x[0]===c.dataset.f);fshp={id:f[0],s:f[4],en:f[1],ar:f[2]};shape=c.dataset.sh||'';shown=STEP;rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 $('fdlg')&&$('fdlg').addEventListener('click',e=>{const d=$('fdlg');if(e.target===d||e.target.closest('.fdx')){d.close();return}
  const r=e.target.closest('.ffr');if(r){FD.sh=r.dataset.sh;fdDraw();return}
  const g=e.target.closest('.fdgb');if(g){if(g.dataset.t!==undefined)FD.t=g.dataset.t;else FD.g=g.dataset.g;fdDraw();return}
  if(e.target.closest('.fdgo')){const f=FD.f;if(FD.sh){fshp=null;shape=FD.sh}else{fshp={s:f[4],en:f[1],ar:f[2]};shape=''}cat=FD.g;typ=FD.t;shown=STEP;try{renderTabs()}catch(x){}rerender();d.close();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}});
+
+function renderFbar(){const b=$('fbar');if(!b)return;document.body.classList.toggle('fmode',!!fshp&&!WS);if(!fshp||WS){b.hidden=true;return}b.hidden=false;const E=!!window.ENG;
+ const ch=(k,v,cur,l)=>'<button type="button" class="fbc" data-'+k+'="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>';
+ const cnt=fn=>CAT.filter(m=>fshp.s.includes(m.sh)&&fn(m)).length;
+ b.innerHTML='<div class="fbtop"><span>'+(E?'Face':'شكل الوش')+': <b>'+(E?fshp.en:fshp.ar)+'</b></span><button type="button" class="fbx" data-x="1">'+(E?'✕ Clear':'✕ إلغاء')+'</button></div>'+
+  '<div class="fbr"><small>'+(E?'Type':'النوع')+'</small>'+[['',E?'All':'الكل'],['o',E?'Optical':'نظر'],['s',E?'Sun':'شمس']].map(x=>ch('ft',x[0],typ,x[1])).join('')+'</div>'+
+  '<div class="fbr"><small>'+(E?'For':'لمين')+'</small>'+[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>ch('fg',x[0],cat,x[1])).join('')+'</div>'+
+  '<div class="fbr fbs"><small>'+(E?'Shape':'الشكل')+'</small>'+ch('fs','',shape,E?'All':'الكل')+fshp.s.map(sh=>{const n=CAT.filter(m=>m.sh===sh&&(!typ||typeOf(m)===typ)&&(!cat||catOf(m).includes(cat))).length;return '<button type="button" class="fbc fbsh" data-fs="'+esc(sh)+'" aria-pressed="'+(shape===sh)+'"'+(n?'':' disabled')+'>'+frmSVG(sh)+'<span>'+esc(LN(sh))+' <i>'+n+'</i></span></button>'}).join('')+'</div>'}
+$('fbar')&&$('fbar').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||x.disabled)return;
+ if(x.dataset.x){fshp=null;shape=''}else if(x.dataset.ft!==undefined)typ=x.dataset.ft;else if(x.dataset.fg!==undefined)cat=x.dataset.fg;else if(x.dataset.fs!==undefined)shape=x.dataset.fs;
+ shown=STEP;try{renderTabs()}catch(z){}rerender()});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2436,6 +2448,24 @@ body:not(.wsmode) .fc4mod em{z-index:2;top:4px!important}
 
 body:not(.wsmode) .fc4mod em{position:absolute;top:6px!important;inset-inline-start:6px!important;width:22px;height:22px;border-radius:50%;background:#111;color:#d6b062;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
 body:not(.wsmode) .fc4p .fpic{position:absolute;inset:0}
+
+/* face results filter bar */
+body:not(.wsmode).fmode #ctabs{display:none!important}
+body:not(.wsmode) .fbar{background:#fff;border:2px solid #111;box-shadow:6px 6px 0 #c9a052;padding:12px;margin:14px 0 12px;display:grid;gap:10px}
+body:not(.wsmode) .fbar[hidden]{display:none}
+body:not(.wsmode) .fbtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+body:not(.wsmode) .fbtop b{font-weight:900;font-size:18px}
+body:not(.wsmode) .fbx{border:0;background:#f2f2ef;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+body:not(.wsmode) .fbr{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+body:not(.wsmode) .fbr::-webkit-scrollbar{display:none}
+body:not(.wsmode) .fbr small{flex:none;min-width:48px;font-weight:800;color:#a67c30;font-size:12.5px}
+body:not(.wsmode) .fbc{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid #e3e3df;background:#fff;color:#111;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+body:not(.wsmode) .fbc[aria-pressed=true]{background:#111;color:#d6b062;border-color:#111}
+body:not(.wsmode) .fbc:disabled{opacity:.4}
+body:not(.wsmode) .fbsh{height:auto;padding:6px 12px;border-radius:14px;flex-direction:column;gap:2px}
+body:not(.wsmode) .fbsh .frmi{width:58px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
+body:not(.wsmode) .fbsh span{font-size:12.5px}
+body:not(.wsmode) .fbsh i{font-style:normal;opacity:.7}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
