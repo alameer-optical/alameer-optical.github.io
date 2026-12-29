@@ -1212,6 +1212,7 @@ function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.E
   (()=>{const byNew=CAT.slice().sort((x,y)=>(y.at||'').localeCompare(x.at||'')),pk=[],per=f[4].map(sh=>byNew.filter(m=>m.sh===sh));
    for(let r=0;pk.length<3&&r<6;r++)for(const p of per){if(pk.length<3&&p[r]&&!pk.includes(p[r]))pk.push(p[r])}
    return pk.map((m,k)=>'<button type="button" class="fc4t fc4mod" data-id="'+esc(m.id)+'"><em>'+(k+1)+'</em><span class="fc4im"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><small>'+priceHTML(priceOf(m))+'</small></button>').join('')})()+'</div><button type="button" class="fc4all fc3p" data-f="'+f[0]+'">'+(E?'All the frames ('+n+')':'كل النضارات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('');
+ const fit=()=>tr.querySelectorAll('.fc4h b').forEach(b=>{let f=48;b.style.fontSize=f+'px';while(b.scrollWidth>b.parentElement.clientWidth+1&&f>16){f--;b.style.fontSize=f+'px'}});requestAnimationFrame(fit);if(!tr.dataset.fit){tr.dataset.fit=1;addEventListener('resize',()=>requestAnimationFrame(fit));document.fonts&&document.fonts.ready.then(fit)}
  let dots=$('fdots');if(!dots){dots=document.createElement('div');dots.id='fdots';dots.className='fdots';tr.after(dots)}dots.innerHTML=FACES.map((f,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
  tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,k=Math.round(Math.abs(tr.scrollLeft)/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}}
 const FD={f:null,sh:'',g:'',t:''};
@@ -2466,6 +2467,8 @@ body:not(.wsmode) .fbsh{height:auto;padding:6px 12px;border-radius:14px;flex-dir
 body:not(.wsmode) .fbsh .frmi{width:58px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
 body:not(.wsmode) .fbsh span{font-size:12.5px}
 body:not(.wsmode) .fbsh i{font-style:normal;opacity:.7}
+
+body:not(.wsmode) .fc4h b{word-break:normal!important;overflow-wrap:normal;white-space:nowrap}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
