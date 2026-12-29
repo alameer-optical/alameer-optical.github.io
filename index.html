@@ -1289,9 +1289,9 @@ function g3d(g){const cs=[...g.querySelectorAll('.gal')];if(!('IntersectionObser
   cs.forEach(c=>{const mv=e=>{const p=e.touches?e.touches[0]:e,r=c.getBoundingClientRect();const x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')};const rs=()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')};
     c.addEventListener('pointermove',mv);c.addEventListener('pointerleave',rs);c.addEventListener('touchmove',mv,{passive:true});c.addEventListener('touchend',rs)})}
 const SGL='<svg viewBox="0 0 120 50" class="mgsun"><path d="M6 12h108M10 12c0 18 6 30 22 30s24-10 24-24c0-4-1-6-4-6M110 12c0 18-6 30-22 30S64 32 64 18c0-4 1-6 4-6M52 18c3-4 13-4 16 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 16c2 14 8 22 18 22s18-8 19-20zM106 16c-2 14-8 22-18 22s-18-8-19-20z" fill="currentColor" opacity=".35"/></svg>';
-function mega(t,label,ms){const n=ms.length;const pool=(window.__RND||ms).filter(m=>ms.includes(m));const WSM=document.body.classList.contains('wsmode');const L=pool.slice(0,WSM?12:3);
-  const ph=n?L.map((m,i)=>'<i'+(WSM&&i===0?' class="pop"':'')+' style="--i:'+i+';z-index:'+(i===1?3:2-i)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join(''):SGL;
-  return '<button type="button" class="mega t-'+t+'" data-wt="'+t+'"'+(n?'':' disabled')+'><span class="mgx"><b>'+esc(label)+'</b><small>'+(n?(document.body.classList.contains('wsmode')?'عدد الموديلات: '+n:n+' موديل'):'قريب')+'</small><em>'+(n?'ادخل ‹':'قريباً')+'</em></span><span class="mgp'+(WSM&&n?' mgcy':'')+'">'+ph+'</span></button>'}
+function mega(t,label,ms){const n=ms.length;const pool=(window.__RND||ms).filter(m=>ms.includes(m));const WSM=document.body.classList.contains('wsmode');const L=pool.slice(0,3);
+  const ph=n?L.map((m,i)=>'<i style="--i:'+i+';z-index:'+(i===1?3:2-i)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join(''):SGL;
+  return '<button type="button" class="mega t-'+t+'" data-wt="'+t+'"'+(n?'':' disabled')+'><span class="mgx"><b>'+esc(label)+'</b><small>'+(n?(document.body.classList.contains('wsmode')?'عدد الموديلات: '+n:n+' موديل'):'قريب')+'</small><em>'+(n?'ادخل ‹':'قريباً')+'</em></span><span class="mgp">'+ph+'</span></button>'}
 function gqDo(id,k,dd){const f=CART.find(x=>x.id===id&&x.k===k);if(dd>0){trk('add_to_cart_model',{model:id});if(f)f.q++;else CART.push({id,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');toast('اتضافت للسلة ✓ (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}else if(f){f.q--;if(f.q<1)CART.splice(CART.indexOf(f),1);toast('اتشالت واحدة (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}saveCart();
   document.querySelectorAll('.gq[data-gid]').forEach(w=>{if(w.dataset.gid===id&&+w.dataset.gk===k)w.innerHTML=gqH(id,k)})}
 const gqN=(id,k)=>{const f=CART.find(x=>x.id===id&&x.k===k);return f?f.q:0};
@@ -1316,7 +1316,7 @@ function wsDraw(){
   if(!WSP.t&&!WSP.n){$('wst').textContent='اختار القسم';ouReset();
     f.classList.add('mg');f.innerHTML=['o','s'].map(t=>mega(t,t==='o'?'نظر':TN[t],CAT.filter(m=>typeOf(m)===t))).join('');
     if(!window.__RND){const a=CAT.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}window.__RND=a}
-    g.innerHTML='<h3 class="wgh">موديلات من التشكيلة</h3>'+window.__RND.filter(m=>CAT.includes(m)).map(wcard).join('');return}
+    {const R=window.__RND.filter(m=>CAT.includes(m)).slice(0,24),cs=R.map(wcard).join('');g.innerHTML='<h3 class="wgh">موديلات من التشكيلة</h3><div class="wsmq"><div class="wsmqi" style="--md:'+Math.max(30,R.length*3.2)+'s">'+cs+cs+'</div></div>'}return}
   if(!lab){$('wst').textContent=TN[WSP.t];ouReset();
     const inT=CAT.filter(m=>typeOf(m)===WSP.t);
     const prs=[...new Set(inT.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);
@@ -2296,6 +2296,15 @@ body:not(.wsmode) .ffr small{font-size:11.5px;color:#a67c30;font-weight:700}
 body:not(.wsmode) .fmods,body:not(.wsmode) .fshp{display:none!important}
 /* remove shapes row in retail */
 body:not(.wsmode) #shapes{display:none!important}
+
+/* wholesale: models marquee right -> left */
+body.wsmode .wsmq{grid-column:1/-1;overflow:hidden;direction:ltr;margin-inline:calc(-1*max(4vw,12px));padding:6px 0 14px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+body.wsmode .wsmqi{display:flex;gap:12px;width:max-content;direction:ltr;animation:wsmq var(--md,60s) linear infinite}
+body.wsmode .wsmqi>*{flex:none;width:168px;direction:rtl}
+body.wsmode .wsmq:hover .wsmqi,body.wsmode .wsmq:active .wsmqi{animation-play-state:paused}
+@keyframes wsmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(min-width:900px){body.wsmode .wsmqi>*{width:210px}}
+@media(prefers-reduced-motion:reduce){body.wsmode .wsmqi{animation:none}body.wsmode .wsmq{overflow-x:auto}}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
