@@ -1146,6 +1146,24 @@ $('grid').addEventListener('click',e=>{const ad=e.target.closest('.pcadd');if(ad
   const b=e.target.closest('.pc');if(b){const t=e.target.closest('[data-k]');open(b.dataset.id,t?+t.dataset.k:0);auto()}});
 $('bs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){open(b.dataset.id,0);auto()}});
 
+
+let ROT={t:null,i:0,n:0};
+function rotStart(n){const rin=$('rin'),tr=rin.parentElement;clearInterval(ROT.t);ROT.n=n;ROT.i=n;
+ const its=()=>rin.children;
+ const place=(anim)=>{const c=its()[ROT.i];if(!c)return;rin.style.transition=anim?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+   const x=c.offsetLeft+c.offsetWidth/2-tr.clientWidth/2;rin.style.transform='translateX('+(-x)+'px)';
+   [...its()].forEach((e,j)=>{const d=Math.abs(j-ROT.i);e.classList.toggle('on',d===0);e.classList.toggle('nb',d===1)})};
+ const RTL=getComputedStyle(rin).direction==='rtl';
+ const placeX=(anim)=>{const c=its()[ROT.i];if(!c)return;rin.style.transition=anim?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+   const rr=rin.getBoundingClientRect(),cr=c.getBoundingClientRect(),tw=tr.getBoundingClientRect();
+   const cur=new DOMMatrix(getComputedStyle(rin).transform).m41;const off=(cr.left+cr.width/2)-(tw.left+tw.width/2);
+   rin.style.transform='translateX('+(cur-off)+'px)';[...its()].forEach((e,j)=>{const d=Math.abs(j-ROT.i);e.classList.toggle('on',d===0);e.classList.toggle('nb',d===1)})};
+ requestAnimationFrame(()=>placeX(false));
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let hold=false;tr.onpointerenter=()=>hold=true;tr.onpointerleave=()=>hold=false;
+ ROT.t=setInterval(()=>{if(hold||document.hidden)return;ROT.i++;placeX(true);
+   if(ROT.i>=2*n){setTimeout(()=>{ROT.i-=n;placeX(false)},950)}},2600)}
+addEventListener('resize',()=>{if(ROT.n)rotStart(ROT.n)});
 function renderRot(){const sec=$('rot');if(!sec||WS)return;
   const TOPS=(SITE.top||[]).map(String),tops=TOPS.map(id=>CAT.find(m=>String(m.id)===id)).filter(Boolean);
   const nw=CAT.slice().filter(m=>m.at).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,14);
@@ -1155,7 +1173,7 @@ function renderRot(){const sec=$('rot');if(!sec||WS)return;
   $('rtabs').innerHTML=tabs.map(t=>'<button type="button" data-rt="'+t[0]+'" aria-pressed="'+(t[0]===window.__RT)+'">'+LN(t[1])+'</button>').join('');
   const ms=tabs.find(t=>t[0]===window.__RT)[2];
   const one=ms.map(m=>'<button type="button" class="ri" data-id="'+esc(m.id)+'"><span class="rim"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"></span><b>'+esc(m.id)+'</b><span class="prc">'+priceHTML(priceOf(m))+'</span></button>').join('');
-  const rin=$('rin');rin.innerHTML=one+one;rin.style.setProperty('--rd',Math.max(24,ms.length*4.5)+'s')}
+  const rin=$('rin');rin.innerHTML=one+one+one;rotStart(ms.length)}
 $('rtabs')&&$('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b){window.__RT=b.dataset.rt;renderRot()}});
 $('rin')&&$('rin').addEventListener('click',e=>{const b=e.target.closest('.ri');if(b){open(b.dataset.id,0);auto()}});
 (function(){const K='amr_view';let v='';try{v=localStorage.getItem(K)||''}catch(e){}
@@ -2239,6 +2257,13 @@ body:not(.wsmode) .fgb{border:1.5px solid #111;background:#fff;color:#111;border
 body:not(.wsmode) .fgb i{font-style:normal;font-size:20px}
 body:not(.wsmode) .fgb:active{background:#111;color:#d6b062}
 @keyframes fgin{from{opacity:0;transform:translateY(6px)}}
+
+/* strip: pop-in carousel */
+body:not(.wsmode) .rin{animation:none!important;align-items:center;padding:26px 0 30px!important;gap:6px!important;will-change:transform}
+body:not(.wsmode) .rtrack{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important}
+body:not(.wsmode) .ri{transform:scale(.72);opacity:.35;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .9s,box-shadow .9s;transform-origin:center}
+body:not(.wsmode) .ri.nb{transform:scale(.84);opacity:.75}
+body:not(.wsmode) .ri.on{transform:scale(1.12);opacity:1;box-shadow:0 24px 40px -20px rgba(0,0,0,.45),0 0 0 1px rgba(214,176,98,.5)}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
