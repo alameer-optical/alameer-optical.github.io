@@ -1074,7 +1074,7 @@ function render(){
   $('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p class="muted">مفيش نظارات بالبحث ده.</p>';
   $('cnt').textContent=list.length+' موديل';
   $('moreb').parentElement.style.display=list.length>shown?'':'none';
-  $('shtitle').textContent=fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
+  $('shtitle').textContent=(shape&&!q)?((window.ENG?({m:'Men’s ',w:'Women’s ',k:'Kids’ '}[cat]||''):'')+LN(shape)+(window.ENG?' frames':' · '+(({m:'رجالي',w:'حريمي',k:'أطفال'}[cat])||'كل النظارات'))):fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN(TYPES.find(t=>t[0]===typ)[1]):''));
 }
 function renderBest(){
   const ids=(SITE.top||[]).map(String);const ms=ids.map(id=>CAT.find(m=>m.id===id)).filter(Boolean);
@@ -1188,21 +1188,25 @@ const FACES=[
  ['heart','Heart','قلب','<path d="M8 20Q30 6 52 20Q55 44 30 74Q5 44 8 20Z"/>',['دائري','أفياتور','سداسي'],'Light, rounded frames balance a wider forehead.','الإطارات الخفيفة المدوّرة بتوازن الجبهة العريضة.'],
  ['long','Long','طويل','<rect x="14" y="5" width="32" height="70" rx="15"/>',['مربع','دائري','سداسي'],'Deep, bold frames make a long face look shorter.','الإطارات العريضة من فوق لتحت بتقصّر الوش الطويل.'],
  ['diamond','Diamond','ماسي','<path d="M30 6Q45 22 53 40Q45 60 30 74Q15 60 7 40Q15 22 30 6Z"/>',['كات آي','دائري','سداسي'],'Cat-eye and soft shapes highlight the cheekbones.','الكات آي والأشكال الناعمة بتبرز عضمة الخد.']];
+const FRM={'مستطيل':'<rect x="5" y="13" width="48" height="24" rx="5"/><rect x="67" y="13" width="48" height="24" rx="5"/>',
+ 'مربع':'<rect x="9" y="7" width="40" height="36" rx="7"/><rect x="71" y="7" width="40" height="36" rx="7"/>',
+ 'دائري':'<circle cx="31" cy="25" r="19"/><circle cx="89" cy="25" r="19"/>',
+ 'سداسي':'<path d="M18 7h26l10 18-10 18H18L8 25z"/><path d="M76 7h26l10 18-10 18H76L66 25z"/>',
+ 'كات آي':'<path d="M5 12Q30 4 55 9Q54 36 30 40Q8 38 5 12z"/><path d="M115 12Q90 4 65 9Q66 36 90 40Q112 38 115 12z"/>',
+ 'أفياتور':'<path d="M8 9Q30 5 52 9Q54 30 36 41Q14 44 8 9z"/><path d="M112 9Q90 5 68 9Q66 30 84 41Q106 44 112 9z"/><path d="M8 9Q60 1 112 9" class="fb"/>',
+ 'بيضاوي':'<ellipse cx="31" cy="25" rx="23" ry="16"/><ellipse cx="89" cy="25" rx="23" ry="16"/>'};
+const frmSVG=sh=>'<svg viewBox="0 0 120 50" class="frmi" aria-hidden="true">'+(FRM[sh]||FRM['مستطيل'])+'<path d="M53 22q7-5 14 0" class="brg"/></svg>';
 function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.ENG;
- $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Find your face. Start with these frames.':'اعرف شكل وشك، وابدأ بالنضارات دي.';
- const used=new Set();
- tr.innerHTML=FACES.map((f,i)=>{const pools=f[4].map(sh=>CAT.filter(m=>m.sh===sh));const pick=[];let r=0;
-   while(pick.length<3&&r<12){for(const p of pools){const m=p.find(x=>!used.has(x.id)&&!pick.includes(x));if(m&&pick.length<3)pick.push(m)}r++}
-   if(pick.length<3)for(const p of pools)for(const m of p)if(pick.length<3&&!pick.includes(m))pick.push(m);
-   pick.forEach(m=>used.add(m.id));const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);
-   return '<article class="fcard"><div class="fnum" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="ftop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b><span class="fshp">'+f[4].map(x=>LN(x)).join(' · ')+'</span></div></div><p>'+(E?f[5]:f[6])+'</p><div class="fmods">'+pick.map(m=>'<button type="button" class="fm" data-id="'+esc(m.id)+'"><span><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><i class="prc">'+priceHTML(priceOf(m))+'</i></button>').join('')+'</div><button type="button" class="fall" data-f="'+f[0]+'">'+(E?'All '+n+' frames':'كل الموديلات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button><div class="fgen"><small>'+(E?'Who are they for?':'النضارة لمين؟')+'</small><div>'+[['m',E?'Men':'رجالي','👨'],['w',E?'Women':'حريمي','👩'],['k',E?'Kids':'أطفال','🧒'],['',E?'All':'الكل','✨']].map(x=>'<button type="button" class="fgb" data-f="'+f[0]+'" data-g="'+x[0]+'"><i>'+x[2]+'</i>'+x[1]+'</button>').join('')+'</div></div></article>'}).join('')}
-$('ftrack')&&$('ftrack').addEventListener('click',e=>{const m=e.target.closest('.fm');if(m){open(m.dataset.id,0);auto();return}
- const g=e.target.closest('.fgb');if(g){const f=FACES.find(x=>x[0]===g.dataset.f);fshp={s:f[4],en:f[1],ar:f[2]};cat=g.dataset.g;shape='';shown=STEP;
-   $('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.s)));try{renderTabs()}catch(x){}rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}
- const a=e.target.closest('.fall');if(!a)return;const card=a.closest('.fcard');card.classList.add('ask');a.focus&&a.blur();});
-
-setInterval(()=>{if(document.hidden)return;document.querySelectorAll('body.wsmode .mgp.mgcy').forEach(p=>{const is=[...p.children];if(is.length<2)return;
- let k=is.findIndex(e=>e.classList.contains('pop'));if(k<0)k=0;is.forEach(e=>e.classList.remove('out'));is[k].classList.remove('pop');is[k].classList.add('out');is[(k+1)%is.length].classList.add('pop')})},2600);
+ $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Find your face. These frame shapes suit you.':'اعرف شكل وشك، وشوف الأشكال اللي تليق عليك.';
+ tr.innerHTML=FACES.map((f,i)=>{const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);
+   const frs=f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="ffr" data-f="'+f[0]+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('');
+   return '<article class="fcard"><div class="fnum" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="ftop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b></div></div><p>'+(E?f[5]:f[6])+'</p><div class="ffh">'+(E?'Suits you':'يليق عليك')+'</div><div class="ffrs">'+frs+'</div><button type="button" class="fall" data-f="'+f[0]+'">'+(E?'All '+n+' frames':'كل الموديلات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button><div class="fgen"><small>'+(E?'Who are they for?':'النضارة لمين؟')+'</small><div>'+[['m',E?'Men':'رجالي','👨'],['w',E?'Women':'حريمي','👩'],['k',E?'Kids':'أطفال','🧒'],['',E?'All':'الكل','✨']].map(x=>'<button type="button" class="fgb" data-f="'+f[0]+'" data-g="'+x[0]+'"><i>'+x[2]+'</i>'+x[1]+'</button>').join('')+'</div></div></article>'}).join('')}
+$('ftrack')&&$('ftrack').addEventListener('click',e=>{
+ const g=e.target.closest('.fgb');if(g){const card=g.closest('.fcard'),f=FACES.find(x=>x[0]===g.dataset.f),one=card.dataset.sh||'';
+   if(one){fshp=null;shape=one}else{fshp={s:f[4],en:f[1],ar:f[2]};shape=''}cat=g.dataset.g;shown=STEP;
+   try{renderTabs()}catch(x){}rerender();card.classList.remove('ask');delete card.dataset.sh;card.querySelectorAll('.ffr').forEach(b=>b.classList.remove('sel'));document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}
+ const fr=e.target.closest('.ffr');if(fr){const card=fr.closest('.fcard');card.querySelectorAll('.ffr').forEach(b=>b.classList.toggle('sel',b===fr));card.dataset.sh=fr.dataset.sh;card.classList.add('ask');return}
+ const a=e.target.closest('.fall');if(!a)return;const card=a.closest('.fcard');delete card.dataset.sh;card.querySelectorAll('.ffr').forEach(b=>b.classList.remove('sel'));card.classList.add('ask');});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2274,6 +2278,24 @@ body.wsmode .mgp.mgcy i,body.wsmode .fold button.mega:not(:disabled):hover .mgp.
 body.wsmode .mgp.mgcy i.pop,body.wsmode .fold button.mega:not(:disabled):hover .mgp.mgcy i.pop{z-index:3!important;opacity:1;filter:none;transform:translate(-50%,-50%) scale(1.06)!important}
 body.wsmode .mgp.mgcy i.out,body.wsmode .fold button.mega:not(:disabled):hover .mgp.mgcy i.out{z-index:2!important;opacity:0;filter:blur(1px);transform:translate(-50%,-30%) scale(.4)!important;transition:transform .8s cubic-bezier(.6,0,.8,.4),opacity .8s ease,filter .8s}
 @media(prefers-reduced-motion:reduce){body.wsmode .mgp.mgcy i{transition:opacity .3s!important}}
+
+/* face guide v2: frame drawings */
+body:not(.wsmode) .ffh{font-weight:900;font-size:15px;color:#111;display:flex;align-items:center;gap:8px}
+body:not(.wsmode) .ffh::after{content:"";flex:1;height:1px;background:#e7e2d6}
+body:not(.wsmode) .ffrs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+body:not(.wsmode) .ffr{position:relative;border:1.5px solid #ece7db;background:#fbfaf6;border-radius:14px;padding:12px 6px 8px;cursor:pointer;font:inherit;display:grid;justify-items:center;gap:2px;transition:border-color .2s,background .2s,transform .15s}
+body:not(.wsmode) .ffr:active{transform:scale(.97)}
+body:not(.wsmode) .ffr.sel{border-color:#111;background:#fff;box-shadow:0 10px 20px -14px rgba(0,0,0,.4)}
+body:not(.wsmode) .ffr:disabled{opacity:.45;cursor:default}
+body:not(.wsmode) .ffr em{position:absolute;top:6px;inset-inline-start:6px;width:22px;height:22px;border-radius:50%;background:#111;color:#d6b062;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
+body:not(.wsmode) .frmi{width:92%;height:46px;fill:none;stroke:#111;stroke-width:3.2;stroke-linejoin:round}
+body:not(.wsmode) .frmi .brg{stroke-width:3}
+body:not(.wsmode) .frmi .fb{stroke-width:2.4}
+body:not(.wsmode) .ffr b{font-size:13.5px;color:#111}
+body:not(.wsmode) .ffr small{font-size:11.5px;color:#a67c30;font-weight:700}
+body:not(.wsmode) .fmods,body:not(.wsmode) .fshp{display:none!important}
+/* remove shapes row in retail */
+body:not(.wsmode) #shapes{display:none!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
