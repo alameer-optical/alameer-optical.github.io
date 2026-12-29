@@ -1654,6 +1654,17 @@ body:not(.wsmode) .csoon span{font-size:15px;color:#666;font-weight:700}
 
 body:not(.wsmode) #test.inl{position:relative;inset:auto;z-index:auto;padding-top:40px;scroll-margin-top:140px;animation:tin .35s ease-out}
 body:not(.wsmode) #test.inl .tclose{position:absolute;top:14px;inset-inline-end:14px}
+
+.chttl,.chl{display:none}
+body:not(.wsmode) .chttl{display:grid;gap:4px;margin:0 16px}
+body:not(.wsmode) .chttl small{font-size:13px;font-weight:800;color:#a67c30}
+body:not(.wsmode) .chttl h2{margin:0;font-size:clamp(26px,6vw,38px);font-weight:900;color:#111;line-height:1.15}
+body:not(.wsmode) .chl{display:inline-block;min-width:44px;font-weight:900;font-size:13px;color:#777}
+body:not(.wsmode) .chrow{justify-content:flex-start!important;gap:10px!important}
+body:not(.wsmode) .chrow .chg{flex-wrap:wrap}
+body:not(.wsmode) .cathd{gap:12px!important}
+body:not(.wsmode) #chSort{margin-inline-start:auto}
+@media(min-width:900px){ body:not(.wsmode) .chof{max-width:520px} }
 </style>
 </head>
 <body>
@@ -1735,7 +1746,7 @@ body:not(.wsmode) #test.inl .tclose{position:absolute;top:14px;inset-inline-end:
 </div></section>
 <section class="band shop" id="shop"><div class="wrap">
   <div class="shh"><h2 id="shtitle">كل النظارات</h2><p class="count" id="cnt"></p></div>
-  <div class="cathd" id="cathd"><div class="chb"><h2 id="chT"></h2></div><p id="chD"></p><a class="chof" id="chOf" href="#" hidden></a><label class="chs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="chQ" type="search" autocomplete="off"></label><div class="chrow"><div class="chg" id="chG"></div><select id="chSort" aria-label="ترتيب"></select></div></div>
+  <div class="cathd" id="cathd"><div class="chb"><h2 id="chT"></h2></div><p id="chD"></p><a class="chof" id="chOf" href="#" hidden></a><label class="chs"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="chQ" type="search" autocomplete="off"></label><div class="chttl"><small id="chCr"></small><h2 id="chH"></h2></div><div class="chrow chrt"><span class="chl" id="chLT"></span><div class="chg" id="chT2"></div></div><div class="chrow"><span class="chl" id="chLG"></span><div class="chg" id="chG"></div><select id="chSort" aria-label="ترتيب"></select></div></div>
   <div class="wsbar" id="wsbar"><span>أسعار <b>الجملة</b> شغالة</span><button type="button" id="wsout">خروج</button></div>
   <div class="ctabs" id="ctabs" role="group" aria-label="الأقسام"></div>
   <div class="tools" role="group" aria-label="الشكل" id="shapes"></div>
@@ -2135,8 +2146,8 @@ $('pvfree')&&($('pvfree').onclick=()=>{$('pv').close();document.getElementById('
 
 let SORT='';
 {const _f=filter;filter=function(){_f();if(WS||!SORT)return;const pv=m=>priceOf(m).now;list=list.slice().sort(SORT==='new'?(a,b)=>(b.at||'').localeCompare(a.at||''):SORT==='lo'?(a,b)=>pv(a)-pv(b):(a,b)=>pv(b)-pv(a))}}
-const CN=()=>{const E=!!window.ENG;return [['all',E?'All frames':'كل النضارات'],['offer',E?'Offer':'العرض'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال'],['o',E?'Eyeglasses':'نظر'],['s',E?'Sunglasses':'شمس'],['c',E?'Clip-on':'كليب أون'],['visit',E?'Branch':'الفرع']].filter(x=>x[0]!=='offer'||bogoOn())};
-function catKey(){return fshp?'':q?'':typ&&!cat?typ:cat&&!typ?cat:!cat&&!typ?'all':''}
+const CN=()=>{const E=!!window.ENG;return [['all',E?'All frames':'كل النضارات'],['o',E?'Eyeglasses':'نضارات نظر'],['s',E?'Sunglasses':'نضارات شمس'],['c',E?'Clip-on':'كليب أون'],['offer',E?'Offer':'العرض'],['visit',E?'Branch':'الفرع']].filter(x=>x[0]!=='offer'||bogoOn())};
+function catKey(){return fshp||q?'':typ||'all'}
 function renderCatNav(){const n=$('catnav');if(!n||WS)return;const k=catKey();n.innerHTML=CN().map(x=>'<button type="button" data-c="'+x[0]+'" aria-current="'+(x[0]===k||(x[0]==='offer'&&false))+'">'+x[1]+'</button>').join('')}
 $('catnav')&&$('catnav').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;if($('pv').open){delete $('pv').dataset.h;$('pv').close()}
  if(c==='visit'){document.getElementById('visit').scrollIntoView({behavior:'smooth'});return}
@@ -2147,6 +2158,11 @@ function renderCatHd(){if(WS)return;const E=!!window.ENG;$('chT').textContent=$(
  $('chD').textContent=n?(E?n+' models from EGP '+num(mn)+'. Try them at our Downtown Cairo shop, or order online with delivery to every governorate.':n+' موديل، تبدأ من '+num(mn)+' ج. جرّبها في فرعنا في وسط البلد، أو اطلبها أونلاين وتوصلك لحد البيت في كل المحافظات.'):'';
  const of=$('chOf');of.hidden=!bogoOn();if(bogoOn())of.innerHTML='<b>FREE</b><span><strong>'+(E?'Buy 2, get the 3rd free →':'اشتري 2 والتالتة هدية ←')+'</strong><small>✓ '+(E?'The cheaper of the two is free':'الأرخص فيهم ببلاش')+'</small></span>';
  $('chQ').placeholder=E?'Search by model or shape: square…':'ابحث برقم الموديل أو الشكل: مربع…';
+ {const TN={o:E?'Eyeglasses':'نضارات نظر',s:E?'Sunglasses':'نضارات شمس',c:E?'Clip-on':'كليب أون'},GN={m:E?'Men':'رجالي',w:E?'Women':'حريمي',k:E?'Kids':'أطفال'};
+  $('chH').textContent=(typ?TN[typ]:(E?'All frames':'كل النضارات'))+(cat?' · '+GN[cat]:'');
+  $('chCr').textContent=(E?'You are in: ':'إنت في: ')+(typ?TN[typ]:(E?'All':'الكل'))+' › '+(cat?GN[cat]:(E?'Everyone':'للكل'))+' · '+list.length+(E?' models':' موديل');
+  $('chLT').textContent=E?'Type':'النوع';$('chLG').textContent=E?'For':'لمين';
+  $('chT2').innerHTML=[['',E?'All':'الكل',''],['o',E?'Eyeglasses':'نظر','👓 '],['s',E?'Sunglasses':'شمس','🕶️ '],['c',E?'Clip-on':'كليب أون','']].map(x=>'<button type="button" data-t="'+x[0]+'" aria-pressed="'+(typ===x[0])+'">'+x[2]+x[1]+'</button>').join('')}
  $('chG').innerHTML=[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>'<button type="button" data-g="'+x[0]+'" aria-pressed="'+(cat===x[0])+'">'+x[1]+'</button>').join('');
  const so=$('chSort'),opts=[['',E?'Sort':'ترتيب'],['new',E?'Newest':'الأحدث'],['lo',E?'Price: low → high':'السعر: من الأقل'],['hi',E?'Price: high → low':'السعر: من الأعلى']];
  if(!so.options.length)so.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');so.value=SORT;renderCatNav()}
@@ -2222,6 +2238,7 @@ addEventListener('scroll',()=>{if(WS)return;const f=$('pvfree');if(f&&document.b
 function catPage(c){document.body.classList.add('catpage');try{if(!(history.state&&history.state.cat))history.pushState({cat:c},'','#c='+c);else history.replaceState({cat:c},'','#c='+c)}catch(e){}requestAnimationFrame(()=>scrollTo(0,0))}
 function catLeave(){document.body.classList.remove('catpage')}
 addEventListener('popstate',e=>{if(WS)return;const st=e.state||{};if(st.cat){if(!document.body.classList.contains('catpage'))document.body.classList.add('catpage')}else if(!st.pv){if(document.body.classList.contains('catpage')){catLeave();fshp=null;shape='';cat='';typ='';shown=STEP;try{renderTabs()}catch(x){}rerender();scrollTo(0,0)}}});
+$('chT2')&&$('chT2').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;typ=b.dataset.t;fshp=null;shape='';shown=STEP;try{renderTabs()}catch(x){}rerender();try{history.replaceState({cat:typ||'all'},'','#c='+(typ||'all'))}catch(x){}});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);if(!WS)return;const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
