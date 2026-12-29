@@ -413,7 +413,7 @@ dialog.pv::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <div class="vtog" id="vtog" role="group" aria-label="شكل العرض"><button type="button" data-v="list" aria-label="قائمة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M12 6h9M12 9h6M12 16h9M12 19h6"/></svg><span>قائمة</span></button><button type="button" data-v="grid" aria-label="مربعات"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>مربعات</span></button></div><div class="grid" id="grid"></div>
   <div class="more"><button class="btn b1" id="moreb" type="button">اعرض موديلات أكتر</button></div>
 </div></section>
-<section class="band faces" id="faces"><div class="wrap"><span class="fkick" id="fkick"></span><h2 id="fh"></h2><p class="fsub" id="fsub"></p></div><div class="ftrack" id="ftrack"></div></section>
+<section class="band faces" id="faces"><div class="wrap"><span class="fkick" id="fkick"></span><h2 id="fh"></h2><p class="fsub" id="fsub"></p></div><div class="ftrack" id="ftrack"></div></section><dialog id="fdlg" class="fdlg"><div class="fdin"></div></dialog>
 <div class="wsload" id="wsload" hidden><div><span class="wsring"></span><b>قسم التجار</b><small>بنجهّز التشكيلة…</small></div></div>
 <div class="ordv" id="ordv" hidden><div class="wrap"><div class="ordh"><b>صور الطلب</b><small id="ordn"></small></div><div class="ordg" id="ordg"></div></div></div>
 <script>if(/^#o=/.test(location.hash))document.body.classList.add('ordmode');if(/^#(gomla|ws)/.test(WSH)){document.body.classList.add('wsmode','wslink');document.getElementById('wsload').hidden=false}</script>
@@ -1197,16 +1197,21 @@ const FRM={'مستطيل':'<rect x="5" y="13" width="48" height="24" rx="5"/><re
  'بيضاوي':'<ellipse cx="31" cy="25" rx="23" ry="16"/><ellipse cx="89" cy="25" rx="23" ry="16"/>'};
 const frmSVG=sh=>'<svg viewBox="0 0 120 50" class="frmi" aria-hidden="true">'+(FRM[sh]||FRM['مستطيل'])+'<path d="M53 22q7-5 14 0" class="brg"/></svg>';
 function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.ENG;
- $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Find your face. These frame shapes suit you.':'اعرف شكل وشك، وشوف الأشكال اللي تليق عليك.';
- tr.innerHTML=FACES.map((f,i)=>{const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);
-   const frs=f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="ffr" data-f="'+f[0]+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('');
-   return '<article class="fcard"><div class="fnum" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="ftop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b></div></div><p>'+(E?f[5]:f[6])+'</p><div class="ffh">'+(E?'Suits you':'يليق عليك')+'</div><div class="ffrs">'+frs+'</div><button type="button" class="fall" data-f="'+f[0]+'">'+(E?'All '+n+' frames':'كل الموديلات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button><div class="fgen"><small>'+(E?'Who are they for?':'النضارة لمين؟')+'</small><div>'+[['m',E?'Men':'رجالي','👨'],['w',E?'Women':'حريمي','👩'],['k',E?'Kids':'أطفال','🧒'],['',E?'All':'الكل','✨']].map(x=>'<button type="button" class="fgb" data-f="'+f[0]+'" data-g="'+x[0]+'"><i>'+x[2]+'</i>'+x[1]+'</button>').join('')+'</div></div></article>'}).join('')}
-$('ftrack')&&$('ftrack').addEventListener('click',e=>{
- const g=e.target.closest('.fgb');if(g){const card=g.closest('.fcard'),f=FACES.find(x=>x[0]===g.dataset.f),one=card.dataset.sh||'';
-   if(one){fshp=null;shape=one}else{fshp={s:f[4],en:f[1],ar:f[2]};shape=''}cat=g.dataset.g;shown=STEP;
-   try{renderTabs()}catch(x){}rerender();card.classList.remove('ask');delete card.dataset.sh;card.querySelectorAll('.ffr').forEach(b=>b.classList.remove('sel'));document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}
- const fr=e.target.closest('.ffr');if(fr){const card=fr.closest('.fcard');card.querySelectorAll('.ffr').forEach(b=>b.classList.toggle('sel',b===fr));card.dataset.sh=fr.dataset.sh;card.classList.add('ask');return}
- const a=e.target.closest('.fall');if(!a)return;const card=a.closest('.fcard');delete card.dataset.sh;card.querySelectorAll('.ffr').forEach(b=>b.classList.remove('sel'));card.classList.add('ask');});
+ $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Tap your face shape.':'اختار شكل وشك.';
+ tr.innerHTML=FACES.map(f=>'<button type="button" class="fc2" data-f="'+f[0]+'"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><b>'+(E?f[1]:f[2])+'</b><span class="fc2f">'+f[4].slice(0,3).map(frmSVG).join('')+'</span><span class="fc2s">'+f[4].map(x=>LN(x)).join(' · ')+'</span></button>').join('')}
+const FD={f:null,sh:'',g:'',t:''};
+function fdCount(){const f=FD.f;return CAT.filter(m=>(FD.sh?m.sh===FD.sh:f[4].includes(m.sh))&&(!FD.g||catOf(m).includes(FD.g))&&(!FD.t||typeOf(m)===FD.t)).length}
+function fdDraw(){const d=$('fdlg'),f=FD.f,E=!!window.ENG;if(!f)return;
+ d.querySelector('.fdin').innerHTML='<button type="button" class="fdx" aria-label="'+(E?'Close':'اقفل')+'">✕</button><div class="fdtop"><svg class="fico" viewBox="0 0 60 80" aria-hidden="true">'+f[3]+'<g class="fgl"><circle cx="21" cy="38" r="6"/><circle cx="39" cy="38" r="6"/><path d="M27 37q3-2 6 0"/></g></svg><div><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b><p>'+(E?f[5]:f[6])+'</p></div></div>'+
+ '<div class="ffh">'+(E?'Suits you':'يليق عليك')+'</div><div class="ffrs"><button type="button" class="ffr all'+(FD.sh?'':' sel')+'" data-sh=""><em>✓</em><b>'+(E?'All':'الكل')+'</b><small>'+(E?'every shape above':'كل الأشكال')+'</small></button>'+
+ f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="ffr'+(FD.sh===sh?' sel':'')+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('')+'</div>'+
+ '<div class="ffh">'+(E?'Optical or sun?':'نظر ولا شمس؟')+'</div><div class="fdg fdt">'+[['',E?'All':'الكل','✨'],['o',E?'Optical':'نظر','👓'],['s',E?'Sun':'شمس','🕶️']].map(x=>'<button type="button" class="fdgb" data-t="'+x[0]+'" aria-pressed="'+(FD.t===x[0])+'">'+x[2]+' '+x[1]+'</button>').join('')+'</div>'+'<div class="ffh">'+(E?'Who are they for?':'النضارة لمين؟')+'</div><div class="fdg">'+[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>'<button type="button" class="fdgb" data-g="'+x[0]+'" aria-pressed="'+(FD.g===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+ (()=>{const n=fdCount();return '<button type="button" class="fdgo"'+(n?'':' disabled')+'>'+(n?(E?'Show '+n+' frames':'اعرض '+n+' موديل'):(E?'No frames yet':'مفيش موديلات لسه'))+'</button>'})()}
+$('ftrack')&&$('ftrack').addEventListener('click',e=>{const c=e.target.closest('.fc2');if(!c)return;FD.f=FACES.find(x=>x[0]===c.dataset.f);FD.sh='';FD.g='';FD.t='';fdDraw();const d=$('fdlg');if(!d.open)d.showModal()});
+$('fdlg')&&$('fdlg').addEventListener('click',e=>{const d=$('fdlg');if(e.target===d||e.target.closest('.fdx')){d.close();return}
+ const r=e.target.closest('.ffr');if(r){FD.sh=r.dataset.sh;fdDraw();return}
+ const g=e.target.closest('.fdgb');if(g){if(g.dataset.t!==undefined)FD.t=g.dataset.t;else FD.g=g.dataset.g;fdDraw();return}
+ if(e.target.closest('.fdgo')){const f=FD.f;if(FD.sh){fshp=null;shape=FD.sh}else{fshp={s:f[4],en:f[1],ar:f[2]};shape=''}cat=FD.g;typ=FD.t;shown=STEP;try{renderTabs()}catch(x){}rerender();d.close();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2305,6 +2310,49 @@ body.wsmode .wsmq:hover .wsmqi,body.wsmode .wsmq:active .wsmqi{animation-play-st
 @keyframes wsmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(min-width:900px){body.wsmode .wsmqi>*{width:210px}}
 @media(prefers-reduced-motion:reduce){body.wsmode .wsmqi{animation:none}body.wsmode .wsmq{overflow-x:auto}}
+
+/* face guide v3: compact cards + sheet */
+body:not(.wsmode) .ftrack{display:grid!important;grid-template-columns:repeat(2,1fr);gap:10px;overflow:visible!important;padding:16px max(5vw,16px) 6px!important}
+@media(min-width:700px){ body:not(.wsmode) .ftrack{grid-template-columns:repeat(3,1fr)} }
+@media(min-width:1100px){ body:not(.wsmode) .ftrack{grid-template-columns:repeat(6,1fr);padding-inline:max(5vw,calc((100vw - 1200px)/2))!important} }
+body:not(.wsmode) .fc2{border:0;background:#fff;border-radius:18px;padding:14px 10px 12px;cursor:pointer;font:inherit;display:grid;justify-items:center;gap:6px;box-shadow:0 12px 24px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);transition:transform .15s,box-shadow .2s}
+body:not(.wsmode) .fc2:active{transform:scale(.97)}
+body:not(.wsmode) .fc2 .fico{width:52px;height:70px;padding:7px;border-radius:12px}
+body:not(.wsmode) .fc2>b{font-size:18px;font-weight:900;color:#0b0b0b}
+body:not(.wsmode) .fc2f{display:flex;gap:4px;justify-content:center}
+body:not(.wsmode) .fc2f .frmi{width:34px;height:15px;stroke-width:4.5}
+body:not(.wsmode) .fc2s{font-size:11px;color:#a67c30;font-weight:700;line-height:1.4;text-align:center}
+.fdlg{border:0;padding:0;margin:auto auto 0;width:min(100%,520px);max-height:92vh;border-radius:24px 24px 0 0;background:#fff;color:#111}
+@media(min-width:700px){.fdlg{margin:auto;border-radius:24px}}
+.fdlg::backdrop{background:rgba(10,10,10,.5);backdrop-filter:blur(3px)}
+.fdlg[open]{animation:fdup .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fdup{from{transform:translateY(40px);opacity:0}}
+.fdin{position:relative;padding:20px 18px 18px;display:grid;gap:12px;overflow:auto;max-height:92vh}
+.fdx{position:absolute;top:12px;inset-inline-end:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f2f2ef;font-size:16px;cursor:pointer}
+.fdtop{display:flex;gap:14px;align-items:center;padding-inline-end:40px}
+.fdtop .fico{width:70px;height:94px;flex:none;background:linear-gradient(180deg,#faf6ec,#f1eadb);border-radius:14px;padding:9px;fill:none;stroke:#a67c30;stroke-width:2.4}
+.fdtop .fgl{stroke:#111;stroke-width:2;fill:none}
+.fdtop small{font-size:11px;letter-spacing:3px;color:#8a8a86;font-weight:700}
+.fdtop b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.fdtop p{margin:4px 0 0;font-size:13.5px;color:#555;line-height:1.6}
+.fdlg .ffh{font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px}
+.fdlg .ffh::after{content:"";flex:1;height:1px;background:#e7e2d6}
+.fdlg .ffrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fdlg .ffr{position:relative;border:1.5px solid #ece7db;background:#fbfaf6;border-radius:14px;padding:12px 6px 8px;cursor:pointer;font:inherit;display:grid;justify-items:center;align-content:center;gap:2px;min-height:96px}
+.fdlg .ffr.sel{border-color:#111;background:#fff;box-shadow:0 10px 20px -14px rgba(0,0,0,.4)}
+.fdlg .ffr:disabled{opacity:.45}
+.fdlg .ffr em{position:absolute;top:6px;inset-inline-start:6px;width:22px;height:22px;border-radius:50%;background:#111;color:#d6b062;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
+.fdlg .ffr.all em{background:#d6b062;color:#111}
+.fdlg .ffr b{font-size:13.5px}
+.fdlg .ffr small{font-size:11.5px;color:#a67c30;font-weight:700}
+.fdlg .frmi{width:92%;height:40px;fill:none;stroke:#111;stroke-width:3.2;stroke-linejoin:round}
+.fdg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fdgb{height:42px;border-radius:999px;border:1.5px solid #e3e3df;background:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:#111}
+.fdgb[aria-pressed=true]{background:#111;color:#d6b062;border-color:#111}
+.fdgo{height:50px;border:0;border-radius:999px;background:#111;color:#d6b062;font:inherit;font-weight:900;font-size:16px;cursor:pointer;margin-top:4px}
+.fdgo:disabled{opacity:.5}
+
+.fdg.fdt{grid-template-columns:repeat(3,1fr)}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
