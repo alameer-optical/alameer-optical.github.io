@@ -1208,7 +1208,9 @@ function facePic(f,i){const sk=SKIN[i%6],hr=HAIR[i%6],fs=f[4][0];
 function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.ENG,P=SITE.facePics||{};
  $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Swipe to find your face shape.':'اسحب يمين وشمال لحد ما تلاقي شكل وشك.';
  tr.innerHTML=FACES.map((f,i)=>{const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);return '<article class="fc4" data-f="'+f[0]+'"><span class="fc4tape"></span><div class="fc4n" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="fc4top"><button type="button" class="fc4p fc3p" data-f="'+f[0]+'">'+(P[f[0]]?'<img src="'+esc(P[f[0]])+'" alt="">':facePic(f,i))+'<span class="fc4tag">'+esc(LN(f[4][0]))+'</span></button><div class="fc4h"><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b></div></div><p>'+(E?f[5]:f[6])+'</p><div class="fc4d"></div><div class="fc4m">'+
-  f[4].slice(0,3).map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="fc4t fc3r" data-f="'+f[0]+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('')+'</div><button type="button" class="fc4all fc3p" data-f="'+f[0]+'">'+(E?'All the frames ('+n+')':'كل النضارات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('');
+  (()=>{const byNew=CAT.slice().sort((x,y)=>(y.at||'').localeCompare(x.at||'')),pk=[],per=f[4].map(sh=>byNew.filter(m=>m.sh===sh));
+   for(let r=0;pk.length<3&&r<6;r++)for(const p of per){if(pk.length<3&&p[r]&&!pk.includes(p[r]))pk.push(p[r])}
+   return pk.map((m,k)=>'<button type="button" class="fc4t fc4mod" data-id="'+esc(m.id)+'"><em>'+(k+1)+'</em><span class="fc4im"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><small>'+priceHTML(priceOf(m))+'</small></button>').join('')})()+'</div><button type="button" class="fc4all fc3p" data-f="'+f[0]+'">'+(E?'All the frames ('+n+')':'كل النضارات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('');
  let dots=$('fdots');if(!dots){dots=document.createElement('div');dots.id='fdots';dots.className='fdots';tr.after(dots)}dots.innerHTML=FACES.map((f,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
  tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,k=Math.round(Math.abs(tr.scrollLeft)/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}}
 const FD={f:null,sh:'',g:'',t:''};
@@ -1219,7 +1221,7 @@ function fdDraw(){const d=$('fdlg'),f=FD.f,E=!!window.ENG;if(!f)return;
  f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="ffr'+(FD.sh===sh?' sel':'')+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('')+'</div>'+
  '<div class="ffh">'+(E?'Optical or sun?':'نظر ولا شمس؟')+'</div><div class="fdg fdt">'+[['',E?'All':'الكل','✨'],['o',E?'Optical':'نظر','👓'],['s',E?'Sun':'شمس','🕶️']].map(x=>'<button type="button" class="fdgb" data-t="'+x[0]+'" aria-pressed="'+(FD.t===x[0])+'">'+x[2]+' '+x[1]+'</button>').join('')+'</div>'+'<div class="ffh">'+(E?'Who are they for?':'النضارة لمين؟')+'</div><div class="fdg">'+[['',E?'All':'الكل'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال']].map(x=>'<button type="button" class="fdgb" data-g="'+x[0]+'" aria-pressed="'+(FD.g===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
  (()=>{const n=fdCount();return '<button type="button" class="fdgo"'+(n?'':' disabled')+'>'+(n?(E?'Show '+n+' frames':'اعرض '+n+' موديل'):(E?'No frames yet':'مفيش موديلات لسه'))+'</button>'})()}
-$('ftrack')&&$('ftrack').addEventListener('click',e=>{const c=e.target.closest('.fc3p,.fc3r');if(!c)return;FD.f=FACES.find(x=>x[0]===c.dataset.f);FD.sh=c.dataset.sh||'';FD.g='';FD.t='';fdDraw();const d=$('fdlg');if(!d.open)d.showModal()});
+$('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;FD.f=FACES.find(x=>x[0]===c.dataset.f);FD.sh=c.dataset.sh||'';FD.g='';FD.t='';fdDraw();const d=$('fdlg');if(!d.open)d.showModal()});
 $('fdlg')&&$('fdlg').addEventListener('click',e=>{const d=$('fdlg');if(e.target===d||e.target.closest('.fdx')){d.close();return}
  const r=e.target.closest('.ffr');if(r){FD.sh=r.dataset.sh;fdDraw();return}
  const g=e.target.closest('.fdgb');if(g){if(g.dataset.t!==undefined)FD.t=g.dataset.t;else FD.g=g.dataset.g;fdDraw();return}
@@ -2423,6 +2425,17 @@ body:not(.wsmode) .fc4all span{font-weight:400}
 html[lang=ar] body:not(.wsmode) .fc4t small,html[lang=ar] body:not(.wsmode) .fc4tag,html[lang=ar] body:not(.wsmode) .fc4h small{font-family:inherit;letter-spacing:0}
 body:not(.wsmode) .fc4t{padding-top:30px!important}
 body:not(.wsmode) .fc4t em{top:6px!important;inset-inline-start:6px!important;inset-inline-end:auto!important}
+
+body:not(.wsmode) .fc4{box-shadow:9px 9px 0 #c9a052!important}
+body:not(.wsmode) .fc4t{box-shadow:5px 5px 0 #c9a052!important;padding:8px 6px 10px!important;justify-items:stretch!important}
+body:not(.wsmode) .fc4im{display:block;aspect-ratio:4/3;background:#f2f2ef;margin:-2px -2px 4px;overflow:hidden}
+body:not(.wsmode) .fc4im img{width:100%;height:100%;object-fit:cover;display:block}
+body:not(.wsmode) .fc4mod b{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.wsmode) .fc4mod small,body:not(.wsmode) .fc4mod small *{font-family:inherit!important;font-size:13px!important;font-weight:800!important;letter-spacing:0!important;margin:0!important;color:#111}
+body:not(.wsmode) .fc4mod em{z-index:2;top:4px!important}
+
+body:not(.wsmode) .fc4mod em{position:absolute;top:6px!important;inset-inline-start:6px!important;width:22px;height:22px;border-radius:50%;background:#111;color:#d6b062;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
+body:not(.wsmode) .fc4p .fpic{position:absolute;inset:0}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
