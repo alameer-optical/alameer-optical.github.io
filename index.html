@@ -1232,10 +1232,10 @@ function pvPage(m,k){if(WS)return;const E=!!window.ENG,p=priceOf(m),im=m.im[k];
  const nc=m.im.filter(x=>x[1]!=='صورة إضافية').length;$('pvsl').innerHTML='<b>'+nc+' '+(E?(nc>1?'COLOURS':'COLOUR'):(nc>1?'ألوان':'لون'))+'</b>'+(m.im.length>1?'<span>· '+(E?'SWIPE →':'اسحب ←')+'</span>':'');
  pvNav(m,k);$('pvbi').src=BASE+m.d+'/'+im[0]+'_t.webp';$('pvbn').textContent=m.id;$('pvbp').innerHTML=priceHTML(p);pvBar()}
 function pvBar(){if(WS||!PV)return;const E=!!window.ENG,T=cartTotals(),inC=CART.some(x=>x.id===PV.id&&x.k===PV.k&&!x.lz);
- $('pvbs').textContent=T.N?(E?'With your bag':'في سلتك'):(E?'Price':'السعر');
+ $('pvbs').textContent=T.N?(E?'With your cart':'في سلتك'):(E?'Price':'السعر');
  $('pvbp').innerHTML=T.N?'EGP '+num(T.pay)+(T.saved>0?' <s>'+num(T.B)+'</s>':''):priceHTML(priceOf(CAT.find(x=>x.id===PV.id)));
  if(E)$('pvbp').innerHTML=$('pvbp').innerHTML;else if(T.N)$('pvbp').innerHTML=num(T.pay)+' ج'+(T.saved>0?' <s>'+num(T.B)+'</s>':'');
- const b=$('pvbgo');b.textContent=inC?(E?'✓ In bag':'✓ في السلة'):(E?'Add to bag':'أضف للسلة');b.classList.toggle('ok',inC);
+ const b=$('pvbgo');b.textContent=inC?(E?'✓ In cart':'✓ في السلة'):(E?'Add to cart':'أضف للسلة');b.classList.toggle('ok',inC);
  $('pvbnow').textContent=E?'Order now':'اطلب دلوقتي';
  const fr=$('pvfree');if(bogoOn()&&T.N%2===1){fr.hidden=false;fr.innerHTML='<b>FREE</b>'+(E?'Add one more frame, get one free →':'ضيف نضارة كمان، والتانية ببلاش ←')}else fr.hidden=true}
 $('pvbgo').onclick=()=>{$('pvadd').click();setTimeout(pvBar,50)};
@@ -1310,7 +1310,7 @@ function pvOpt(){const box=$('pvopt');if(!box||WS||!PV)return;const E=!!window.E
   else h+='<button type="button" class="pvlzgo" id="pvlzopen">'+(E?'Order with lenses →':'اطلبها بالعدسات ←')+'</button>';
   h+='</div>'}
  h+='<div class="pvfo"><h4>'+(E?'Or buy frame only':'أو اشتري الفريم بس')+' <small>('+(E?'no lenses':'من غير عدسات')+')</small></h4><b class="pvfop">'+num(p.now)+CUR+'</b>'+
-  '<button type="button" class="pvfoa" id="pvfoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 13H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>'+(E?'Add to bag':'أضف للسلة')+'</b><small>'+(bogoOn()?(E?'Pick your free 2nd frame':'واختار التانية ببلاش'):(E?'Keep shopping':'وكمّل تسوّق'))+'</small></span>'+(bogoOn()?'<em>'+(E?'2nd frame FREE':'التانية ببلاش')+'</em>':'')+'</button>'+
+  '<button type="button" class="pvfoa" id="pvfoa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l-1 13H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>'+(E?'Add to cart':'أضف للسلة')+'</b><small>'+(bogoOn()?(E?'Pick your free 2nd frame':'واختار التانية ببلاش'):(E?'Keep shopping':'وكمّل تسوّق'))+'</small></span>'+(bogoOn()?'<em>'+(E?'2nd frame FREE':'التانية ببلاش')+'</em>':'')+'</button>'+
   '<button type="button" class="pvfon" id="pvfon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>'+(E?'Order frame now':'اطلب الفريم دلوقتي')+'</b><small>'+(E?'Fast checkout · 1 frame':'طلب سريع · نضارة واحدة')+'</small></span><i>'+(E?'→':'←')+'</i></button></div>';
  box.innerHTML=h}
 $('pvopt')&&$('pvopt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!PV)return;const LZG=((SITE.lenses||{}).groups||[]).filter(g=>g.items&&g.items.length);
