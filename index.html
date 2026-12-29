@@ -1651,6 +1651,9 @@ body:not(.wsmode).catpage #shop{padding-top:14px}
 body:not(.wsmode) .csoon{grid-column:1/-1;display:grid;gap:10px;justify-items:center;text-align:center;padding:60px 20px;border:2.5px dashed #a88a55;background:#fff}
 body:not(.wsmode) .csoon b{font-size:clamp(30px,9vw,52px);font-weight:900;letter-spacing:4px;color:#111}
 body:not(.wsmode) .csoon span{font-size:15px;color:#666;font-weight:700}
+
+body:not(.wsmode) #test.inl{position:relative;inset:auto;z-index:auto;padding-top:40px;scroll-margin-top:140px;animation:tin .35s ease-out}
+body:not(.wsmode) #test.inl .tclose{position:absolute;top:14px;inset-inline-end:14px}
 </style>
 </head>
 <body>
@@ -2724,8 +2727,8 @@ function endD(c){
   box.querySelector('#hm2').onclick=home;
 }
 {const ef=document.querySelector('.efab'),ts=document.getElementById('test');
-const op=()=>{ts.hidden=false;ts.classList.add('open');document.body.classList.add('tlock');ef.classList.add('away');ts.scrollTop=0;document.getElementById('tclose').focus()};
-const cl=()=>{ts.classList.remove('open');ts.hidden=true;document.body.classList.remove('tlock');ef.classList.remove('away');if(location.hash==='#test')history.replaceState(null,'',location.pathname+location.search)};
+const op=()=>{ts.hidden=false;if(!document.body.classList.contains('wsmode')){ts.classList.add('inl');ts.removeAttribute('aria-modal');ts.setAttribute('role','region');requestAnimationFrame(()=>ts.scrollIntoView({behavior:'smooth',block:'start'}));return}ts.classList.add('open');document.body.classList.add('tlock');ef.classList.add('away');ts.scrollTop=0;document.getElementById('tclose').focus()};
+const cl=()=>{ts.classList.remove('open','inl');ts.hidden=true;document.body.classList.remove('tlock');ef.classList.remove('away');if(location.hash==='#test')history.replaceState(null,'',location.pathname+location.search)};
 ef.addEventListener('click',e=>{e.preventDefault();op()});
 document.getElementById('tclose').addEventListener('click',cl);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ts.classList.contains('open'))cl()});
