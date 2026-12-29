@@ -2027,7 +2027,7 @@ function open(id,k){trk('view_model',{model:id});
   const th=$('pvth');
   if(th.dataset.id!==m.id+(WS?'w':'r')){th.dataset.id=m.id+(WS?'w':'r');th.innerHTML=m.im.map((x,j)=>'<button type="button" data-k="'+j+'"><img src="'+BASE+esc(m.d)+'/'+esc(x[0])+'_t.webp" alt="" decoding="async">'+esc(LN(x[1]))+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b){open(id,+b.dataset.k);auto()}}}
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
-  const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  const cur=th.children[k];if(cur){const cr=cur.getBoundingClientRect(),tr=th.getBoundingClientRect();th.scrollBy({left:(cr.left+cr.width/2)-(tr.left+tr.width/2),behavior:'smooth'})}
   const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
   PV={id,k,n:m.im.length};try{pvPage(m,k)}catch(e){}try{pvOpt()}catch(e){}PVQ=1;$('pvqn').textContent=1;pvIn();
   $('pvwa').innerHTML='<svg><use href="#wa"/></svg>'+(WS&&!SITE.wsShow?'اسأل على السعر واتساب':'اسأل عليها واتساب');
@@ -2056,7 +2056,7 @@ function rotStart(n){const rin=$('rin'),tr=rin.parentElement;clearInterval(ROT.t
  let hold=false;tr.onpointerenter=()=>hold=true;tr.onpointerleave=()=>hold=false;
  ROT.t=setInterval(()=>{if(hold||document.hidden)return;ROT.i++;placeX(true);
    if(ROT.i>=2*n){setTimeout(()=>{ROT.i-=n;placeX(false)},950)}},2600)}
-addEventListener('resize',()=>{if(ROT.n)rotStart(ROT.n)});
+{let RW=innerWidth;addEventListener('resize',()=>{if(innerWidth===RW)return;RW=innerWidth;if(ROT.n)rotStart(ROT.n)})}
 function renderRot(){const sec=$('rot');if(!sec||WS)return;
   const TOPS=(SITE.top||[]).map(String),tops=TOPS.map(id=>CAT.find(m=>String(m.id)===id)).filter(Boolean);
   const nw=CAT.slice().filter(m=>m.at).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,14);
@@ -2104,7 +2104,7 @@ function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.E
   (()=>{const byNew=CAT.slice().sort((x,y)=>(y.at||'').localeCompare(x.at||'')),pk=[],per=f[4].map(sh=>byNew.filter(m=>m.sh===sh));
    for(let r=0;pk.length<3&&r<6;r++)for(const p of per){if(pk.length<3&&p[r]&&!pk.includes(p[r]))pk.push(p[r])}
    return pk.map((m,k)=>'<button type="button" class="fc4t fc4mod" data-id="'+esc(m.id)+'"><em>'+(k+1)+'</em><span class="fc4im"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></span><b>'+esc(m.id)+'</b><small>'+priceHTML(priceOf(m))+'</small></button>').join('')})()+'</div><button type="button" class="fc4all fc3p" data-f="'+f[0]+'">'+(E?'All the frames ('+n+')':'كل النضارات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('');
- const fit=()=>tr.querySelectorAll('.fc4h b').forEach(b=>{let f=48;b.style.fontSize=f+'px';while(b.scrollWidth>b.parentElement.clientWidth+1&&f>16){f--;b.style.fontSize=f+'px'}});requestAnimationFrame(fit);if(!tr.dataset.fit){tr.dataset.fit=1;addEventListener('resize',()=>requestAnimationFrame(fit));document.fonts&&document.fonts.ready.then(fit)}
+ const fit=()=>tr.querySelectorAll('.fc4h b').forEach(b=>{let f=48;b.style.fontSize=f+'px';while(b.scrollWidth>b.parentElement.clientWidth+1&&f>16){f--;b.style.fontSize=f+'px'}});requestAnimationFrame(fit);if(!tr.dataset.fit){tr.dataset.fit=1;{let FW=innerWidth;addEventListener('resize',()=>{if(innerWidth===FW)return;FW=innerWidth;requestAnimationFrame(fit)})}document.fonts&&document.fonts.ready.then(fit)}
  let dots=$('fdots');if(!dots){dots=document.createElement('div');dots.id='fdots';dots.className='fdots';tr.after(dots)}dots.innerHTML=FACES.map((f,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
  tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,k=Math.round(Math.abs(tr.scrollLeft)/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}}
 $('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;const f=FACES.find(x=>x[0]===c.dataset.f);fshp={id:f[0],s:f[4],en:f[1],ar:f[2]};shape=c.dataset.sh||'';shown=STEP;rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
@@ -2211,7 +2211,7 @@ $('cpcard')&&($('cpcard').onclick=()=>{const f=$('cform');if(!f.reportValidity()
 addEventListener('scroll',()=>{if(WS)return;const f=$('pvfree');if(f&&document.body.classList.contains('pvpage'))f.classList.toggle('gone',scrollY>200)},{passive:true});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
-function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
+function auto(){clearInterval(PVT);if(!WS)return;const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
 $('pvn').onclick=()=>{go(1);auto()};$('pvpv').onclick=()=>{go(-1);auto()};
 {let sx=null;const bg=$('pvbig');bg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});bg.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?1:-1);auto()}})}
 
