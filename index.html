@@ -1645,6 +1645,12 @@ body:not(.wsmode) .cdel label:has(input:checked)::after{top:8px!important;inset-
 body:not(.wsmode) .cdel label{padding-inline-end:28px!important}
 
 body:not(.wsmode) .pc .nw,body:not(.wsmode) .pc .off,body:not(.wsmode) .pc .bsl{display:none!important}
+
+body:not(.wsmode).catpage #home,body:not(.wsmode).catpage .trust,body:not(.wsmode).catpage #rot,body:not(.wsmode).catpage #faces,body:not(.wsmode).catpage #pvbgl,body:not(.wsmode).catpage .gdiv,body:not(.wsmode).catpage #order,body:not(.wsmode).catpage #about,body:not(.wsmode).catpage #best{display:none!important}
+body:not(.wsmode).catpage #shop{padding-top:14px}
+body:not(.wsmode) .csoon{grid-column:1/-1;display:grid;gap:10px;justify-items:center;text-align:center;padding:60px 20px;border:2.5px dashed #a88a55;background:#fff}
+body:not(.wsmode) .csoon b{font-size:clamp(30px,9vw,52px);font-weight:900;letter-spacing:4px;color:#111}
+body:not(.wsmode) .csoon span{font-size:15px;color:#666;font-weight:700}
 </style>
 </head>
 <body>
@@ -1966,7 +1972,7 @@ function card(m,i){
    (bsl?'<span class="bsl">الأكثر مبيعاً</span>':(isNew(m)?'<span class="nw">'+(window.ENG?'New':'جديد')+'</span>':''))+'<span class="ph"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"></span><span class="bd"><b>موديل '+esc(m.id)+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.map(LN).join(', '))+'</span><span class="cths">'+th+'</span><span class="prc">'+priceHTML(p)+'</span></span></button><button type="button" class="pcadd" data-add="'+esc(m.id)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span>أضف للطلب</span></button></div>';
 }
 function render(){
-  $('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p class="muted">مفيش نظارات بالبحث ده.</p>';
+  $('grid').innerHTML=list.slice(0,shown).map(card).join('')||(!WS&&!q?'<div class="csoon"><b>COMING SOON</b><span>'+(window.ENG?'New frames are on the way. Stay tuned!':'موديلات جديدة جاية قريب، تابعنا!')+'</span></div>':'<p class="muted">مفيش نظارات بالبحث ده.</p>');
   $('cnt').textContent=list.length+' موديل';
   $('moreb').parentElement.style.display=list.length>shown?'':'none';
   $('shtitle').textContent=fshp?(window.ENG?({m:'Men’s frames',w:'Women’s frames',k:'Kids’ frames'}[cat]||'Frames')+' for '+fshp.en+' faces':(({m:'نضارات رجالي',w:'نضارات حريمي',k:'نضارات أطفال'}[cat])||'نضارات')+' للوش ال'+fshp.ar):(shape&&!q)?((window.ENG?({m:'Men’s ',w:'Women’s ',k:'Kids’ '}[cat]||''):'')+LN(shape)+(window.ENG?' frames':' · '+(({m:'رجالي',w:'حريمي',k:'أطفال'}[cat])||'كل النظارات'))):q?'نتايج البحث: '+q:((cat?LN(CATS.find(c=>c[0]===cat)[1]):LN('كل النظارات'))+(typ?' · '+LN((TYPES.find(t=>t[0]===typ)||[0,'كليب أون'])[1]):''));
@@ -2129,10 +2135,10 @@ let SORT='';
 const CN=()=>{const E=!!window.ENG;return [['all',E?'All frames':'كل النضارات'],['offer',E?'Offer':'العرض'],['m',E?'Men':'رجالي'],['w',E?'Women':'حريمي'],['k',E?'Kids':'أطفال'],['o',E?'Eyeglasses':'نظر'],['s',E?'Sunglasses':'شمس'],['c',E?'Clip-on':'كليب أون'],['visit',E?'Branch':'الفرع']].filter(x=>x[0]!=='offer'||bogoOn())};
 function catKey(){return fshp?'':q?'':typ&&!cat?typ:cat&&!typ?cat:!cat&&!typ?'all':''}
 function renderCatNav(){const n=$('catnav');if(!n||WS)return;const k=catKey();n.innerHTML=CN().map(x=>'<button type="button" data-c="'+x[0]+'" aria-current="'+(x[0]===k||(x[0]==='offer'&&false))+'">'+x[1]+'</button>').join('')}
-$('catnav')&&$('catnav').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;
+$('catnav')&&$('catnav').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;if($('pv').open){delete $('pv').dataset.h;$('pv').close()}
  if(c==='visit'){document.getElementById('visit').scrollIntoView({behavior:'smooth'});return}
  fshp=null;shape='';q='';if($('chQ'))$('chQ').value='';cat='';typ='';if(c==='m'||c==='w'||c==='k')cat=c;if(c==='o'||c==='s'||c==='c')typ=c;shown=STEP;try{renderTabs()}catch(x){}rerender();
- document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
+ catPage(c)});
 function renderCatHd(){if(WS)return;const E=!!window.ENG;$('chT').textContent=$('shtitle').textContent;
  const n=list.length,mn=list.length?Math.min(...list.map(m=>priceOf(m).now)):0;
  $('chD').textContent=n?(E?n+' models from EGP '+num(mn)+'. Try them at our Downtown Cairo shop, or order online with delivery to every governorate.':n+' موديل، تبدأ من '+num(mn)+' ج. جرّبها في فرعنا في وسط البلد، أو اطلبها أونلاين وتوصلك لحد البيت في كل المحافظات.'):'';
@@ -2209,6 +2215,10 @@ function cardSetup(){const P=SITE.pay||{},on=!WS&&!!P.card,E=!!window.ENG;$('cpc
  $('cpcard').querySelector('b').textContent=E?'Pay by card now':'ادفع بالكارت دلوقتي';$('cpcard').querySelector('small').textContent=E?'Visa · Mastercard · Meeza':'فيزا · ماستركارد · ميزة';$('cpor').textContent=E?'or':'أو'}
 $('cpcard')&&($('cpcard').onclick=()=>{const f=$('cform');if(!f.reportValidity())return;const P=SITE.pay||{};if(!P.card)return;PAYM='card';window.open(P.card,'_blank','noopener');f.requestSubmit()});
 addEventListener('scroll',()=>{if(WS)return;const f=$('pvfree');if(f&&document.body.classList.contains('pvpage'))f.classList.toggle('gone',scrollY>200)},{passive:true});
+
+function catPage(c){document.body.classList.add('catpage');try{if(!(history.state&&history.state.cat))history.pushState({cat:c},'','#c='+c);else history.replaceState({cat:c},'','#c='+c)}catch(e){}requestAnimationFrame(()=>scrollTo(0,0))}
+function catLeave(){document.body.classList.remove('catpage')}
+addEventListener('popstate',e=>{if(WS)return;const st=e.state||{};if(st.cat){if(!document.body.classList.contains('catpage'))document.body.classList.add('catpage')}else if(!st.pv){if(document.body.classList.contains('catpage')){catLeave();fshp=null;shape='';cat='';typ='';shown=STEP;try{renderTabs()}catch(x){}rerender();scrollTo(0,0)}}});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);if(!WS)return;const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2521,6 +2531,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   
   renderTabs();renderShapes();rerender();
   if(window.__lenses)window.__lenses(s.lenses);
+  if(/^#c=/.test(location.hash)&&!WS){const c=location.hash.slice(3);history.replaceState(null,'',location.pathname);const go=n=>{const b=document.querySelector('#catnav [data-c="'+c+'"]');if(b&&CAT.length)b.click();else if(n<40)setTimeout(()=>go(n+1),150)};go(0)}
   if(/^#p=/.test(location.hash)&&!WS){const v=decodeURIComponent(location.hash.slice(3)),mm=v.match(/^(.*?)(?:\.(\d+))?$/);if(CAT.some(x=>x.id===mm[1])){history.replaceState(null,'',location.pathname);setTimeout(()=>open(mm[1],+(mm[2]||0)),50)}}
   if(/^#o=/.test(location.hash)){showOrder(decodeURIComponent(location.hash.slice(3)))}
   else if(/^#(gomla|ws)/.test(WSH)){setWS(SITE.wsp||{price:250,per:{}});document.getElementById('wsload').hidden=true;trk('open_wholesale',{link:WSH.slice(1)});if(/new|today/i.test(WSH)){WSP={n:/today/i.test(WSH)?2:1};try{history.replaceState({ws:{}},'');history.pushState({ws:WSP},'')}catch(e){}wsDraw()}}
