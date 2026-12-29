@@ -683,13 +683,14 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 <dialog id="wlb" aria-label="صورة النضارة"><div id="wlbw"><div id="wlbt" dir="rtl"></div></div><button type="button" class="wlbx" aria-label="اقفل">✕</button><a class="wlbdl" id="wlbdl" href="#" download aria-label="حمّل الصورة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a><button type="button" class="wlbz" aria-label="كبّر الصورة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" class="zp"/></svg></button><span id="wlbzt" aria-hidden="true">اضغط مرتين أو افتح بصوابعك عشان تقرّب</span><button type="button" class="wlba r" data-ls="-1" aria-label="اللي قبلها">‹</button><button type="button" class="wlba l" data-ls="1" aria-label="اللي بعدها">›</button><span id="wlbn" dir="ltr"></span><div id="wlbh" aria-hidden="true"><i>‹</i><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0v1m0-.5a1.5 1.5 0 0 1 3 0V13a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.2-2.3L4.5 13.5a1.5 1.5 0 0 1 2.4-1.8L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>اسحب عشان تقلّب</b><i>›</i></div><div id="wlbd" dir="rtl"></div><div id="wlbq"><span id="wlbc"></span><span class="gq" id="wlbg"></span></div></dialog>
 <dialog class="pv" id="pv" aria-label="تفاصيل الموديل">
   <button class="x" id="pvx" type="button" aria-label="إغلاق">×</button>
+  <div class="pvtop" id="pvtop"><small id="pvbr"></small><h2 id="pvh"></h2><div class="pvhp" id="pvhp"></div></div>
   <div class="in">
     <div class="lft">
       <div class="big" id="pvbig"><img id="pvimg" alt="">
         <button class="nav nx" type="button" id="pvn" aria-label="الصورة اللي بعدها">‹</button><button class="nav pr" type="button" id="pvpv" aria-label="الصورة اللي قبلها">›</button>
         <span class="ctr" id="pvctr"></span>
       </div>
-      <div class="cols"><span class="muted">الألوان: <b class="cl" id="pvc"></b></span><div class="sw" id="pvth" role="group" aria-label="اختار اللون"></div></div>
+      <div class="pvsl" id="pvsl"></div><div class="cols"><span class="muted">الألوان: <b class="cl" id="pvc"></b></span><div class="sw" id="pvth" role="group" aria-label="اختار اللون"></div></div>
     </div>
     <div class="side2">
       <details class="mti" id="pvmi" hidden><summary><span class="mtn"></span><span class="mtl">ليه هتحبها؟</span></summary><div class="mtb"></div></details>
@@ -698,9 +699,11 @@ dialog.lz::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
       <div class="pvq" id="pvq" aria-label="العدد"><span>العدد</span><button type="button" data-q="-1" aria-label="أقل">−</button><b id="pvqn">1</b><button type="button" data-q="1" aria-label="أكتر">+</button></div><div class="pvb"><button class="btn b-buy" type="button" id="pvbuy">اشتريها دلوقتي</button><button class="btn b-ghost2" type="button" id="pvadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span class="pvat">ضيفها للسلة</span></button><p class="pvin" id="pvin" hidden></p><a class="btn pvwa" id="pvwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اسأل عليها واتساب</a></div>
       <div class="spec"><b id="pvmt">الخامة: Acetate</b><ul><li>خامة من ألياف طبيعية، خفيفة ومريحة على الوش طول اليوم</li><li>متينة وبتستحمل الاستعمال اليومي</li><li>اللون جوه الخامة نفسها، فمش بيتقشر ولا يبهت</li><li>مش بتعمل حساسية للبشرة</li><li>بتتظبط بالحرارة على مقاس وشك في المحل</li></ul></div>
       
+      <ul class="pvtr" id="pvtr"><li><i>✓</i><span>توصيل لكل مصر</span></li><li><i>⇄</i><span>استبدال خلال 14 يوم</span></li><li><i>🛡</i><span>ضمان 6 شهور على الفريم</span></li><li><i>🔧</i><span>ضبط الفريم على وشك ببلاش</span></li></ul>
       <p class="muted" style="font-size:13px;margin:0">الصور للتوضيح، والألوان ممكن تختلف شوية حسب الشاشة.</p>
     </div>
   </div>
+<div class="pvbar" id="pvbar"><span class="pvbt"><img id="pvbi" alt=""><b id="pvbn"></b></span><span class="pvbx"><small id="pvbs"></small><b id="pvbp"></b></span><button type="button" class="pvbgo" id="pvbgo"></button></div>
 </dialog>
 <style>
 .test{background:var(--navy);color:#fff;position:relative;overflow:hidden}
@@ -1139,7 +1142,7 @@ function open(id,k){trk('view_model',{model:id});
   th.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
   const cur=th.children[k];if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
   const many=m.im.length>1;$('pvn').hidden=$('pvpv').hidden=$('pvctr').hidden=!many;$('pvctr').textContent=(k+1)+' / '+m.im.length;
-  PV={id,k,n:m.im.length};PVQ=1;$('pvqn').textContent=1;pvIn();
+  PV={id,k,n:m.im.length};try{pvPage(m,k)}catch(e){}PVQ=1;$('pvqn').textContent=1;pvIn();
   $('pvwa').innerHTML='<svg><use href="#wa"/></svg>'+(WS&&!SITE.wsShow?'اسأل على السعر واتساب':'اسأل عليها واتساب');
   $('pvwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent((WS&&!SITE.wsShow?'(جملة) عاوز أسأل على سعر موديل '+m.id+' لون '+im[1]:'عاوز نظارة موديل '+m.id+' لون '+im[1]+' ('+num(p.now)+' ج)')+'\n📷 '+imgURL(m,im));
   const d=$('pv');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
@@ -1218,6 +1221,17 @@ function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.E
  let dots=$('fdots');if(!dots){dots=document.createElement('div');dots.id='fdots';dots.className='fdots';tr.after(dots)}dots.innerHTML=FACES.map((f,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
  tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,k=Math.round(Math.abs(tr.scrollLeft)/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}}
 $('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;const f=FACES.find(x=>x[0]===c.dataset.f);fshp={id:f[0],s:f[4],en:f[1],ar:f[2]};shape=c.dataset.sh||'';shown=STEP;rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
+
+function pvPage(m,k){if(WS)return;const E=!!window.ENG,p=priceOf(m),im=m.im[k];
+ $('pvbr').textContent=(E?'FRAME · ':'نضارة · ')+LN(m.sh);$('pvh').textContent=m.id;$('pvhp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>';
+ const nc=m.im.filter(x=>x[1]!=='صورة إضافية').length;$('pvsl').innerHTML='<b>'+nc+' '+(E?(nc>1?'COLOURS':'COLOUR'):(nc>1?'ألوان':'لون'))+'</b>'+(m.im.length>1?'<span>· '+(E?'SWIPE →':'اسحب ←')+'</span>':'');
+ if(!$('pv').dataset.h){$('pv').dataset.h=1;try{history.pushState({pv:1},'')}catch(e){}}$('pvbi').src=BASE+m.d+'/'+im[0]+'_t.webp';$('pvbn').textContent=m.id;$('pvbp').innerHTML=priceHTML(p);pvBar()}
+function pvBar(){if(WS||!PV)return;const E=!!window.ENG,n=CART.filter(x=>x.id===PV.id&&x.k===PV.k).reduce((a,x)=>a+x.q,0),tot=CART.reduce((a,x)=>a+x.q,0);
+ $('pvbs').textContent=n?(E?'✓ '+n+' in your bag':'✓ '+n+' في السلة'):(E?LN(CAT.find(x=>x.id===PV.id).im[PV.k][1]):LN(CAT.find(x=>x.id===PV.id).im[PV.k][1]));
+ const b=$('pvbgo');b.dataset.go=n?'cart':'add';b.textContent=n?(E?'View bag ('+tot+') →':'كمّل الطلب ('+tot+') ←'):(E?'Add to bag':'أضف للسلة');$('pvbar').classList.toggle('in',!!n)}
+$('pvbgo').onclick=()=>{if($('pvbgo').dataset.go==='cart'){$('pv').close();openCart()}else{$('pvadd').click();setTimeout(pvBar,50)}};
+$('pv').addEventListener('close',()=>{if(WS||!$('pv').dataset.h)return;delete $('pv').dataset.h;if(history.state&&history.state.pv)history.back()});
+addEventListener('popstate',()=>{if(WS)return;const d=$('pv');if(d.dataset.h){delete d.dataset.h;if(d.open)d.close()}});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -1508,7 +1522,7 @@ function payStep(t,A,P,methods){
 }
 $('cpm').addEventListener('click',e=>{const b=e.target.closest('.cpcopy');if(!b)return;const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('اتنسخ ✓')).catch(()=>{prompt('انسخ:',v)})});
 try{const sn=JSON.parse(sessionStorage.getItem('amr_sent_seen')||'0'),st=JSON.parse(localStorage.getItem('amr_sent')||'null');if(st&&st.t!==sn&&Date.now()-st.t<36e5*24){sessionStorage.setItem('amr_sent_seen',JSON.stringify(st.t));setTimeout(()=>toast('✓ طلبك اتبعت، والسلة اتفضّت'),1200)}}catch(e){}
-function pvIn(){if(!PV)return;const m=CAT.find(x=>x.id===PV.id);if(!m)return;const here=CART.filter(x=>x.id===PV.id),n=here.reduce((a,x)=>a+x.q,0),tot=CART.reduce((a,x)=>a+x.q,0);
+function pvIn(){try{pvBar()}catch(e){}if(!PV)return;const m=CAT.find(x=>x.id===PV.id);if(!m)return;const here=CART.filter(x=>x.id===PV.id),n=here.reduce((a,x)=>a+x.q,0),tot=CART.reduce((a,x)=>a+x.q,0);
   const p=$('pvin');if(!n){p.hidden=true;return}p.hidden=false;p.innerHTML='🛒 في السلة من الموديل ده: <b>'+n+'</b> '+(here.length>1?'('+here.length+' ألوان) ':'')+'· إجمالي السلة: <b>'+tot+'</b>'}
 $('cclear').onclick=()=>{try{localStorage.removeItem('amr_sent')}catch(e){}CART=[];saveCart();drawCart();$('cart').close()};
 badge();
@@ -2361,6 +2375,59 @@ body:not(.wsmode) .fc4p .fpic{position:absolute;inset:0}
 
 
 body:not(.wsmode) .fc4h b{word-break:normal!important;overflow-wrap:normal;white-space:nowrap}
+
+/* retail product page (COC-like) */
+.pvtop,.pvsl,.pvtr,.pvbar{display:none}
+body:not(.wsmode) .pv{width:100vw!important;max-width:none!important;height:100dvh;max-height:none!important;margin:0!important;border-radius:0!important;background:#fff!important;padding:0!important;overflow:auto!important;box-shadow:none!important}
+body:not(.wsmode) .pv::backdrop{background:#fff}
+body:not(.wsmode) .pv[open]{animation:pvpage .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes pvpage{from{transform:translateY(24px);opacity:0}}
+body:not(.wsmode) .pv .x{position:sticky!important;top:10px;margin:10px 12px -54px auto;inset:auto!important;z-index:6;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#111!important;color:#d6b062!important;font-size:26px;border:0}
+body:not(.wsmode) .pvtop{display:block;padding:16px 18px 6px;max-width:1100px;margin:0 auto}
+body:not(.wsmode) .pvtop small{font:700 12px/1 'Courier New',monospace;letter-spacing:3px;color:#a67c30}
+body:not(.wsmode) .pvtop h2{margin:8px 0 2px;font-size:clamp(34px,9vw,60px);line-height:1;font-weight:900;color:#111;text-transform:uppercase;letter-spacing:-1px;padding-inline-end:56px}
+body:not(.wsmode) .pvhp .prc,body:not(.wsmode) .pvhp .prc *{font-size:clamp(28px,7vw,40px)!important;font-weight:900!important;color:#111}
+body:not(.wsmode) .pv .in{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;padding:6px 16px 120px!important;max-width:1100px;margin:0 auto}
+@media(min-width:900px){ body:not(.wsmode) .pv .in{grid-template-columns:1.2fr 1fr!important;gap:34px!important} }
+body:not(.wsmode) #pvt,body:not(.wsmode) #pvp,body:not(.wsmode) .pv .pvb,body:not(.wsmode) .pv #pvq,body:not(.wsmode) .pv .cols .muted{display:none!important}
+body:not(.wsmode) .pv .big{border:2.5px solid #111!important;border-radius:0!important;box-shadow:8px 8px 0 #a88a55;background:#f2f2ef;aspect-ratio:4/3}
+body:not(.wsmode) .pv .ctr{top:10px!important;inset-inline-start:10px!important;inset-inline-end:auto!important;bottom:auto!important;background:#fff!important;color:#a67c30!important;border:1.5px solid #111;border-radius:0!important;font:700 14px/1 'Courier New',monospace!important;padding:7px 12px!important;letter-spacing:2px}
+body:not(.wsmode) .pvsl{display:flex;gap:8px;align-items:center;margin:18px 2px 10px;font:700 15px/1 'Courier New',monospace;letter-spacing:2px;color:#111}
+html[lang=ar] body:not(.wsmode) .pvsl{font-family:inherit;letter-spacing:0}
+body:not(.wsmode) .pvsl span{color:#a67c30}
+body:not(.wsmode) .pv .sw{display:flex!important;gap:12px!important;overflow-x:auto;padding:12px 2px 14px;scroll-snap-type:x mandatory;counter-reset:sw;flex-wrap:nowrap!important}
+body:not(.wsmode) .pv .sw button{counter-increment:sw;position:relative;flex:none;width:112px;display:grid!important;gap:8px;justify-items:center;background:#fff!important;border:2px solid #e3e0d6!important;border-radius:0!important;padding:8px 6px 10px!important;font:800 13px/1.25 inherit!important;color:#111!important;scroll-snap-align:start;text-transform:uppercase;box-shadow:none!important}
+body:not(.wsmode) .pv .sw button img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1.5px solid #111;border-radius:0!important}
+body:not(.wsmode) .pv .sw button::before{content:counter(sw);position:absolute;top:-8px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;background:#111;color:#d6b062;font-weight:900;font-size:13px;display:grid;place-items:center;z-index:1}
+body:not(.wsmode) .pv .sw button[aria-current=true]{border-color:#111!important;box-shadow:5px 5px 0 #a88a55!important}
+body:not(.wsmode) .pv .sw button[aria-current=true]::after{content:"";position:absolute;bottom:-2px;left:14px;right:14px;height:4px;background:#a88a55}
+body:not(.wsmode) .pvtr{display:grid;list-style:none;margin:4px 0 14px;padding:0;border-top:1px solid #e3e0d6}
+body:not(.wsmode) .pvtr li{display:flex;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid #eee;font:700 15px/1.4 'Courier New',monospace;color:#111}
+html[lang=ar] body:not(.wsmode) .pvtr li{font-family:inherit;font-weight:800}
+body:not(.wsmode) .pvtr i{font-style:normal;width:26px;text-align:center;color:#a67c30;font-size:20px}
+body:not(.wsmode) .pvbar{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;position:sticky;bottom:0;z-index:7;background:#fff;border-top:2.5px solid #111;padding:12px 14px calc(12px + env(safe-area-inset-bottom));margin-top:-104px}
+body:not(.wsmode) .pvbt{display:flex;align-items:center;gap:8px;border:2px solid #111;padding:6px 10px;min-width:0;max-width:46vw}
+body:not(.wsmode) .pvbt img{width:58px;aspect-ratio:4/3;object-fit:cover}
+body:not(.wsmode) .pvbt b{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:not(.wsmode) .pvbx{display:grid;gap:3px;min-width:0}
+body:not(.wsmode) .pvbx small{font:700 14px/1.2 'Courier New',monospace;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang=ar] body:not(.wsmode) .pvbx small{font-family:inherit}
+body:not(.wsmode) .pvbx b,body:not(.wsmode) .pvbx b *{font-size:18px!important;font-weight:900!important;color:#111;margin:0!important}
+body:not(.wsmode) .pvbgo{grid-column:1/-1;height:58px;border:2.5px solid #111;background:#111;color:#d6b062;font:inherit;font-weight:900;font-size:18px;cursor:pointer;box-shadow:6px 6px 0 #a88a55;margin-inline-end:6px}
+body:not(.wsmode) .pvbar.in .pvbgo{background:#a88a55;color:#111}
+@media(min-width:900px){ body:not(.wsmode) .pvbar{grid-template-columns:auto 1fr 360px} body:not(.wsmode) .pvbgo{grid-column:auto} }
+
+body:not(.wsmode) .pv .big .ctr{position:absolute!important;transform:none!important;margin:0!important}
+html[dir=ltr] body:not(.wsmode) .pv .big .ctr{left:12px!important;right:auto!important}
+html[dir=rtl] body:not(.wsmode) .pv .big .ctr{right:12px!important;left:auto!important}
+body:not(.wsmode) .pv .cols{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;transform:none!important;perspective:none!important}
+body:not(.wsmode) .pv .sw{padding-top:16px!important;padding-inline:12px!important;transform:none!important;perspective:none!important;background:none!important}
+body:not(.wsmode) .pv .sw button{transform:none!important;opacity:1!important}
+html[lang=ar] body:not(.wsmode) .pvtop small{font-family:inherit;letter-spacing:0;font-size:14px}
+
+body:not(.wsmode) .pv .sw{border-radius:0!important;box-shadow:none!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+body:not(.wsmode) .pv .lft{background:none!important}
+body:not(.wsmode) .pv .sw button img{height:auto!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
