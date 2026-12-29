@@ -1577,6 +1577,15 @@ body:not(.wsmode) #home{min-height:224px}
 
 body:not(.wsmode) .cathd .chb,body:not(.wsmode) .cathd>p,body:not(.wsmode) .cathd .chs,body:not(.wsmode) .chof small{display:none!important}
 body:not(.wsmode) .cathd{padding-top:16px!important}
+
+body:not(.wsmode) .cpcard{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:start;border:2.5px solid #111;background:#fff;color:#111;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:6px 6px 0 #111;margin-top:6px}
+body:not(.wsmode) .cpcard[hidden]{display:none}
+body:not(.wsmode) .cpcard span{grid-row:span 2;font-size:28px}
+body:not(.wsmode) .cpcard b{font-size:20px;font-weight:900}
+body:not(.wsmode) .cpcard small{font-size:13px;color:#666;font-weight:700}
+body:not(.wsmode) .cpor{display:block;text-align:center;margin:4px 0;color:#777;font-weight:800}
+body:not(.wsmode) .cpor[hidden]{display:none}
+.cpcard,.cpor{display:none}
 </style>
 </head>
 <body>
@@ -1748,7 +1757,7 @@ body:not(.wsmode) .cathd{padding-top:16px!important}
     <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked>توصيل للبيت</label><label><input type="radio" name="cd" value="shop">هستلم من المحل</label></div>
     <div id="caddr"><div class="cgv"><label for="cgov">المحافظة</label><select id="cgov" autocomplete="address-level1"><option value="">اختار…</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option></select><label for="ccity">المدينة أو المنطقة</label><input id="ccity" autocomplete="address-level2"><label for="cstr">العنوان</label><input id="cstr" placeholder="الشارع، العمارة، الدور، الشقة" autocomplete="street-address"></div><label for="ca" class="caold">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" class="caold" rows="2"></textarea></div>
     <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
-    <p class="wsmsg">ابعتلنا الطلب على واتساب، واحنا هنجهزهم ليك ✓</p><button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
+    <p class="wsmsg">ابعتلنا الطلب على واتساب، واحنا هنجهزهم ليك ✓</p><button class="cpcard" type="button" id="cpcard" hidden><span>💳</span><b>ادفع بالكارت دلوقتي</b><small>فيزا · ماستركارد · ميزة</small></button><p class="cpor" id="cpor" hidden>أو</p><button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب.</p>
   </form>
   <div id="cpay" hidden class="cpay">
@@ -2074,7 +2083,7 @@ function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;
 function cartTotals(){const L=CART.map(line).filter(Boolean),B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),F=bogoFree(L),N=L.reduce((a,l)=>a+l.q,0);return{L,B,A,F,N,pay:A-F,saved:B-A+F}}
 function bogoTimer(){const b=SITE.bogo||{};if(!b.end)return '';const ms=new Date(b.end+'T23:59:59')-new Date();if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+(window.ENG?'d ':'ي '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 
-function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){const T=cartTotals();$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
+function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
 $('cgob')&&($('cgob').onclick=()=>cartStep(2));$('cback')&&($('cback').onclick=()=>cartStep(1));
 $('cform').addEventListener('submit',()=>{if(WS)return;const g=$('cgov').value,c=$('ccity').value.trim(),a=$('cstr').value.trim();if(g||c||a)$('ca').value=[g,c,a].filter(Boolean).join(' - ');try{localStorage.setItem('amr_cust2',JSON.stringify({g,c,a}))}catch(e){}},true);
 try{const c=JSON.parse(localStorage.getItem('amr_cust2')||'{}');if(c.g)$('cgov').value=c.g;if(c.c)$('ccity').value=c.c;if(c.a)$('cstr').value=c.a}catch(e){}
@@ -2126,6 +2135,11 @@ $('pvopt')&&$('pvopt').addEventListener('click',e=>{const t=e.target.closest('bu
  if(t.id==='pvfoa'){$('pvadd').click();setTimeout(pvBar,50);return}
  if(t.id==='pvfon'){$('pvbnow').click()}});
 {const io=new IntersectionObserver(es=>es.forEach(en=>$('pvbar').classList.toggle('away',en.isIntersecting)),{threshold:.15});$('pvopt')&&io.observe($('pvopt'))}
+
+let PAYM='';
+function cardSetup(){const P=SITE.pay||{},on=!WS&&!!P.card,E=!!window.ENG;$('cpcard').hidden=$('cpor').hidden=!on;if(!on)return;
+ $('cpcard').querySelector('b').textContent=E?'Pay by card now':'ادفع بالكارت دلوقتي';$('cpcard').querySelector('small').textContent=E?'Visa · Mastercard · Meeza':'فيزا · ماستركارد · ميزة';$('cpor').textContent=E?'or':'أو'}
+$('cpcard')&&($('cpcard').onclick=()=>{const f=$('cform');if(!f.reportValidity())return;const P=SITE.pay||{};if(!P.card)return;PAYM='card';window.open(P.card,'_blank','noopener');f.requestSubmit()});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2355,6 +2369,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();trk('send_order_what
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
   if(!WS)t+='الاسم: '+$('cn').value.trim()+'\nالموبايل: '+$('cp').value.trim()+'\n'+(ship?'التوصيل: '+$('ca').value.trim():'الاستلام: من المحل')+'\n';
   if(!WS&&$('cnote').value.trim())t+='ملاحظات: '+$('cnote').value.trim()+'\n';
+  if(!WS){t+='الدفع: '+(PAYM==='card'?'بالكارت أونلاين 💳 (هبعت إيصال الدفع)':'كاش عند الاستلام')+'\n';PAYM=''}
   if(WS){wsShareOrder(L,t);return}
   const P=SITE.pay||{};const methods=[P.insta&&'insta',P.wallet&&'wallet',P.card&&'card'].filter(Boolean);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
