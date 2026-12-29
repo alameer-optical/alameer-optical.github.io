@@ -1200,6 +1200,9 @@ $('ftrack')&&$('ftrack').addEventListener('click',e=>{const m=e.target.closest('
  const g=e.target.closest('.fgb');if(g){const f=FACES.find(x=>x[0]===g.dataset.f);fshp={s:f[4],en:f[1],ar:f[2]};cat=g.dataset.g;shape='';shown=STEP;
    $('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.s)));try{renderTabs()}catch(x){}rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}
  const a=e.target.closest('.fall');if(!a)return;const card=a.closest('.fcard');card.classList.add('ask');a.focus&&a.blur();});
+
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('body.wsmode .mgp.mgcy').forEach(p=>{const is=[...p.children];if(is.length<2)return;
+ let k=is.findIndex(e=>e.classList.contains('pop'));if(k<0)k=0;is.forEach(e=>e.classList.remove('out'));is[k].classList.remove('pop');is[k].classList.add('out');is[(k+1)%is.length].classList.add('pop')})},2600);
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -1282,9 +1285,9 @@ function g3d(g){const cs=[...g.querySelectorAll('.gal')];if(!('IntersectionObser
   cs.forEach(c=>{const mv=e=>{const p=e.touches?e.touches[0]:e,r=c.getBoundingClientRect();const x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')};const rs=()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')};
     c.addEventListener('pointermove',mv);c.addEventListener('pointerleave',rs);c.addEventListener('touchmove',mv,{passive:true});c.addEventListener('touchend',rs)})}
 const SGL='<svg viewBox="0 0 120 50" class="mgsun"><path d="M6 12h108M10 12c0 18 6 30 22 30s24-10 24-24c0-4-1-6-4-6M110 12c0 18-6 30-22 30S64 32 64 18c0-4 1-6 4-6M52 18c3-4 13-4 16 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 16c2 14 8 22 18 22s18-8 19-20zM106 16c-2 14-8 22-18 22s-18-8-19-20z" fill="currentColor" opacity=".35"/></svg>';
-function mega(t,label,ms){const n=ms.length;const pool=(window.__RND||ms).filter(m=>ms.includes(m));const L=pool.slice(0,3);
-  const ph=n?L.map((m,i)=>'<i style="--i:'+i+';z-index:'+(i===1?3:2-i)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join(''):SGL;
-  return '<button type="button" class="mega t-'+t+'" data-wt="'+t+'"'+(n?'':' disabled')+'><span class="mgx"><b>'+esc(label)+'</b><small>'+(n?(document.body.classList.contains('wsmode')?'عدد الموديلات: '+n:n+' موديل'):'قريب')+'</small><em>'+(n?'ادخل ‹':'قريباً')+'</em></span><span class="mgp">'+ph+'</span></button>'}
+function mega(t,label,ms){const n=ms.length;const pool=(window.__RND||ms).filter(m=>ms.includes(m));const WSM=document.body.classList.contains('wsmode');const L=pool.slice(0,WSM?12:3);
+  const ph=n?L.map((m,i)=>'<i'+(WSM&&i===0?' class="pop"':'')+' style="--i:'+i+';z-index:'+(i===1?3:2-i)+'"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt=""></i>').join(''):SGL;
+  return '<button type="button" class="mega t-'+t+'" data-wt="'+t+'"'+(n?'':' disabled')+'><span class="mgx"><b>'+esc(label)+'</b><small>'+(n?(document.body.classList.contains('wsmode')?'عدد الموديلات: '+n:n+' موديل'):'قريب')+'</small><em>'+(n?'ادخل ‹':'قريباً')+'</em></span><span class="mgp'+(WSM&&n?' mgcy':'')+'">'+ph+'</span></button>'}
 function gqDo(id,k,dd){const f=CART.find(x=>x.id===id&&x.k===k);if(dd>0){trk('add_to_cart_model',{model:id});if(f)f.q++;else CART.push({id,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');toast('اتضافت للسلة ✓ (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}else if(f){f.q--;if(f.q<1)CART.splice(CART.indexOf(f),1);toast('اتشالت واحدة (في السلة '+CART.reduce((a,x)=>a+x.q,0)+')')}saveCart();
   document.querySelectorAll('.gq[data-gid]').forEach(w=>{if(w.dataset.gid===id&&+w.dataset.gk===k)w.innerHTML=gqH(id,k)})}
 const gqN=(id,k)=>{const f=CART.find(x=>x.id===id&&x.k===k);return f?f.q:0};
@@ -2264,6 +2267,13 @@ body:not(.wsmode) .rtrack{mask-image:linear-gradient(90deg,transparent,#000 12%,
 body:not(.wsmode) .ri{transform:scale(.72);opacity:.35;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .9s,box-shadow .9s;transform-origin:center}
 body:not(.wsmode) .ri.nb{transform:scale(.84);opacity:.75}
 body:not(.wsmode) .ri.on{transform:scale(1.12);opacity:1;box-shadow:0 24px 40px -20px rgba(0,0,0,.45),0 0 0 1px rgba(214,176,98,.5)}
+
+/* wholesale mega tiles: pop-out cycle */
+body.wsmode .mgp.mgcy{perspective:600px}
+body.wsmode .mgp.mgcy i,body.wsmode .fold button.mega:not(:disabled):hover .mgp.mgcy i,body.wsmode .fold button.mega:not(:disabled):active .mgp.mgcy i{width:64%;z-index:1!important;opacity:0;transform:translate(-50%,-34%) scale(.42)!important;filter:blur(2px);transition:transform .9s cubic-bezier(.34,1.3,.5,1),opacity .7s ease,filter .7s ease}
+body.wsmode .mgp.mgcy i.pop,body.wsmode .fold button.mega:not(:disabled):hover .mgp.mgcy i.pop{z-index:3!important;opacity:1;filter:none;transform:translate(-50%,-50%) scale(1.06)!important}
+body.wsmode .mgp.mgcy i.out,body.wsmode .fold button.mega:not(:disabled):hover .mgp.mgcy i.out{z-index:2!important;opacity:0;filter:blur(1px);transform:translate(-50%,-30%) scale(.4)!important;transition:transform .8s cubic-bezier(.6,0,.8,.4),opacity .8s ease,filter .8s}
+@media(prefers-reduced-motion:reduce){body.wsmode .mgp.mgcy i{transition:opacity .3s!important}}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
