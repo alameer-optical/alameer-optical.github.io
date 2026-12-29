@@ -110,6 +110,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label for="pPct">نسبة الخصم على كل النظارات % (اختياري)</label><input id="pPct" type="number" min="0" max="90" inputmode="numeric" placeholder="مثلاً 20">
       <p class="hint">النسبة بتتطبق بس على النظارات اللي معلّم عليها 🔥 في تاب النظارات. عليهم هيظهر السعر الأصلي مشطوب وتحته السعر بعد الخصم. النظارة اللي ليها "سعر بعد الخصم" خاص بيتحسب سعرها هو.</p>
       <p class="hint">لما تقفل العرض، بيختفي من الصفحة كلها.</p>
+      <div class="sw" style="margin-top:14px"><span>عرض «التانية ببلاش» (القطاعي)</span><input id="bOn" type="checkbox"></div>
+      <label for="bEnd">ينتهي يوم (اختياري)</label><input id="bEnd" type="date">
+      <p class="hint">الزبون يشتري نضارتين، والأرخص فيهم ببلاش. بيتحسب لوحده في السلة وفي رسالة الواتساب. لو حطيت تاريخ، العرض بيقف لوحده بعده.</p>
     </div>
     <div class="card">
       <h2>الأسعار العادية</h2>
@@ -301,7 +304,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه متحفظتش'}
 /* ملء */
 function fill(){
-  const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';
+  const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';{const b=SITE.bogo||{};$('bOn').checked=!!b.on;$('bEnd').value=b.end||''}
   matsDraw();
   $('price').value=SITE.price;$('slide').value=SITE.slide||30;{const P=SITE.pay||{};$('payShip').value=P.ship||'';$('payInsta').value=P.insta||'';$('payInstaL').value=P.instaL||'';$('payWallet').value=P.wallet||'';$('payCard').value=P.card||''}$('wsp').value='';
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
@@ -312,7 +315,7 @@ function fill(){
 let WSD=null;
 function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
 ['price','pText','pSub','pPct','ht','at','ax','wsp','slide','payShip','payInsta','payInstaL','payWallet','payCard'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
-$('pOn').addEventListener('change',mark);$('wsShow').addEventListener('change',mark);
+$('pOn').addEventListener('change',mark);$('bOn').addEventListener('change',mark);$('bEnd').addEventListener('input',mark);$('wsShow').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
 function list(){try{grpFill()}catch(e){}
@@ -498,7 +501,7 @@ $('save').onclick=async()=>{
   if(!dirty)return gmsg('مفيش تعديلات',true);
   $('save').disabled=true;gmsg('بنحفظ...',true);
   try{
-    SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim(),pct:Math.min(90,Math.max(0,+$('pPct').value||0))};delete SITE.discount;delete SITE.discountOn;delete SITE.bogo;delete SITE.offers;
+    SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim(),pct:Math.min(90,Math.max(0,+$('pPct').value||0))};delete SITE.discount;delete SITE.discountOn;SITE.bogo={on:$('bOn').checked,end:$('bEnd').value||''};delete SITE.offers;
     lzRead();
     SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);SITE.pay={ship:+$('payShip').value||0,insta:$('payInsta').value.trim(),instaL:$('payInstaL').value.trim(),wallet:$('payWallet').value.trim(),card:$('payCard').value.trim()};
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
