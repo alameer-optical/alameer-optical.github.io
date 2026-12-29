@@ -107,7 +107,7 @@ const ready=new Promise(r=>document.readyState==='loading'?document.addEventList
 setTimeout(()=>H.classList.remove('i18w'),900);
 let C=null;try{C=JSON.parse(localStorage.getItem('amr_en')||'null')}catch(e){}
 if(C){D=C;ready.then(go)}
-fetch('data/en.json?v=1',{cache:'no-cache'}).then(r=>r.json()).then(d=>{try{localStorage.setItem('amr_en',JSON.stringify(d))}catch(e){}if(!C){D=d;return ready.then(go)}D=d}).catch(()=>H.classList.remove('i18w'))})();
+fetch('data/en.json?v=1',{cache:'no-cache'}).then(r=>r.json()).then(d=>{try{localStorage.setItem('amr_en',JSON.stringify(d))}catch(e){}if(!C){D=d;return ready.then(go)}const ch=JSON.stringify(d)!==JSON.stringify(C);D=d;if(ch)ready.then(go)}).catch(()=>H.classList.remove('i18w'))})();
 </script>
 <style>html.i18w body{visibility:hidden}
 .lngb{font:800 14px/1 system-ui,sans-serif!important;letter-spacing:.3px}
@@ -1586,6 +1586,63 @@ body:not(.wsmode) .cpcard small{font-size:13px;color:#666;font-weight:700}
 body:not(.wsmode) .cpor{display:block;text-align:center;margin:4px 0;color:#777;font-weight:800}
 body:not(.wsmode) .cpor[hidden]{display:none}
 .cpcard,.cpor{display:none}
+
+/* ===== premium checkout ===== */
+.csum,.cfh,.csteps{display:none}
+body.wsmode .cfs,body.wsmode .fld,body.wsmode .cgv{display:contents}
+body:not(.wsmode) .pvfree.gone{opacity:0;transform:translateY(20px);pointer-events:none}
+body:not(.wsmode) .pvfree{transition:opacity .3s,transform .3s}
+body:not(.wsmode) .cart.st2 #cform{background:#faf8f3;padding:18px 18px 26px!important;display:flex!important;flex-direction:column;gap:18px}
+body:not(.wsmode) .cst2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body:not(.wsmode) .cback{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3ddd0!important;background:#fff!important;border-radius:999px;padding:8px 14px!important;font-size:14px!important;font-weight:800!important;text-decoration:none!important;color:#111}
+body:not(.wsmode) .cbk{font-size:20px;line-height:1}
+html[dir=rtl] body:not(.wsmode) .cbk{transform:scaleX(-1)}
+body:not(.wsmode) .csteps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:cs}
+body:not(.wsmode) .csteps li{counter-increment:cs;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#9a9486}
+body:not(.wsmode) .csteps li::before{content:counter(cs);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e7e2d6;color:#777;font-size:12px}
+body:not(.wsmode) .csteps li+li::after{content:none}
+body:not(.wsmode) .csteps li:first-child::before{content:"✓";background:#a88a55;color:#fff}
+body:not(.wsmode) .csteps li.on{color:#111}body:not(.wsmode) .csteps li.on::before{background:#111;color:#d6b062}
+body:not(.wsmode) .csum{display:grid;gap:10px;background:#fff;border:1px solid #ece6d8;border-radius:18px;padding:16px;box-shadow:0 14px 30px -24px rgba(60,45,10,.35)}
+body:not(.wsmode) .csumt{display:flex;align-items:center;gap:8px}
+body:not(.wsmode) .csumt img{width:54px;height:40px;object-fit:cover;border-radius:10px;border:1px solid #eee;background:#f4f4f1}
+body:not(.wsmode) .csumt i{font-style:normal;font-weight:800;font-size:13px;color:#777}
+body:not(.wsmode) .csumt span{margin-inline-start:auto;font-size:13px;font-weight:800;color:#777}
+body:not(.wsmode) .cpayline{margin:0!important;padding-top:10px;border-top:1px dashed #e3ddd0;font-size:14px!important;color:#666;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+body:not(.wsmode) .cpayline b{font-size:26px!important;font-weight:900;color:#111}
+body:not(.wsmode) .cfs{display:grid;gap:10px}
+body:not(.wsmode) .cfs[hidden]{display:none}
+body:not(.wsmode) .cfh{display:block;font-size:12.5px;font-weight:900;letter-spacing:1.5px;color:#a67c30;text-transform:uppercase;padding-inline-start:4px}
+body:not(.wsmode) .cgv{display:grid;gap:10px}
+body:not(.wsmode) .fld{position:relative}
+body:not(.wsmode) #cform .fld input,body:not(.wsmode) #cform .fld select{width:100%;height:58px!important;border:1px solid #e3ddd0!important;border-radius:14px!important;background:#fff!important;padding:22px 16px 6px!important;font:inherit;font-size:16px!important;font-weight:700;color:#111;box-shadow:none;outline:0;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+body:not(.wsmode) #cform .fld input:focus,body:not(.wsmode) #cform .fld select:focus{border-color:#a88a55!important;box-shadow:0 0 0 4px rgba(168,138,85,.15)}
+body:not(.wsmode) #cform .fld label{position:absolute;inset-inline-start:17px;top:18px;font-size:15px;font-weight:700;color:#8b8578;pointer-events:none;transition:all .18s ease;margin:0!important;padding:0!important}
+body:not(.wsmode) #cform .fld input:focus+label,body:not(.wsmode) #cform .fld input:not(:placeholder-shown)+label,body:not(.wsmode) #cform .fsel label{top:8px;font-size:11.5px;color:#a67c30;font-weight:800;letter-spacing:.3px}
+body:not(.wsmode) #cform .fld input[dir=ltr]{text-align:start}
+html[dir=rtl] body:not(.wsmode) #cform .fld input[dir=ltr]{text-align:right}
+body:not(.wsmode) .fsel::after{content:"";position:absolute;inset-inline-end:18px;top:26px;width:8px;height:8px;border-right:2px solid #a67c30;border-bottom:2px solid #a67c30;transform:rotate(45deg);pointer-events:none}
+body:not(.wsmode) .cdel{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0!important}
+body:not(.wsmode) .cdel label{position:relative;display:flex!important;align-items:center;gap:10px;background:#fff!important;border:1px solid #e3ddd0!important;border-radius:16px!important;padding:14px 12px!important;cursor:pointer;margin:0!important;transition:border-color .2s,box-shadow .2s}
+body:not(.wsmode) .cdel input{position:absolute;opacity:0;pointer-events:none}
+body:not(.wsmode) .cdel label:has(input:checked){border:1.5px solid #111!important;box-shadow:0 10px 24px -16px rgba(0,0,0,.45);background:#fff!important}
+body:not(.wsmode) .cdel label:has(input:checked)::after{content:"✓";position:absolute;top:-8px;inset-inline-end:-6px;width:22px;height:22px;border-radius:50%;background:#111;color:#d6b062;font-size:12px;font-weight:900;display:grid;place-items:center}
+body:not(.wsmode) .cdi{font-size:22px}
+body:not(.wsmode) .cdt{display:grid;gap:2px;text-align:start}
+body:not(.wsmode) .cdt b{font-size:14.5px;font-weight:900;color:#111}
+body:not(.wsmode) .cdt small{font-size:11.5px;color:#8b8578;font-weight:700}
+body:not(.wsmode) .cform .wsmsg{display:none!important}
+body:not(.wsmode) .cpcard{border:1px solid #111!important;border-radius:16px!important;box-shadow:none!important;padding:14px 16px!important;background:#fff!important}
+body:not(.wsmode) .cpor{margin:-6px 0!important;font-size:13px}
+body:not(.wsmode) #cform .b-wa{height:60px!important;border-radius:16px!important;font-size:18px!important;box-shadow:0 18px 30px -18px rgba(0,0,0,.55)!important;border:0!important;display:flex;align-items:center;justify-content:center;gap:10px}
+body:not(.wsmode) #cform>p.muted{text-align:center;font-size:12.5px!important;color:#8b8578!important;margin-top:-8px!important}
+
+body:not(.wsmode) .cdel label{min-width:0;overflow:hidden}
+body:not(.wsmode) .cdt{min-width:0}
+body:not(.wsmode) .cdt b,body:not(.wsmode) .cdt small{white-space:normal;line-height:1.3}
+
+body:not(.wsmode) .cdel label:has(input:checked)::after{top:8px!important;inset-inline-end:8px!important;width:20px!important;height:20px!important}
+body:not(.wsmode) .cdel label{padding-inline-end:28px!important}
 </style>
 </head>
 <body>
@@ -1750,13 +1807,24 @@ body:not(.wsmode) .cpor[hidden]{display:none}
   <div id="citems"></div>
   <div class="ctot" id="ctot"></div>
   <div class="cgo" id="cgo"><p id="cgoT"></p><button type="button" class="cgob" id="cgob"></button></div>
-  <form id="cform" class="cform" hidden>
-    <h4>بيانات الطلب</h4><div class="cst2"><h4>بيانات التوصيل</h4><button type="button" class="cback" id="cback">رجوع للسلة</button></div><p class="cpayline" id="cpayline"></p>
-    <label for="cn">الاسم</label><input id="cn" autocomplete="name" required>
-    <label for="cp">رقم الموبايل</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-    <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked>توصيل للبيت</label><label><input type="radio" name="cd" value="shop">هستلم من المحل</label></div>
-    <div id="caddr"><div class="cgv"><label for="cgov">المحافظة</label><select id="cgov" autocomplete="address-level1"><option value="">اختار…</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option></select><label for="ccity">المدينة أو المنطقة</label><input id="ccity" autocomplete="address-level2"><label for="cstr">العنوان</label><input id="cstr" placeholder="الشارع، العمارة، الدور، الشقة" autocomplete="street-address"></div><label for="ca" class="caold">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" class="caold" rows="2"></textarea></div>
-    <label for="cnote">ملاحظات (اختياري)</label><input id="cnote" placeholder="مثلاً: المقاس، نوع العدسة">
+  <form id="cform" class="cform" hidden novalidate>
+    <h4>بيانات الطلب</h4>
+    <div class="cst2"><button type="button" class="cback" id="cback"><span class="cbk">‹</span> رجوع للسلة</button><ol class="csteps"><li>السلة</li><li class="on">التوصيل</li></ol></div>
+    <div class="csum"><div class="csumt" id="csumt"></div><p class="cpayline" id="cpayline"></p></div>
+    <div class="cfs"><div class="cfh">بياناتك</div>
+      <div class="fld"><input id="cn" autocomplete="name" placeholder=" " required><label for="cn">الاسم</label></div>
+      <div class="fld"><input id="cp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" " required><label for="cp">رقم الموبايل</label></div>
+    </div>
+    <div class="cfs"><div class="cfh">طريقة الاستلام</div>
+      <div class="cdel" role="radiogroup" aria-label="طريقة الاستلام"><label><input type="radio" name="cd" value="ship" checked><span class="cdi">🚚</span><span class="cdt"><b>توصيل للبيت</b><small>لكل محافظات مصر</small></span></label><label><input type="radio" name="cd" value="shop"><span class="cdi">🏬</span><span class="cdt"><b>هستلم من المحل</b><small>وسط البلد، باب اللوق</small></span></label></div>
+    </div>
+    <div class="cfs" id="caddr"><div class="cfh">عنوان التوصيل</div>
+      <div class="cgv"><div class="fld fsel"><select id="cgov" autocomplete="address-level1"><option value="" disabled selected hidden></option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option></select><label for="cgov">المحافظة</label></div>
+      <div class="fld"><input id="ccity" autocomplete="address-level2" placeholder=" "><label for="ccity">المدينة أو المنطقة</label></div>
+      <div class="fld"><input id="cstr" autocomplete="street-address" placeholder=" "><label for="cstr">الشارع، العمارة، الدور، الشقة</label></div></div>
+      <label for="ca" class="caold">العنوان (المحافظة، المنطقة، الشارع)</label><textarea id="ca" class="caold" rows="2"></textarea>
+    </div>
+    <div class="cfs"><div class="fld"><input id="cnote" placeholder=" "><label for="cnote">ملاحظات (اختياري)</label></div></div>
     <p class="wsmsg">ابعتلنا الطلب على واتساب، واحنا هنجهزهم ليك ✓</p><button class="cpcard" type="button" id="cpcard" hidden><span>💳</span><b>ادفع بالكارت دلوقتي</b><small>فيزا · ماستركارد · ميزة</small></button><p class="cpor" id="cpor" hidden>أو</p><button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>ابعت الطلب على واتساب</button><button class="btn wsimg" type="button" id="wsimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>ابعت الصور نفسها</button><small class="wshint2">الزرار الأخضر: الطلب يروح على واتساب الأمير على طول ومعاه لينك الصور. «ابعت الصور نفسها»: تبعت الصور جوه المحادثة، وتختار محادثة الأمير 01208385664 بنفسك.</small>
     <p class="muted" style="font-size:13px;margin:0">هيتفتح الواتساب برسالة فيها طلبك، ابعتها وهنكلمك نأكد الطلب.</p>
   </form>
@@ -2083,7 +2151,7 @@ function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;
 function cartTotals(){const L=CART.map(line).filter(Boolean),B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),F=bogoFree(L),N=L.reduce((a,l)=>a+l.q,0);return{L,B,A,F,N,pay:A-F,saved:B-A+F}}
 function bogoTimer(){const b=SITE.bogo||{};if(!b.end)return '';const ms=new Date(b.end+'T23:59:59')-new Date();if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+(window.ENG?'d ':'ي '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 
-function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
+function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();{const T2=cartTotals();$('csumt').innerHTML=T2.L.slice(0,4).map(l=>'<img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt="">').join('')+(T2.N>4?'<i>+'+(T2.N-4)+'</i>':'')+'<span>'+T2.N+(window.ENG?(T2.N>1?' frames':' frame'):(T2.N>1?' نضارات':' نضارة'))+'</span>'}$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
 $('cgob')&&($('cgob').onclick=()=>cartStep(2));$('cback')&&($('cback').onclick=()=>cartStep(1));
 $('cform').addEventListener('submit',()=>{if(WS)return;const g=$('cgov').value,c=$('ccity').value.trim(),a=$('cstr').value.trim();if(g||c||a)$('ca').value=[g,c,a].filter(Boolean).join(' - ');try{localStorage.setItem('amr_cust2',JSON.stringify({g,c,a}))}catch(e){}},true);
 try{const c=JSON.parse(localStorage.getItem('amr_cust2')||'{}');if(c.g)$('cgov').value=c.g;if(c.c)$('ccity').value=c.c;if(c.a)$('cstr').value=c.a}catch(e){}
@@ -2140,6 +2208,7 @@ let PAYM='';
 function cardSetup(){const P=SITE.pay||{},on=!WS&&!!P.card,E=!!window.ENG;$('cpcard').hidden=$('cpor').hidden=!on;if(!on)return;
  $('cpcard').querySelector('b').textContent=E?'Pay by card now':'ادفع بالكارت دلوقتي';$('cpcard').querySelector('small').textContent=E?'Visa · Mastercard · Meeza':'فيزا · ماستركارد · ميزة';$('cpor').textContent=E?'or':'أو'}
 $('cpcard')&&($('cpcard').onclick=()=>{const f=$('cform');if(!f.reportValidity())return;const P=SITE.pay||{};if(!P.card)return;PAYM='card';window.open(P.card,'_blank','noopener');f.requestSubmit()});
+addEventListener('scroll',()=>{if(WS)return;const f=$('pvfree');if(f&&document.body.classList.contains('pvpage'))f.classList.toggle('gone',scrollY>200)},{passive:true});
 let PV=null,PVT=null;const PRE={};
 const go=dlt=>{if(!PV||PV.n<2)return;open(PV.id,(PV.k+dlt+PV.n)%PV.n)};
 function auto(){clearInterval(PVT);const sec=Math.max(2,+(SITE.slide||30));PVT=setInterval(()=>{if($('pv').open)go(1);else clearInterval(PVT)},sec*1000)}
@@ -2354,9 +2423,9 @@ let PVQ=1;$('pvq').addEventListener('click',e=>{const b=e.target.closest('button
 $('pvadd').onclick=()=>{if(!PV)return;trk('add_to_cart_model',{model:PV.id});const q=PVQ;const f=CART.find(x=>x.id===PV.id&&x.k===PV.k&&!x.lz);if(f)f.q+=q;else CART.push({id:PV.id,k:PV.k,q});try{localStorage.removeItem('amr_sent')}catch(e){}saveCart();PVQ=1;$('pvqn').textContent=1;const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');
   {const btn=$('pvadd'),lab=btn.querySelector('.pvat');btn.classList.add('added');lab.textContent='✓ اتضافت للسلة';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('added');lab.textContent='ضيفها للسلة'},1800);
    const e=document.createElement('span');e.className='pvfly';e.textContent='🛒✅';btn.appendChild(e);setTimeout(()=>e.remove(),1100);pvIn()}toast((q>1?q+' قطع ':'')+'اتضافت للسلة ✓ – تقدر تختار لون أو موديل تاني');const b=$('cartb');b.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450})};
-document.querySelectorAll('input[name=cd]').forEach(r=>r.onchange=()=>{$('caddr').hidden=document.querySelector('input[name=cd]:checked').value==='shop'});
+const cdSync=()=>{const sh=document.querySelector('input[name=cd]:checked').value==='shop';$('caddr').hidden=sh;$('cgov').required=$('cstr').required=!WS&&!sh};document.querySelectorAll('input[name=cd]').forEach(r=>r.onchange=cdSync);setTimeout(cdSync,0);
 try{const c=JSON.parse(localStorage.getItem('amr_cust')||'{}');['cn','cp','ca'].forEach(k=>{if(c[k])$(k).value=c[k]})}catch(e){}
-$('cform').addEventListener('submit',e=>{e.preventDefault();trk('send_order_whatsapp',{items:CART.reduce((a,x)=>a+x.q,0)});
+$('cform').addEventListener('submit',e=>{e.preventDefault();if(!WS&&!$('cform').reportValidity())return;trk('send_order_whatsapp',{items:CART.reduce((a,x)=>a+x.q,0)});
   const L=CART.map(line).filter(Boolean);if(!L.length)return;
   const ship=document.querySelector('input[name=cd]:checked').value==='ship';
   if(!WS&&ship&&!$('ca').value.trim()){$('ca').focus();toast('اكتب العنوان');return}
