@@ -1207,8 +1207,8 @@ function facePic(f,i){const sk=SKIN[i%6],hr=HAIR[i%6],fs=f[4][0];
  '<path d="M90 128q10 6 20 0" stroke="#7a4a35" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'}
 function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.ENG,P=SITE.facePics||{};
  $('fkick').textContent=E?'FIT GUIDE':'دليل الاختيار';$('fh').textContent=E?'By Face Shape':'حسب شكل الوش';$('fsub').textContent=E?'Swipe to find your face shape.':'اسحب يمين وشمال لحد ما تلاقي شكل وشك.';
- tr.innerHTML=FACES.map((f,i)=>'<article class="fc3" data-f="'+f[0]+'"><div class="fc3n" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><button type="button" class="fc3p" data-f="'+f[0]+'">'+(P[f[0]]?'<img src="'+esc(P[f[0]])+'" alt="">':facePic(f,i))+'<span class="fc3l"><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b></span></button><p>'+(E?f[5]:f[6])+'</p><div class="fc3h">'+(E?'Suits you':'يليق عليك')+'</div><div class="fc3s">'+
-  f[4].map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="fc3r" data-f="'+f[0]+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<span class="fc3t"><b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></span><i>'+(E?'›':'‹')+'</i></button>'}).join('')+'</div></article>').join('')+'';
+ tr.innerHTML=FACES.map((f,i)=>{const n=f[4].reduce((a,sh)=>a+CAT.filter(m=>m.sh===sh).length,0);return '<article class="fc4" data-f="'+f[0]+'"><span class="fc4tape"></span><div class="fc4n" dir="ltr">'+String(i+1).padStart(2,'0')+' / '+String(FACES.length).padStart(2,'0')+'</div><div class="fc4top"><button type="button" class="fc4p fc3p" data-f="'+f[0]+'">'+(P[f[0]]?'<img src="'+esc(P[f[0]])+'" alt="">':facePic(f,i))+'<span class="fc4tag">'+esc(LN(f[4][0]))+'</span></button><div class="fc4h"><small>'+(E?'FACE':'الوش')+'</small><b>'+(E?f[1]:f[2])+'</b></div></div><p>'+(E?f[5]:f[6])+'</p><div class="fc4d"></div><div class="fc4m">'+
+  f[4].slice(0,3).map((sh,k)=>{const c=CAT.filter(m=>m.sh===sh).length;return '<button type="button" class="fc4t fc3r" data-f="'+f[0]+'" data-sh="'+esc(sh)+'"'+(c?'':' disabled')+'><em>'+(k+1)+'</em>'+frmSVG(sh)+'<b>'+esc(LN(sh))+'</b><small>'+(c?(E?c+' models':c+' موديل'):(E?'Soon':'قريباً'))+'</small></button>'}).join('')+'</div><button type="button" class="fc4all fc3p" data-f="'+f[0]+'">'+(E?'All the frames ('+n+')':'كل النضارات ('+n+')')+' <span>'+(E?'→':'←')+'</span></button></article>'}).join('');
  let dots=$('fdots');if(!dots){dots=document.createElement('div');dots.id='fdots';dots.className='fdots';tr.after(dots)}dots.innerHTML=FACES.map((f,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');
  tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,k=Math.round(Math.abs(tr.scrollLeft)/w);dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}}
 const FD={f:null,sh:'',g:'',t:''};
@@ -2396,6 +2396,33 @@ body:not(.wsmode) .faces .fdots{display:flex}
 body:not(.wsmode) .fc3r{grid-template-columns:26px 84px 1fr 14px!important}
 body:not(.wsmode) .fc3r .frmi{width:84px!important}
 body:not(.wsmode) .fc3t{display:grid;gap:1px;min-width:0}
+
+/* face guide v5: editorial card */
+body:not(.wsmode) .fc4{position:relative;flex:none;width:min(86vw,400px);scroll-snap-align:center;background:#fff;border:2.5px solid #111;box-shadow:9px 9px 0 #111;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px;margin:14px 10px 14px 0}
+body:not(.wsmode) .fc4tape{position:absolute;top:-13px;inset-inline-start:24%;width:96px;height:26px;background:rgba(214,176,98,.45);transform:rotate(-3deg)}
+body:not(.wsmode) .fc4n{font:700 14px/1 'Courier New',monospace;letter-spacing:3px;color:#111;text-align:start}
+body:not(.wsmode) .fc4top{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:start}
+body:not(.wsmode) .fc4p{position:relative;border:2.5px solid #111!important;border-radius:0!important;padding:0;background:#f1eadb;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+body:not(.wsmode) .fc4p img,body:not(.wsmode) .fc4p .fpic{width:100%;height:100%;object-fit:cover;display:block}
+body:not(.wsmode) .fc4tag{position:absolute;inset-inline-start:0;bottom:0;background:#111;color:#fff;font:700 12px/1 'Courier New',monospace;letter-spacing:2px;padding:7px 9px}
+body:not(.wsmode) .fc4h small{display:block;font:700 13px/1 'Courier New',monospace;letter-spacing:2px;color:#777;margin-top:4px}
+body:not(.wsmode) .fc4h b{display:block;font-size:clamp(34px,10vw,52px);line-height:.95;font-weight:900;color:#111;text-transform:uppercase;letter-spacing:-1px;word-break:break-word}
+body:not(.wsmode) .fc4 p{margin:0;font:600 14.5px/1.7 'Courier New',monospace;color:#111}
+html[lang=ar] body:not(.wsmode) .fc4 p{font-family:inherit;font-weight:700}
+body:not(.wsmode) .fc4d{border-top:3px dashed #111}
+body:not(.wsmode) .fc4m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body:not(.wsmode) .fc4t{position:relative;border:2.5px solid #111!important;border-radius:0!important;background:#fff!important;box-shadow:5px 5px 0 #111;padding:14px 6px 10px!important;display:grid!important;grid-template-columns:none!important;justify-items:start;gap:4px!important;text-align:start;cursor:pointer;font:inherit}
+body:not(.wsmode) .fc4t:disabled{opacity:.4}
+body:not(.wsmode) .fc4t em{position:absolute;top:5px;inset-inline-end:5px;width:20px!important;height:20px!important;font-size:11px!important}
+body:not(.wsmode) .fc4t .frmi{width:100%!important;height:34px!important;stroke-width:4!important;margin-bottom:4px}
+body:not(.wsmode) .fc4t b{font-size:15px;font-weight:900;color:#111;line-height:1.1}
+body:not(.wsmode) .fc4t small{font:700 12px/1 'Courier New',monospace;color:#111;letter-spacing:1px}
+body:not(.wsmode) .fc4all{align-self:flex-start;border:0!important;background:none!important;aspect-ratio:auto!important;overflow:visible!important;font-family:inherit;font-weight:900;font-size:24px;line-height:1.2;color:#111;padding:6px 0 8px!important;border-bottom:4px solid #111!important;border-radius:0!important;cursor:pointer;margin-top:8px;display:inline-flex;gap:10px;align-items:center}
+body:not(.wsmode) .fc4all span{font-weight:400}
+
+html[lang=ar] body:not(.wsmode) .fc4t small,html[lang=ar] body:not(.wsmode) .fc4tag,html[lang=ar] body:not(.wsmode) .fc4h small{font-family:inherit;letter-spacing:0}
+body:not(.wsmode) .fc4t{padding-top:30px!important}
+body:not(.wsmode) .fc4t em{top:6px!important;inset-inline-start:6px!important;inset-inline-end:auto!important}
 </style>
 <script>
 (function(){function on(){if(!('IntersectionObserver' in window)){document.documentElement.classList.add('noio');return}
