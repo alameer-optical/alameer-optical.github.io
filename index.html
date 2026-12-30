@@ -1667,6 +1667,23 @@ body:not(.wsmode) #chSort{margin-inline-start:auto}
 @media(min-width:900px){ body:not(.wsmode) .chof{max-width:520px} }
 
 body:not(.wsmode) .chrt{display:none!important}
+
+.ctd{border:1px solid rgba(190,151,79,.4);border-radius:14px;margin:6px 0;width:100%;background:rgba(190,151,79,.04)}
+.ctd>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ctd>summary::-webkit-details-marker{display:none}
+.ctd>summary span{font-weight:800;font-size:16px;color:#111}
+.ctd>summary b{margin-inline-start:auto;font-size:22px;font-weight:900;color:#111}
+.ctd>summary i{width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;margin:0 2px 4px}
+.ctd[open]>summary i{transform:rotate(225deg);margin:4px 2px 0}
+.ctd>summary small{flex-basis:100%;font-size:12px;color:var(--gold);font-weight:600}
+.ctd[open]>summary small{display:none}
+.ctot .ctdb,.ctdb{display:grid!important;grid-template-columns:1fr;justify-content:stretch!important;padding:6px 14px 12px;border-top:1px dashed #e3ddd0;font-size:14px;color:#333;display:grid;gap:2px}
+.ctot .ctdb div,.ctdb div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ctd,.ctdb,.ctdb>div{width:100%;box-sizing:border-box}.ctdb span:last-child{white-space:nowrap}
+.ctdb .sub{color:#777;font-size:13px;padding-top:0}
+.ctdb .neg{color:#2e7d32;font-weight:700}
+.ctdb .tt{font-weight:900;font-size:16px;color:#111;border-top:1px solid #e3ddd0;margin-top:4px;padding-top:8px}
+body:not(.wsmode) .cpayline{border-top:0!important;padding-top:4px!important}
 </style>
 </head>
 <body>
@@ -1834,7 +1851,7 @@ body:not(.wsmode) .chrt{display:none!important}
   <form id="cform" class="cform" hidden novalidate>
     <h4>بيانات الطلب</h4>
     <div class="cst2"><button type="button" class="cback" id="cback"><span class="cbk">‹</span> رجوع للسلة</button><ol class="csteps"><li>السلة</li><li class="on">التوصيل</li></ol></div>
-    <div class="csum"><div class="csumt" id="csumt"></div><p class="cpayline" id="cpayline"></p></div>
+    <div class="csum"><div class="csumt" id="csumt"></div><div class="cpayline" id="cpayline"></div></div>
     <div class="cfs"><div class="cfh">بياناتك</div>
       <div class="fld"><input id="cn" autocomplete="name" placeholder=" " required><label for="cn">الاسم</label></div>
       <div class="fld"><input id="cp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder=" " required><label for="cp">رقم الموبايل</label></div>
@@ -2183,7 +2200,14 @@ function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;
 function cartTotals(){const L=CART.map(line).filter(Boolean),B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),F=bogoFree(L),N=L.reduce((a,l)=>a+l.q,0);return{L,B,A,F,N,pay:A-F,saved:B-A+F}}
 function bogoTimer(){const b=SITE.bogo||{};if(!b.end)return '';const ms=new Date(b.end+'T23:59:59')-new Date();if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+(window.ENG?'d ':'ي '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 
-function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();{const T2=cartTotals();$('csumt').innerHTML=T2.L.slice(0,4).map(l=>'<img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt="">').join('')+(T2.N>4?'<i>+'+(T2.N-4)+'</i>':'')+'<span>'+T2.N+(window.ENG?(T2.N>1?' frames':' frame'):(T2.N>1?' نضارات':' نضارة'))+'</span>'}$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
+function totBox(T){const E=!!window.ENG,J=E?' EGP':' ج',r=(a,b,c)=>'<div'+(c?' class="'+c+'"':'')+'><span>'+a+'</span><span>'+b+'</span></div>';
+ let s=T.L.map(l=>{const lz=l.lz?+l.lz[2]||0:0,fr=l.after-lz;return r(esc((E?'Model ':'موديل ')+l.m.id)+(l.q>1?' × '+l.q:''),num(fr*l.q)+J)+(lz?r('👓 '+esc(l.lz[0]+' · '+l.lz[1])+(l.q>1?' × '+l.q:''),'+ '+num(lz*l.q)+J,'sub'):'')}).join('');
+ if(T.B>T.A)s+=r(E?'Discount':'الخصم','- '+num(T.B-T.A)+J,'neg');
+ if(T.F>0)s+=r(E?'Buy 2, get the 3rd free':'اشتري 2 والتالتة هدية','- '+num(T.F)+J,'neg');
+ if(!WS)s+=r(E?'Shipping':'الشحن',E?'We’ll confirm it when we call you':'بنبلغك بيه لما نكلمك','sub');
+ s+=r(E?'Total':'الإجمالي',num(T.pay)+J,'tt');
+ return '<details class="ctd"><summary><span>'+(E?'Total':'الإجمالي')+'</span><b>'+num(T.pay)+J+'</b><i aria-hidden="true"></i><small>'+(E?'Tap to see the details':'دوس للتفاصيل')+'</small></summary><div class="ctdb">'+(T.B>T.A||T.F>0?r(E?'Before discount':'قبل الخصم',num(T.B)+J,'sub'):'')+s+'</div></details>'}
+function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();{const T2=cartTotals();$('csumt').innerHTML=T2.L.slice(0,4).map(l=>'<img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt="">').join('')+(T2.N>4?'<i>+'+(T2.N-4)+'</i>':'')+'<span>'+T2.N+(window.ENG?(T2.N>1?' frames':' frame'):(T2.N>1?' نضارات':' نضارة'))+'</span>'}$('cpayline').innerHTML=totBox(T);d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
 $('cgob')&&($('cgob').onclick=()=>cartStep(2));$('cback')&&($('cback').onclick=()=>cartStep(1));
 $('cform').addEventListener('submit',()=>{if(WS)return;const g=$('cgov').value,c=$('ccity').value.trim(),a=$('cstr').value.trim();if(g||c||a)$('ca').value=[g,c,a].filter(Boolean).join(' - ');try{localStorage.setItem('amr_cust2',JSON.stringify({g,c,a}))}catch(e){}},true);
 try{const c=JSON.parse(localStorage.getItem('amr_cust2')||'{}');if(c.g)$('cgov').value=c.g;if(c.c)$('ccity').value=c.c;if(c.a)$('cstr').value=c.a}catch(e){}
@@ -2444,11 +2468,11 @@ function drawCart(){
   $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(l.lz?'<small class="clz">👓 '+esc(l.lz[0])+' · '+esc(l.lz[1])+' (+'+num(l.lz[2])+' ج)</small>':'')+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
   if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>عدد القطع</span><span>'+N+'</span></div>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
-  $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
+  {const T0=cartTotals();$('ctot').innerHTML=totBox(T0)+(WS?'<small class="muted">أسعار جملة.</small>':'')}
   $('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;
-  if(!WS){const T=cartTotals(),E=!!window.ENG;if(T.F>0)$('ctot').innerHTML='<div class="cbogo"><b>FREE</b><span>'+(E?'Buy 2, get the 3rd free applied':'عرض اشتري 2 والتالتة هدية اتطبّق')+'<small>- '+num(T.F)+(E?' EGP':' ج')+'</small></span></div>'+$('ctot').innerHTML.replace(/<div class="big"><span>هتدفع<\/span><span>[^<]*<\/span><\/div>/,'<div class="big"><span>هتدفع</span><span>'+num(T.pay)+' ج</span></div>');
-   else if(bogoOn()&&T.N%3!==0)$('ctot').innerHTML='<div class="cbogo dim"><b>FREE</b><span>'+(T.N%3===1?(E?'Add one more frame, and get a 3rd one free':'اشتري واحدة كمان وخد التالتة هدية'):(E?'Add a 3rd frame, it’s on us':'ضيف التالتة وخدها هدية'))+'</span></div>'+$('ctot').innerHTML;
-   $('cgoT').innerHTML=(E?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(E?' EGP':' ج')+'</b>'+(T.saved>0?'<small>'+(E?'You saved ':'وفّرت ')+num(T.saved)+(E?' EGP':' ج')+'</small>':'');$('cgob').textContent=E?'Checkout →':'كمّل الطلب ←';$('cart').classList.remove('st2')}
+  if(!WS){const T=cartTotals(),E=!!window.ENG;
+   if(bogoOn()&&T.N%3!==0)$('ctot').innerHTML='<div class="cbogo dim"><b>FREE</b><span>'+(T.N%3===1?(E?'Add one more frame, and get a 3rd one free':'اشتري واحدة كمان وخد التالتة هدية'):(E?'Add a 3rd frame, it’s on us':'ضيف التالتة وخدها هدية'))+'</span></div>'+$('ctot').innerHTML;
+   $('cgoT').innerHTML=(E?'Total ':'الإجمالي ')+'<b>'+num(T.pay)+(E?' EGP':' ج')+'</b>';$('cgob').textContent=E?'Checkout →':'كمّل الطلب ←';$('cart').classList.remove('st2')}
 }
 $('citems').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=CART[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<=0)CART.splice(+b.dataset.i,1);saveCart();drawCart()});
 const openCart=()=>{drawCart();const d=$('cart');try{d.showModal()}catch(e){d.setAttribute('open','')}};
