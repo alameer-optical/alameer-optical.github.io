@@ -1667,6 +1667,23 @@ body:not(.wsmode) #chSort{margin-inline-start:auto}
 @media(min-width:900px){ body:not(.wsmode) .chof{max-width:520px} }
 
 body:not(.wsmode) .chrt{display:none!important}
+
+body.wsmode .rto,body.wsmode [data-lens],body.wsmode #pvopt{display:none!important}
+
+.ctd{border:1px solid rgba(190,151,79,.4);border-radius:14px;margin:6px 0;width:100%;box-sizing:border-box;background:rgba(190,151,79,.04)}
+.ctd>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ctd>summary::-webkit-details-marker{display:none}
+.ctd>summary span{font-weight:800;font-size:16px}
+.ctd>summary b{margin-inline-start:auto;font-size:22px;font-weight:900}
+.ctd>summary i{display:inline-block;width:8px;height:8px;border:0!important;border-right:2px solid #be974f!important;border-bottom:2px solid #be974f!important;background:none!important;transform:rotate(45deg);transition:transform .2s;margin:0 2px 4px;flex:none}
+.ctd[open]>summary i{transform:rotate(225deg);margin:4px 2px 0}
+.ctd>summary small{flex-basis:100%;font-size:12px;color:#a88a55;font-weight:600}
+.ctd[open]>summary small{display:none}
+.ctot .ctdb{display:grid!important;grid-template-columns:1fr;justify-content:stretch!important;padding:6px 14px 12px;border-top:1px dashed rgba(127,127,127,.35);font-size:14px;gap:2px}
+.ctot .ctdb>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ctot .ctdb span:last-child{white-space:nowrap}
+.ctot .ctdb .sub{opacity:.65;font-size:13px;padding-top:0}
+.ctot .ctdb .tt{font-weight:900;font-size:16px;border-top:1px solid rgba(127,127,127,.35);margin-top:4px;padding-top:8px}
 </style>
 </head>
 <body>
@@ -1927,7 +1944,7 @@ body:not(.wsmode) .chrt{display:none!important}
   <div class="fgrid">
     <div>
       <a class="brand" href="#home"><span class="rtw rtwf" aria-hidden="true">AL-AMEER</span><img class="logo logo-f" data-logo alt="الأمير للنظارات" width="400" height="225"></a>
-      <p style="margin-top:14px;max-width:24em">الأمير للنظارات – بصريات الأمير. نظارات طبية وشمس وعدسات لاصقة في قلب وسط البلد من 1998.</p>
+      <p style="margin-top:14px;max-width:24em">الأمير للنظارات – بصريات الأمير. نظارات طبية وشمس<span class="rto"> وعدسات لاصقة</span> في قلب وسط البلد من 1998.</p>
     </div>
     <div><h3>العنوان</h3><p>32 ش عبد العزيز جاويش، باب اللوق<br>خلف عمارة استراند</p><a class="fbtn" href="https://maps.google.com/?cid=2201315557793846003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>افتح على الخريطة</a></div>
     <div><h3>المواعيد</h3><p>يومياً من 11 الصبح لـ 11 بالليل<br>الحد إجازة</p></div>
@@ -2433,17 +2450,20 @@ function badge(){const n=CART.reduce((a,x)=>a+x.q,0);$('cc').textContent=n;$('cc
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 function pct(){const P=SITE.promo||{};return !WS&&P.on&&+P.pct>0&&CART.some(x=>{const m=CAT.find(y=>y.id===x.id);return m&&m.off&&!m.sp})?+P.pct:0}
 function line(x){const m=CAT.find(y=>y.id===x.id);if(!m)return null;const im=m.im[x.k]||m.im[0];const p=priceOf(m);
-  const lp=x.lz?+x.lz[2]||0:0,before=(p.old||p.now)+lp,after=p.now+lp;
+  const lp=!WS&&x.lz?+x.lz[2]||0:0,before=(p.old||p.now)+lp,after=p.now+lp;
   return{m,im,before,after,fr:p.now,lz:x.lz,q:x.q}}
+function wsTot(L){const r=(a,b,c)=>'<div'+(c?' class="'+c+'"':'')+'><span>'+a+'</span><span>'+b+'</span></div>',N=L.reduce((a,l)=>a+l.q,0),T=L.reduce((a,l)=>a+l.fr*l.q,0);
+ const s=L.map(l=>r('موديل '+esc(l.m.id)+' <small>('+esc(l.im[1])+')</small> × '+l.q,num(l.fr*l.q)+' ج')+r(num(l.fr)+' ج للقطعة','','sub')).join('')+r('عدد القطع',String(N),'sub')+r('الإجمالي',num(T)+' ج','tt');
+ return '<details class="ctd"><summary><span>الإجمالي</span><b>'+num(T)+' ج</b><i aria-hidden="true"></i><small>دوس للتفاصيل</small></summary><div class="ctdb">'+s+'</div></details>'}
 function drawCart(){
   const L=CART.map(line).filter(Boolean);if(WS&&L.length&&navigator.canShare)prepFiles(L);
   if(!L.length){$('cart').classList.remove('st2');$('cgo')&&($('cgo').hidden=true);let sent=null;try{sent=JSON.parse(localStorage.getItem('amr_sent')||'null')}catch(e){}
     const fresh=sent&&Date.now()-sent.t<36e5*24;
     $('citems').innerHTML=(fresh?'<div class="csent"><b>✓ طلبك اتبعت للأمير</b><span>'+sent.n+' نضارة · '+new Date(sent.t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})+'</span><small>السلة اتفضّت بعد ما الطلب اتبعت، عشان تقدر تبدأ طلب جديد. لو عايز تضيف حاجة على الطلب ابعتها على نفس محادثة الواتساب.</small></div>':'')+'<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
   $('cn').required=$('cp').required=!WS;$('cgo')&&($('cgo').hidden=!!WS);
-  $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(l.lz?'<small class="clz">👓 '+esc(l.lz[0])+' · '+esc(l.lz[1])+' (+'+num(l.lz[2])+' ج)</small>':'')+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
+  $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(l.m.id)+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(!WS&&l.lz?'<small class="clz">👓 '+esc(l.lz[0])+' · '+esc(l.lz[1])+' (+'+num(l.lz[2])+' ج)</small>':'')+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
-  if(WS&&!SITE.wsShow){$('ctot').innerHTML='<div class="big"><span>عدد القطع</span><span>'+N+'</span></div>';$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
+  if(WS){$('ctot').innerHTML=wsTot(L);$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
   $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
   $('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;
   if(!WS){const T=cartTotals(),E=!!window.ENG;if(T.F>0)$('ctot').innerHTML='<div class="cbogo"><b>FREE</b><span>'+(E?'Buy 2, get the 3rd free applied':'عرض اشتري 2 والتالتة هدية اتطبّق')+'<small>- '+num(T.F)+(E?' EGP':' ج')+'</small></span></div>'+$('ctot').innerHTML.replace(/<div class="big"><span>هتدفع<\/span><span>[^<]*<\/span><\/div>/,'<div class="big"><span>هتدفع</span><span>'+num(T.pay)+' ج</span></div>');
@@ -2469,7 +2489,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();if(!WS&&!$('cform').
   try{localStorage.setItem('amr_cust',JSON.stringify({cn:$('cn').value,cp:$('cp').value,ca:$('ca').value}))}catch(x){}
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0);
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
-  if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\n\n'}else{
+  if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\nالإجمالي: '+num(L.reduce((a,l)=>a+l.fr*l.q,0))+' ج\n\n'}else{
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.lz?'👓 بالعدسات: '+l.lz[0]+' – '+l.lz[1]+' ('+num(l.lz[2])+' ج)\n   ':'')+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
   {const F=bogoFree(L);if(A<B||F)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n'+(A<B?'الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n':'')+(F?'عرض اشتري 2 والتالتة هدية: - '+num(F)+' ج\n':'')+'الإجمالي بعد الخصم: '+num(A-F)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}}
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
