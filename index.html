@@ -1707,6 +1707,10 @@ body.wsmode .nwbp img{width:58px;height:44px;object-fit:cover;border-radius:10px
 body.wsmode .nwbp img:first-child{margin-inline-start:0}
 body.wsmode .nwb>i{font-style:normal;font-size:20px;font-weight:900;color:#e8cd8a;flex:none}
 @media (max-width:520px){body.wsmode .nwbp img:nth-child(n+3){display:none}body.wsmode .nwbp img{width:50px;height:38px}body.wsmode .nwbt b{font-size:16px}}
+
+body.wsmode .wrow button[data-ck="n"][aria-pressed="false"]{animation:wsallbeat 1.6s ease-in-out infinite;position:relative;border-color:#be974f!important;font-weight:800}
+@keyframes wsallbeat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(190,151,79,.55)}50%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(190,151,79,0)}}
+@media (prefers-reduced-motion:reduce){body.wsmode .wrow button[data-ck="n"][aria-pressed="false"]{animation:none}}
 </style>
 </head>
 <body>
@@ -2069,7 +2073,7 @@ function renderShapes(){
 $('shapes').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;fshp=null;shape=c.dataset.s;shown=STEP;$('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));rerender()});
 $('moreb').onclick=()=>{shown+=STEP;render()};
 /* المودال */
-function trk(n,p){try{if(/github\.io$|alameeroptical\.com$/.test(location.hostname))gtag('event',n,Object.assign({section:WS?'wholesale':'retail'},p||{}))}catch(e){}}
+function trk(n,p){try{if(/github\.io$|alameeroptical\.com$/.test(location.hostname)){p=Object.assign({section:WS?'wholesale':'retail'},p||{});if(n==='view_model'&&p.model)p.page_location=location.origin+'/m/'+(WS?'w/':'r/')+encodeURIComponent(p.model);gtag('event',n,p)}}catch(e){}}
 function pvGrp(m,k){const X='صورة إضافية';let col=(m.im[k]||m.im[0])[1];if(col===X)col=(PV&&PV.id===m.id&&PV.col)||((m.im.find(x=>x[1]!==X)||[])[1]);const idx=m.im.map((x,j)=>x[1]===col?j:-1).filter(j=>j>=0).concat(m.im.map((x,j)=>x[1]===X?j:-1).filter(j=>j>=0));return{col,idx}}
 function open(id,k){trk('view_model',{model:id});
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
@@ -2416,7 +2420,7 @@ function wsDraw(){
     h+=P('👓','رجالي ولا حريمي','',tiles(['m','w','k'].map(x=>['wg',x,GN[x],inT.filter(m=>catOf(m).includes(x))])),'g-gen');
     h+=P('📦','كل ال'+TN[WSP.t].split(' ')[0],'',fb('wall','1','كل الموديلات',inT),'g-all');
     f.innerHTML=h;return}
-  const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?(WSP.n===2?(lastDay()===new Date(Date.now()+2*36e5).toISOString().slice(0,10)?'نزل النهارده':'آخر حاجة نزلت'):'أحدث الموديلات'):lab)+' · '+L.length+' موديل';
+  const L=wsList();if(WSP.n)L.sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));else{const PP=SITE.pop||{};L.sort((a,b)=>(PP[b.id]||0)-(PP[a.id]||0))}$('wst').textContent=(WSP.n&&!WSP.t&&parts.length===1?(WSP.n===2?(lastDay()===new Date(Date.now()+2*36e5).toISOString().slice(0,10)?'نزل النهارده':'آخر حاجة نزلت'):'أحدث الموديلات'):lab)+' · '+L.length+' موديل';
   {const T=inTyp(),cnt2=(k,v)=>CAT.filter(m=>{const o=Object.assign({},WSP,{[k]:v});return (!o.cl||hasCol(m,o.cl))&&(!o.gp||m.gc===o.gp)&&(!o.t||typeOf(m)===o.t)&&(!o.n||isNew(m))&&(!o.mt||matOf(m)===o.mt)&&(!o.g||catOf(m).includes(o.g))&&(!o.pr||wsPrice(m)===o.pr)}).length;
    const row=(k,title,opts,all)=>{const vis=opts.filter(o=>all||!o[0]||cnt2(k,o[0])||WSP[k]===o[0]);if(vis.length<2)return '';return '<div class="wrow"><span>'+title+'</span><div>'+vis.map(o=>'<button type="button" data-ck="'+k+'" data-cv="'+esc(o[0])+'" aria-pressed="'+(String(WSP[k]||'')===String(o[0]))+'">'+esc(o[1])+'</button>').join('')+'</div></div>'};
    let h='';
@@ -2443,7 +2447,7 @@ $('wsv').addEventListener('click',e=>{
   else if(d.add!==undefined){const k=+d.k||0,f=CART.find(x=>x.id===d.add&&x.k===k);if(f)f.q++;else CART.push({id:d.add,k,q:1});try{localStorage.removeItem('amr_sent')}catch(x){}saveCart();b.classList.add('on');b.textContent='✓';const cb=$('cartb');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');const tl=CART.reduce((a,x)=>a+x.q,0);toast('اتضافت للسلة ✓ (في السلة '+tl+')');return}
   else if(d.qid!==undefined){gqDo(d.qid,+d.qk||0,+d.qd);return}
   else if(d.id&&b.classList.contains('gimg')){wlbOpen(d.id,+d.k||0);try{history.pushState({ws:WSP,lb:1},'')}catch(x){}}
-  else if(d.id){wsGo(Object.assign({},WSP,{mo:d.id}))}
+  else if(d.id){trk('view_model',{model:d.id});wsGo(Object.assign({},WSP,{mo:d.id}))}
 });
 addEventListener('popstate',e=>{if(!WS)return;const st=e.state||{};{const lb=$('wlb');if(lb&&lb.open){lb._pop=1;lb.close()}}if(st.lb)return;const pv=$('pv');if(pv.open){pv._pop=1;pv.close()}if(st.pv)return;WSP=st.ws||{};wsDraw()});
 {const d=$('wlb');d.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.ls){wlbStep(+b.dataset.ls);return}if(b&&b.dataset.qid!==undefined){gqDo(b.dataset.qid,+b.dataset.qk||0,+b.dataset.qd);return}if(e.target.closest('#wlbq'))return;if(b&&b.classList.contains('wlbz')){zToggle();return}if(d._drag){d._drag=0;return}if(b){d.close();return}if(e.target===d||e.target.id==='wlbw'||e.target.classList.contains('wls'))zTap(e)});
