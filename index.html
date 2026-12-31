@@ -2067,7 +2067,7 @@ function card(m,i){
   const TOPS=(SITE.top||[]).map(String),bsl=TOPS.includes(String(m.id));
   const th=m.im.filter((x,j)=>x[1]!=='صورة إضافية'&&m.im.findIndex(y=>y[1]===x[1])===j).slice(0,5).map(x=>'<i data-k="'+m.im.indexOf(x)+'"><img loading="lazy" decoding="async" src="'+esc(BASE+m.d+'/'+x[0]+'_t.webp')+'" alt=""></i>').join('');
   const SO=soAll(m);return '<div class="pcw'+(SO?' so':'')+'"><button class="pc" type="button" data-id="'+esc(m.id)+'">'+(SO?SOB:'')+(p.old?'<span class="off">'+(p.pct?'-'+p.pct+'%':'عرض')+'</span>':'')+
-   (bsl?'<span class="bsl">الأكثر مبيعاً</span>':(isNew(m)?'<span class="nw">'+(window.ENG?'New':'جديد')+'</span>':''))+'<span class="ph"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(RN(m.id))+'"></span><span class="bd"><b>موديل '+esc(RN(m.id))+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.map(LN).join(', '))+'</span><span class="cths">'+th+'</span><span class="prc">'+priceHTML(p)+'</span></span></button><button type="button" class="pcadd" data-add="'+esc(m.id)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span>أضف للطلب</span></button></div>';
+   (bsl?'<span class="bsl">الأكثر مبيعاً</span>':(isNew(m)?'<span class="nw">'+(window.ENG?'New':'جديد')+'</span>':''))+'<span class="ph"><img loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="موديل '+esc(RN(m.id))+'"></span><span class="bd"><b>'+esc(RN(m.id))+'</b><span class="mt">'+cs.length+' ألوان · '+esc(cs.map(LN).join(', '))+'</span><span class="cths">'+th+'</span><span class="prc">'+priceHTML(p)+'</span></span></button><button type="button" class="pcadd" data-add="'+esc(m.id)+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/></svg><span>أضف للطلب</span></button></div>';
 }
 function render(){
   $('grid').innerHTML=list.slice(0,shown).map(card).join('')||(!WS&&!q?'<div class="csoon"><b>COMING SOON</b><span>'+(window.ENG?'New frames are on the way. Stay tuned!':'موديلات جديدة جاية قريب، تابعنا!')+'</span></div>':'<p class="muted">مفيش نظارات بالبحث ده.</p>');
@@ -2080,7 +2080,7 @@ function renderBest(){
   const sec=$('best');
   if(ms.length<10){sec.hidden=true;return}
   sec.hidden=false;
-  $('bs').innerHTML=ms.slice(0,10).map((m,i)=>'<li><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><span class="bd"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="m">موديل '+esc(RN(m.id))+'</span><span class="prc">'+priceHTML(priceOf(m))+'</span></span></button></li>').join('');
+  $('bs').innerHTML=ms.slice(0,10).map((m,i)=>'<li><button type="button" data-id="'+esc(m.id)+'"><img loading="lazy" src="'+esc(thumb(m))+'" alt="موديل '+esc(m.id)+'"><span class="bd"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="m">'+esc(RN(m.id))+'</span><span class="prc">'+priceHTML(priceOf(m))+'</span></span></button></li>').join('');
 }
 const cnt=(g,t)=>CAT.filter(m=>(!g||catOf(m).includes(g))&&(!t||typeOf(m)===t)).length;
 function renderTabs(){
@@ -2114,7 +2114,7 @@ function trk(n,p){try{if(/github\.io$|alameeroptical\.com$/.test(location.hostna
 function pvGrp(m,k){const X='صورة إضافية';let col=(m.im[k]||m.im[0])[1];if(col===X)col=(PV&&PV.id===m.id&&PV.col)||((m.im.find(x=>x[1]!==X)||[])[1]);const idx=m.im.map((x,j)=>x[1]===col?j:-1).filter(j=>j>=0).concat(m.im.map((x,j)=>x[1]===X?j:-1).filter(j=>j>=0));return{col,idx}}
 function open(id,k){trk('view_model',{model:id});
   const m=CAT.find(x=>x.id===id);if(!m)return;k=k||0;const im=m.im[k];const p=priceOf(m);
-  $('pvt').textContent='موديل '+RN(m.id)+(WS?' · '+LN(m.sh):'');
+  $('pvt').textContent=(WS?'موديل ':'')+RN(m.id)+(WS?' · '+LN(m.sh):'');
   const pi=$('pvimg'),big=BASE+m.d+'/'+im[0]+'.webp';if(WS){const bl=$('pvbgl');bl.style.backgroundImage='url("'+big+'")';bl.classList.add('on')}pi.alt='موديل '+RN(m.id)+' '+im[1];
   if(pi.dataset.big!==big){
     const same=PV&&PV.id===id&&$('pv').open,dir=same?((k>PV.k)?1:-1):0;
@@ -2219,7 +2219,7 @@ function renderFaces(){const tr=$('ftrack');if(!tr||WS)return;const E=!!window.E
 $('ftrack')&&$('ftrack').addEventListener('click',e=>{const md=e.target.closest('.fc4mod');if(md){open(md.dataset.id,0);try{auto()}catch(x){}return}const c=e.target.closest('.fc3p,.fc3r');if(!c)return;const f=FACES.find(x=>x[0]===c.dataset.f);fshp={id:f[0],s:f[4],en:f[1],ar:f[2]};shape=c.dataset.sh||'';shown=STEP;rerender();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 
 function pvPage(m,k){if(WS)return;const E=!!window.ENG,p=priceOf(m),im=m.im[k];
- $('pvbr').textContent=E?'FRAME':'نضارة';$('pvh').textContent=RN(m.id);$('pvhp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>';
+ $('pvbr').textContent='';$('pvbr').hidden=true;$('pvh').textContent=RN(m.id);$('pvhp').innerHTML='<span class="prc">'+priceHTML(p)+'</span>';
  const nc=new Set(m.im.filter(x=>x[1]!=='صورة إضافية').map(x=>x[1])).size||1;$('pvsl').innerHTML='<b>'+nc+' '+(E?(nc>1?'COLOURS':'COLOUR'):(nc>1?'ألوان':'لون'))+'</b>'+(m.im.length>1?'<span>· '+(E?'SWIPE →':'اسحب ←')+'</span>':'');
  pvNav(m,k);$('pvbi').src=BASE+m.d+'/'+im[0]+'_t.webp';$('pvbn').textContent=m.id;$('pvbp').innerHTML=priceHTML(p);pvBar()}
 function pvBar(){if(WS||!PV)return;const E=!!window.ENG,T=cartTotals(),inC=CART.some(x=>x.id===PV.id&&x.k===PV.k&&!x.lz);{const so=soK(CAT.find(x=>x.id===PV.id),PV.k);$('pv').classList.toggle('pvso',so);let sl=$('pvsol');if(!sl){sl=document.createElement('b');sl.id='pvsol';sl.className='pvsol';sl.textContent='SOLD OUT';$('pvbar').appendChild(sl)}}
@@ -2529,7 +2529,7 @@ function drawCart(){
     const fresh=sent&&Date.now()-sent.t<36e5*24;
     $('citems').innerHTML=(fresh?'<div class="csent"><b>✓ طلبك اتبعت للأمير</b><span>'+sent.n+' نضارة · '+new Date(sent.t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'})+'</span><small>السلة اتفضّت بعد ما الطلب اتبعت، عشان تقدر تبدأ طلب جديد. لو عايز تضيف حاجة على الطلب ابعتها على نفس محادثة الواتساب.</small></div>':'')+'<p class="cempty">السلة فاضية.<br>افتح أي نضارة ودوس "ضيفها للسلة".</p>';$('ctot').innerHTML='';$('cform').hidden=true;return}
   $('cn').required=$('cp').required=!WS;$('cgo')&&($('cgo').hidden=!!WS);
-  $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>موديل '+esc(RN(l.m.id))+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(!WS&&l.lz?'<small class="clz">👓 '+esc(l.lz[0])+' · '+esc(l.lz[1])+' (+'+num(l.lz[2])+' ج)</small>':'')+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
+  $('citems').innerHTML=(WS?'<p class="wsrv">راجع اللي اخترته 👇</p>':'')+L.map((l,i)=>'<div class="ci"><img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt=""><div><b>'+(WS?'موديل ':'')+esc(RN(l.m.id))+'</b><small>'+esc(LN(l.im[1]))+'</small>'+(!WS&&l.lz?'<small class="clz">👓 '+esc(l.lz[0])+' · '+esc(l.lz[1])+' (+'+num(l.lz[2])+' ج)</small>':'')+(WS&&!SITE.wsShow?'':'<div class="pr2">'+(l.after<l.before?'<s>'+num(l.before)+'</s>':'')+'<b>'+num(l.after)+' ج</b></div>')+'</div><div class="qty"><button type="button" data-i="'+i+'" data-d="1" aria-label="زوّد">+</button><span>'+l.q+'</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="قلّل">−</button></div></div>').join('');
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),N=L.reduce((a,l)=>a+l.q,0);
   if(WS){$('ctot').innerHTML=wsTot(L);$('cform').hidden=false;$('cdone').hidden=true;$('cpay').hidden=true;return}
   $('ctot').innerHTML='<div><span>'+N+' نضارة</span><span>'+(A<B?'<s>'+num(B)+' ج</s>':num(B)+' ج')+'</span></div>'+(A<B?'<div class="dis"><span>الخصم'+(pct()?' ('+pct()+'%)':'')+'</span><span>- '+num(B-A)+' ج</span></div>':'')+'<div class="big"><span>هتدفع</span><span>'+num(A)+' ج</span></div><small class="muted">'+(WS?'أسعار جملة. ':'')+'مصاريف الشحن بنبلغك بيها لما نكلمك.</small>';
@@ -2597,7 +2597,7 @@ async function wsShareOrder(L,t){
 }
 function showOrder(code){code=String(code).split('&')[0];try{if(localStorage.getItem('amr_staff_key')){location.replace('/prep/#o='+encodeURIComponent(code));return}}catch(e){}
   const items=code.split('_').map(x=>{const[a,b,c]=x.split('.');const m=ALL.find(y=>y.id===a);return m?{m,im:m.im[+b]||m.im[0],q:+c||1}:null}).filter(Boolean);
-  $('ordg').innerHTML=items.map((x,i)=>'<figure'+(soK(x.m,x.m.im.indexOf(x.im))?' class="oso"':'')+'><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(RN(x.m.id))+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption>'+'</figure>').join('');
+  $('ordg').innerHTML=items.map((x,i)=>'<figure'+(soK(x.m,x.m.im.indexOf(x.im))?' class="oso"':'')+'><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') '+(WS?'موديل ':'')+esc(RN(x.m.id))+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption>'+'</figure>').join('');
 
   $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
 
