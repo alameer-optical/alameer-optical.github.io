@@ -1743,6 +1743,11 @@ body.wsmode .g-pr small.prm{display:inline-block!important;background:#f1ede3;co
 body.wsmode .kdb{position:absolute;z-index:6;top:10px;inset-inline-end:10px;background:#fff3d6;color:#7a5410;border:1px solid #e9c77a;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;box-shadow:0 3px 8px -4px rgba(0,0,0,.3)}
 body.wsmode .kdn b{display:inline!important;font-size:inherit!important;margin:0!important}
 body.wsmode .kdn{grid-column:1/-1;line-height:1.7;margin:0 0 6px;padding:10px 14px;border-radius:14px;background:#fff8e6;border:1px solid #f0d9a4;color:#6b4c12;font-size:14px;text-align:center}
+
+.osob{display:block;width:calc(100% - 28px);margin:0 14px 14px;font:inherit;font-weight:800;font-size:15px;padding:13px;border-radius:14px;border:1.5px solid #e6e1d6;background:#fff;color:#151412;cursor:pointer}
+.osob.on{background:#151412;color:#fff;border-color:#151412}
+.osob:disabled{opacity:.55}
+figure.oso img{opacity:.45;filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -2597,7 +2602,14 @@ async function wsShareOrder(L,t){
 }
 function showOrder(code){
   const items=code.split('_').map(x=>{const[a,b,c]=x.split('.');const m=ALL.find(y=>y.id===a);return m?{m,im:m.im[+b]||m.im[0],q:+c||1}:null}).filter(Boolean);
-  $('ordg').innerHTML=items.map((x,i)=>'<figure><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption></figure>').join('');
+  let STF='';try{STF=localStorage.getItem('amr_staff_pin')||''}catch(e){}const ADM=(()=>{try{return !!localStorage.getItem('amr_admin_v1')}catch(e){return false}})();
+  $('ordg').innerHTML=items.map((x,i)=>'<figure'+(soK(x.m,x.m.im.indexOf(x.im))?' class="oso"':'')+'><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption>'+(STF||ADM?'<button type="button" class="osob'+(soK(x.m,x.m.im.indexOf(x.im))?' on':'')+'" data-oid="'+esc(x.m.id)+'" data-ocol="'+esc(x.im[1])+'">'+(soK(x.m,x.m.im.indexOf(x.im))?'⛔ Sold out · دوس علشان ترجّعه متاح':'Sold out · اللون ده خلص')+'</button>':'')+'</figure>').join('');
+  if(STF||ADM)$('ordg').onclick=async e=>{const b=e.target.closest('.osob');if(!b||b.disabled)return;let pin='';try{pin=localStorage.getItem('amr_staff_pin')||''}catch(x){}if(!pin){pin=(prompt('اكتب كود الموظفين')||'').trim();if(!pin)return}
+    const on=!b.classList.contains('on');b.disabled=true;try{const r=await fetch('https://alameer-stock.paulasaber98.workers.dev/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,id:b.dataset.oid,col:b.dataset.ocol,on})});
+      if(r.status===403){try{localStorage.removeItem('amr_staff_pin')}catch(x){}toast('الكود غلط، جرّب تاني');return}if(!r.ok)throw 0;try{localStorage.setItem('amr_staff_pin',pin)}catch(x){}
+      const m=ALL.find(y=>y.id===b.dataset.oid);if(m){m.soc=(m.soc||[]).filter(c=>c!==b.dataset.ocol);if(on)m.soc.push(b.dataset.ocol)}
+      b.classList.toggle('on',on);b.closest('figure').classList.toggle('oso',on);b.textContent=on?'⛔ Sold out · دوس علشان ترجّعه متاح':'Sold out · اللون ده خلص';toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓')}
+    catch(x){toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}finally{b.disabled=false}};
   $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
   try{if((localStorage.getItem('amr_admin_v1')||localStorage.getItem('amr_staff_pin'))&&!$('ordprep')){const b=document.createElement('a');b.id='ordprep';b.className='ordprep';b.href='/prep/#o='+encodeURIComponent(code);b.textContent='📦 جهّز الطلب ده (للمحل بس)';$('ordv').querySelector('.ordh').after(b)}}catch(e){}
 }
@@ -2646,7 +2658,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   $('abt').textContent=s.aboutTitle||'';$('abp').textContent=s.about||'';
   
   renderTabs();renderShapes();rerender();
-  fetch('https://alameer-stock.paulasaber98.workers.dev/so',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(S=>{if(!S)return;let ch=0;ALL.forEach(m=>{if((S.m||[]).includes(m.id)&&!m.so){m.so=true;ch=1}const c=(S.c||{})[m.id];if(c&&c.length){m.soc=Array.from(new Set((m.soc||[]).concat(c)));ch=1}});if(!ch)return;try{if(WS){if(typeof wsDraw==='function'&&!$('wsv').hidden)wsDraw()}else{rerender();if(PV)pvBar()}}catch(e){}try{saveCart()}catch(e){}}).catch(()=>{});
+  fetch('https://alameer-stock.paulasaber98.workers.dev/so',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(S=>{if(!S)return;let ch=0;ALL.forEach(m=>{if((S.m||[]).includes(m.id)&&!m.so){m.so=true;ch=1}const c=(S.c||{})[m.id];if(c&&c.length){m.soc=Array.from(new Set((m.soc||[]).concat(c)));ch=1}});if(!ch)return;try{if(/^#o=/.test(location.hash))showOrder(decodeURIComponent(location.hash.slice(3)))}catch(e){}try{if(WS){if(typeof wsDraw==='function'&&!$('wsv').hidden)wsDraw()}else{rerender();if(PV)pvBar()}}catch(e){}try{saveCart()}catch(e){}}).catch(()=>{});
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#c=/.test(location.hash)&&!WS){const c=location.hash.slice(3);history.replaceState(null,'',location.pathname);const go=n=>{const b=document.querySelector('#catnav [data-c="'+c+'"]');if(b&&CAT.length)b.click();else if(n<40)setTimeout(()=>go(n+1),150)};go(0)}
   if(/^#p=/.test(location.hash)&&!WS){const v=decodeURIComponent(location.hash.slice(3)),mm=v.match(/^(.*?)(?:\.(\d+))?$/);if(CAT.some(x=>x.id===mm[1])){history.replaceState(null,'',location.pathname);setTimeout(()=>open(mm[1],+(mm[2]||0)),50)}}
