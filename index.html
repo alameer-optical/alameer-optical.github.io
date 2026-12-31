@@ -1740,16 +1740,10 @@ body.wsmode .g-pr small.prm{display:inline-block!important;background:#f1ede3;co
 
 .ordprep{display:block;margin:10px 0 14px;text-align:center;background:#151412;color:#e8cd8a;font-weight:800;padding:12px;border-radius:14px;text-decoration:none}
 
-body.wsmode .kdb{position:absolute;z-index:6;top:10px;inset-inline-end:10px;background:#fff3d6;color:#7a5410;border:1px solid #e9c77a;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;box-shadow:0 3px 8px -4px rgba(0,0,0,.3)}
 body.wsmode .kdn b{display:inline!important;font-size:inherit!important;margin:0!important}
 body.wsmode .kdn{grid-column:1/-1;line-height:1.7;margin:0 0 6px;padding:10px 14px;border-radius:14px;background:#fff8e6;border:1px solid #f0d9a4;color:#6b4c12;font-size:14px;text-align:center}
 
-.osob{display:block;width:calc(100% - 28px);margin:0 14px 14px;font:inherit;font-weight:800;font-size:15px;padding:13px;border-radius:14px;border:1.5px solid #e6e1d6;background:#fff;color:#151412;cursor:pointer}
-.osob.on{background:#151412;color:#fff;border-color:#151412}
-.osob:disabled{opacity:.55}
-figure.oso img{opacity:.45;filter:grayscale(.6)}
 
-.ordbx{display:flex;gap:8px;margin:10px 0 14px}.ordbx .ordprep{flex:1;margin:0;border:0;font:inherit;font-weight:800;cursor:pointer}.ordbx .ordprep.ln{background:#fff;color:#151412;border:1.5px solid #e6e1d6}
 </style>
 </head>
 <body>
@@ -2203,7 +2197,6 @@ const FRM={'مستطيل':'<rect x="5" y="13" width="48" height="24" rx="5"/><re
  'كات آي':'<path d="M5 12Q30 4 55 9Q54 36 30 40Q8 38 5 12z"/><path d="M115 12Q90 4 65 9Q66 36 90 40Q112 38 115 12z"/>',
  'أفياتور':'<path d="M8 9Q30 5 52 9Q54 30 36 41Q14 44 8 9z"/><path d="M112 9Q90 5 68 9Q66 30 84 41Q106 44 112 9z"/><path d="M8 9Q60 1 112 9" class="fb"/>',
  'بيضاوي':'<ellipse cx="31" cy="25" rx="23" ry="16"/><ellipse cx="89" cy="25" rx="23" ry="16"/>'};
-const frmSVG=sh=>'<svg viewBox="0 0 120 50" class="frmi" aria-hidden="true">'+(FRM[sh]||FRM['مستطيل'])+'<path d="M53 22q7-5 14 0" class="brg"/></svg>';
 const SKIN=['#e8c4a0','#d9a983','#f0d2b6','#c98f68','#e4b991','#f3d9c1'],HAIR=['#2b211c','#3a2a20','#1c1a19','#4a3426','#2b211c','#5a3d2b'];
 function facePic(f,i){const sk=SKIN[i%6],hr=HAIR[i%6],fs=f[4][0];
  return '<svg class="fpic" viewBox="0 0 200 230" aria-hidden="true"><defs><clipPath id="fhc'+i+'"><rect x="0" y="0" width="200" height="88"/></clipPath><radialGradient id="fbg'+i+'" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#eadfc6"/></radialGradient></defs>'+
@@ -2267,7 +2260,6 @@ $('chOf')&&($('chOf').onclick=e=>{e.preventDefault();openCart()});
 function bogoOn(){const b=SITE.bogo||{};return !WS&&!!b.on&&(!b.end||new Date(b.end+'T23:59:59')>new Date())}
 function bogoFree(L){if(!bogoOn())return 0;const u=[];L.forEach(l=>{for(let i=0;i<l.q;i++)u.push(l.fr!=null?l.fr:l.after)});u.sort((a,b)=>b-a);let f=0;for(let i=2;i<u.length;i+=3)f+=u[i];return f}
 function cartTotals(){const L=CART.map(line).filter(Boolean),B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0),F=bogoFree(L),N=L.reduce((a,l)=>a+l.q,0);return{L,B,A,F,N,pay:A-F,saved:B-A+F}}
-function bogoTimer(){const b=SITE.bogo||{};if(!b.end)return '';const ms=new Date(b.end+'T23:59:59')-new Date();if(ms<=0)return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return (d?d+(window.ENG?'d ':'ي '):'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 
 function cartStep(n){const d=$('cart');if(WS)return;d.classList.toggle('st2',n===2);if(n===2){try{cardSetup()}catch(e){}const T=cartTotals();{const T2=cartTotals();$('csumt').innerHTML=T2.L.slice(0,4).map(l=>'<img src="'+BASE+esc(l.m.d)+'/'+esc(l.im[0])+'_t.webp" alt="">').join('')+(T2.N>4?'<i>+'+(T2.N-4)+'</i>':'')+'<span>'+T2.N+(window.ENG?(T2.N>1?' frames':' frame'):(T2.N>1?' نضارات':' نضارة'))+'</span>'}$('cpayline').innerHTML=(window.ENG?'You pay ':'هتدفع ')+'<b>'+num(T.pay)+(window.ENG?' EGP':' ج')+'</b>'+(T.saved>0?(window.ENG?' · You saved ':' · وفّرت ')+num(T.saved)+(window.ENG?' EGP':' ج'):'');d.querySelector('.cform').scrollTop=0;setTimeout(()=>$('cp').focus({preventScroll:true}),200)}}
 $('cgob')&&($('cgob').onclick=()=>cartStep(2));$('cback')&&($('cback').onclick=()=>cartStep(1));
@@ -2616,25 +2608,6 @@ $('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length
   const files=await prepFiles(L);
   if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,text:t});markSent();CART=[];saveCart();drawCart();toast('الصور اتبعتت ✓ والسلة اتفضّت')}catch(e){}}
   else toast('موبايلك مش بيدعم إرسال الصور، استخدم الزرار الأخضر');};
-function payStep(t,A,P,methods){
-  $('cform').hidden=true;$('cpay').hidden=false;
-  $('cpship').textContent=num(P.ship)+' ج';$('cprest').textContent='الباقي ('+num(A)+' ج) بتدفعه للمندوب لما تستلم النضارة.';
-  const cp=(v)=>'<button type="button" class="cpcopy" data-copy="'+esc(v)+'">نسخ</button>';
-  const M={insta:['إنستاباي','<b dir="ltr">'+esc(P.insta)+'</b>'+cp(P.insta)+(P.instaL?'<a class="cpgo" href="'+esc(P.instaL)+'" target="_blank" rel="noopener">افتح إنستاباي وادفع</a>':'')],
-    wallet:['فودافون كاش / محفظة','<b dir="ltr">'+esc(P.wallet)+'</b>'+cp(P.wallet)],
-    card:['كارت (فيزا / ميزة)','<a class="cpgo" href="'+esc(P.card)+'" target="_blank" rel="noopener">ادفع بالكارت</a>']};
-  $('cpm').innerHTML=methods.map((k,i)=>'<label class="cpo"><input type="radio" name="cpw" value="'+k+'"'+(i?'':' checked')+'><span><em>'+M[k][0]+'</em>'+M[k][1]+'</span></label>').join('');
-  $('cpdone').onclick=()=>{const k=(document.querySelector('input[name=cpw]:checked')||{}).value||methods[0];
-    const tt=t+'\n✅ دفعت مصاريف الشحن: '+num(P.ship)+' ج عن طريق '+M[k][0]+'\nالباقي عند الاستلام: '+num(A)+' ج\n(هبعت صورة التحويل هنا)';
-    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(tt);
-    $('cpay').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').querySelector('b').textContent='طلبك اتبعت ✓ ابعت صورة التحويل في نفس المحادثة';
-    markSent();CART=[];saveCart();location.href=url};
-  $('cpskip').onclick=()=>{const tt=t+'\n🚚 الشحن ('+num(P.ship)+' ج) هيتدفع مع الطلب عند الاستلام\nالإجمالي عند الاستلام: '+num(A+ +P.ship)+' ج';
-    const url='https://wa.me/'+WA+'?text='+encodeURIComponent(tt);
-    $('cpay').hidden=true;$('cdone').hidden=false;$('cwa').href=url;$('cdone').querySelector('b').textContent='طلبك اتبعت ✓';
-    markSent();CART=[];saveCart();location.href=url};
-  $('cpback').onclick=()=>{$('cpay').hidden=true;$('cform').hidden=false};
-}
 $('cpm').addEventListener('click',e=>{const b=e.target.closest('.cpcopy');if(!b)return;const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('اتنسخ ✓')).catch(()=>{prompt('انسخ:',v)})});
 try{const sn=JSON.parse(sessionStorage.getItem('amr_sent_seen')||'0'),st=JSON.parse(localStorage.getItem('amr_sent')||'null');if(st&&st.t!==sn&&Date.now()-st.t<36e5*24){sessionStorage.setItem('amr_sent_seen',JSON.stringify(st.t));setTimeout(()=>toast('✓ طلبك اتبعت، والسلة اتفضّت'),1200)}}catch(e){}
 function pvIn(){try{pvBar()}catch(e){}if(!PV)return;const m=CAT.find(x=>x.id===PV.id);if(!m)return;const here=CART.filter(x=>x.id===PV.id),n=here.reduce((a,x)=>a+x.q,0),tot=CART.reduce((a,x)=>a+x.q,0);

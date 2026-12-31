@@ -17,7 +17,6 @@ main{max-width:640px;margin:auto;padding:14px 14px 90px}
 h2{margin:0 0 8px;font-size:18px}
 .hint{color:#777;font-size:13px;margin:0 0 10px;line-height:1.6}
 textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
-#pin{font-size:22px;text-align:center;letter-spacing:.3em}
 .row{display:flex;gap:8px;margin-top:10px}
 .btn{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:999px;border:0;cursor:pointer}
 .dk{background:#151412;color:#e8cd8a}.ln{background:#fff;border:1.5px solid var(--line)}
@@ -55,14 +54,8 @@ textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.
 </style>
 </head>
 <body>
-<header><b>📦 تجهيز الطلبات</b><span id="out" hidden></span></header>
+<header><b>📦 تجهيز الطلبات</b></header>
 <main>
-  <section class="card" id="pinv" hidden>
-    <h2>كود الموظفين</h2>
-    <p class="hint">اكتب الكود مرة واحدة على الموبايل ده، وبعد كده مش هيطلبه تاني.</p>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
-    <div class="row"><button class="btn dk" type="button" id="pinok">دخول</button></div>
-  </section>
 
   <section id="appv" hidden>
     <div class="card" id="pastec">
@@ -203,13 +196,7 @@ $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;const old=b.textCont
   catch(e){toast('حصلت مشكلة في تجهيز الفاتورة، جرّب تاني')}
   finally{b.disabled=false;b.textContent=old}};
 
-function showPin(){$('pinv').hidden=false;$('appv').hidden=true;$('out').hidden=true;setTimeout(()=>$('pin').focus(),50)}
-function showApp(){$('pinv').hidden=true;$('appv').hidden=false;draw()}
-$('pinok').onclick=async()=>{const v=$('pin').value.trim();if(!v)return;$('pinok').disabled=true;
-  try{const r=await fetch(W+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:v})});
-    if(r.ok){PIN=v;ls.set('amr_staff_pin',v);showApp()}else toast('الكود غلط')}catch(e){toast('مفيش نت، جرّب تاني')}
-  $('pinok').disabled=false};
-$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinok').click()});
+function showApp(){$('appv').hidden=false;draw()}
 
 function setCode(c){CODE=c;if(c)ls.set('amr_prep_last',c);else ls.del('amr_prep_last');parse();draw()}
 $('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');setCode(c)};

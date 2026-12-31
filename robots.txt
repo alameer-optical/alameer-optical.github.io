@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://alameeroptical.com/sitemap.xml
-
 Disallow: /admin.html
+Disallow: /prep/
+
+Sitemap: https://alameeroptical.com/sitemap.xml

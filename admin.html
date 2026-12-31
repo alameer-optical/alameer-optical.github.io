@@ -250,7 +250,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const utf8b64=t=>b64(enc.encode(t));
 let TOKEN='',SITE=null,CAT=null,SHA={},dirty=false;
 function msg(el,t,ok){$(el).innerHTML=t?'<div class="msg '+(ok?'ok':'er')+'">'+esc(t)+'</div>':''}
 function gmsg(t,ok){msg('gmsg',t,ok);if(t)setTimeout(()=>msg('gmsg',''),ok?3500:7000)}
@@ -265,10 +264,6 @@ async function gh(path,opt={}){
   return r.status===204?null:r.json();
 }
 async function getJSON(path){const j=await gh(path);SHA[path]=j.sha;return JSON.parse(dec.decode(ub64(j.content.replace(/\n/g,''))))}
-async function put(path,b64content,message){
-  const body={message,content:b64content,branch:BR};if(SHA[path])body.sha=SHA[path];
-  const j=await gh(path,{method:'PUT',body:JSON.stringify(body)});SHA[path]=j.content.sha;return j;
-}
 const GAPI='https://api.github.com/repos/'+REPO+'/git/';
 async function git(path,method,body){
   const r=await fetch(GAPI+path+(method&&method!=='GET'?'':(path.includes('?')?'&':'?')+'t='+Date.now()),{method:method||'GET',cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
