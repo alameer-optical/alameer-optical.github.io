@@ -2593,7 +2593,7 @@ function showOrder(code){
   const items=code.split('_').map(x=>{const[a,b,c]=x.split('.');const m=ALL.find(y=>y.id===a);return m?{m,im:m.im[+b]||m.im[0],q:+c||1}:null}).filter(Boolean);
   $('ordg').innerHTML=items.map((x,i)=>'<figure><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption></figure>').join('');
   $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
-  try{if(localStorage.getItem('amr_admin_v1')&&!$('ordprep')){const b=document.createElement('a');b.id='ordprep';b.className='ordprep';b.href='/admin.html#o='+encodeURIComponent(code);b.textContent='📦 جهّز الطلب ده (للمحل بس)';$('ordv').querySelector('.ordh').after(b)}}catch(e){}
+  try{if((localStorage.getItem('amr_admin_v1')||localStorage.getItem('amr_staff_pin'))&&!$('ordprep')){const b=document.createElement('a');b.id='ordprep';b.className='ordprep';b.href='/prep/#o='+encodeURIComponent(code);b.textContent='📦 جهّز الطلب ده (للمحل بس)';$('ordv').querySelector('.ordh').after(b)}}catch(e){}
 }
 
 $('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length)return;
@@ -2640,6 +2640,7 @@ Promise.all([fresh('data/site.json'),fresh('data/catalog.json')]).then(([s,c])=>
   $('abt').textContent=s.aboutTitle||'';$('abp').textContent=s.about||'';
   
   renderTabs();renderShapes();rerender();
+  fetch('https://alameer-stock.paulasaber98.workers.dev/so',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(S=>{if(!S)return;let ch=0;ALL.forEach(m=>{if((S.m||[]).includes(m.id)&&!m.so){m.so=true;ch=1}const c=(S.c||{})[m.id];if(c&&c.length){m.soc=Array.from(new Set((m.soc||[]).concat(c)));ch=1}});if(!ch)return;try{if(WS){if(typeof wsDraw==='function'&&!$('wsv').hidden)wsDraw()}else{rerender();if(PV)pvBar()}}catch(e){}try{saveCart()}catch(e){}}).catch(()=>{});
   if(window.__lenses)window.__lenses(s.lenses);
   if(/^#c=/.test(location.hash)&&!WS){const c=location.hash.slice(3);history.replaceState(null,'',location.pathname);const go=n=>{const b=document.querySelector('#catnav [data-c="'+c+'"]');if(b&&CAT.length)b.click();else if(n<40)setTimeout(()=>go(n+1),150)};go(0)}
   if(/^#p=/.test(location.hash)&&!WS){const v=decodeURIComponent(location.hash.slice(3)),mm=v.match(/^(.*?)(?:\.(\d+))?$/);if(CAT.some(x=>x.id===mm[1])){history.replaceState(null,'',location.pathname);setTimeout(()=>open(mm[1],+(mm[2]||0)),50)}}

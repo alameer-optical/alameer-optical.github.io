@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>تجهيز الطلبات · الأمير</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#be974f;--line:#e6e1d6}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f4ef;color:#151412}
+header{position:sticky;top:0;z-index:5;background:#151412;color:#e8cd8a;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:18px}
+header button{font:inherit;font-size:13px;background:none;border:1px solid #5a5040;color:#e8cd8a;border-radius:999px;padding:6px 12px}
+main{max-width:640px;margin:auto;padding:14px 14px 90px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 20px -16px rgba(0,0,0,.4);margin-bottom:12px}
+h2{margin:0 0 8px;font-size:18px}
+.hint{color:#777;font-size:13px;margin:0 0 10px;line-height:1.6}
+textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+input{font-size:22px;text-align:center;letter-spacing:.3em}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;font:inherit;font-weight:800;padding:12px;border-radius:999px;border:0;cursor:pointer}
+.dk{background:#151412;color:#e8cd8a}.ln{background:#fff;border:1.5px solid var(--line)}
+.prog{margin:4px 0 10px}.prog b{display:block;margin-bottom:6px}
+.prog i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,#1f8a4c var(--p),#e9e6df var(--p))}
+.it{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:#fff}
+.it img{width:92px;height:69px;object-fit:cover;border-radius:12px;flex:none;background:#f3f1ec}
+.it .t{flex:1;min-width:0}.it .t b{display:block;font-size:15px}.it .t small{color:#666}
+.it.ok{background:#eef8f0;border-color:#9fd3ab}.it.ok img{opacity:.55}
+.it.so{background:#fbf0f0;border-color:#efc9c9}
+.bs{display:flex;flex-direction:column;gap:6px}
+.bs button{font:inherit;font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap}
+.bs .on{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
+.bs .so.on{background:#151412;color:#fff;border-color:#151412}
+.bs button:disabled{opacity:.5}
+.miss{color:#a33}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#151412;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>📦 تجهيز الطلبات</b><button type="button" id="out" hidden>تسجيل خروج</button></header>
+<main>
+  <section class="card" id="pinv" hidden>
+    <h2>كود الموظفين</h2>
+    <p class="hint">اكتب الكود مرة واحدة على الموبايل ده، وبعد كده مش هيطلبه تاني.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    <div class="row"><button class="btn dk" type="button" id="pinok">دخول</button></div>
+  </section>
+
+  <section id="appv" hidden>
+    <div class="card">
+      <h2>الطلب</h2>
+      <p class="hint">الصق رسالة الطلب اللي جت على الواتساب (أو لينك الصور اللي فيها). علّم ✓ على كل موديل تطلّعه، ولو لون خلص دوس <b>Sold out</b> وهيتقفل على الموقع على طول.</p>
+      <textarea id="paste" rows="3" placeholder="الصق رسالة الطلب هنا"></textarea>
+      <div class="row"><button class="btn dk" type="button" id="go">اعرض الطلب</button><button class="btn ln" type="button" id="clr">طلب جديد</button></div>
+    </div>
+    <div class="card" id="ordc" hidden>
+      <div class="prog" id="prog"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const W='https://alameer-stock.paulasaber98.workers.dev',IMG='/img/a/',X='صورة إضافية';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CAT=[],SO={m:[],c:{}},PIN='',CODE='';
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function codeOf(s){s=String(s||'');const m=s.match(/#o=([^\s]+)/);if(m){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return /^[^\s]+\.\d+\.\d+/.test(s.trim())?s.trim():''}
+async function loadSO(){try{const r=await fetch(W+'/so',{cache:'no-store'});if(r.ok)SO=await r.json()}catch(e){}}
+const isSO=(m,col)=>!!(m.so||(m.soc||[]).includes(col)||(SO.m||[]).includes(m.id)||((SO.c||{})[m.id]||[]).includes(col));
+function draw(){
+  if(!CODE){$('ordc').hidden=true;return}
+  let done={};try{done=JSON.parse(ls.get('amr_prep_'+CODE)||'{}')}catch(e){}
+  const items=CODE.split('_').map((x,i)=>{const p=x.split('.'),q=+p.pop()||1,k=+p.pop()||0,id=p.join('.');return{i,id,k,q,m:CAT.find(y=>y.id===id)}});
+  const tot=items.reduce((a,x)=>a+x.q,0),got=items.filter(x=>done[x.i]).reduce((a,x)=>a+x.q,0);
+  $('prog').innerHTML='<b>'+got+' من '+tot+' قطعة اتطلّعت'+(got===tot&&tot?' ✓ الطلب جاهز':'')+'</b><i style="--p:'+(tot?got/tot*100:0)+'%"></i>';
+  $('list').innerHTML=items.map(x=>{
+    if(!x.m)return '<div class="it"><div class="t"><b>موديل '+esc(x.id)+'</b><small class="miss">الموديل ده مش موجود على الموقع دلوقتي</small></div></div>';
+    const im=x.m.im[x.k]||x.m.im[0],col=im[1],so=isSO(x.m,col),fixed=!!(x.m.so||(x.m.soc||[]).includes(col));
+    return '<div class="it'+(done[x.i]?' ok':'')+(so?' so':'')+'"><img src="'+IMG+esc(x.m.d)+'/'+esc(im[0])+'_t.webp" alt=""><div class="t"><b>موديل '+esc(x.id)+'</b><small>'+esc(col)+' · × '+x.q+'</small></div><span class="bs"><button type="button" data-ok="'+x.i+'"'+(done[x.i]?' class="on"':'')+'>'+(done[x.i]?'✓ طلّعته':'طلّعته؟')+'</button><button type="button" class="so'+(so?' on':'')+'" data-id="'+esc(x.id)+'" data-col="'+esc(col)+'"'+(fixed?' disabled title="متعلّم من الأدمن"':'')+'>'+(so?'⛔ Sold out':'Sold out')+'</button></span></div>'}).join('');
+  $('ordc').hidden=false;
+  $('list').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.ok!==undefined){const i=+b.dataset.ok;if(done[i])delete done[i];else done[i]=1;ls.set('amr_prep_'+CODE,JSON.stringify(done));draw();return}
+    if(b.dataset.id){const on=!b.classList.contains('on');b.disabled=true;
+      try{const r=await fetch(W+'/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,id:b.dataset.id,col:b.dataset.col,on})});
+        if(r.status===403){ls.del('amr_staff_pin');toast('الكود اتغيّر، اكتبه تاني');return showPin()}
+        if(!r.ok)throw 0;SO=await r.json();toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓');draw()}
+      catch(x){b.disabled=false;toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}}};
+}
+function showPin(){$('pinv').hidden=false;$('appv').hidden=true;$('out').hidden=true;setTimeout(()=>$('pin').focus(),50)}
+function showApp(){$('pinv').hidden=true;$('appv').hidden=false;$('out').hidden=false;draw()}
+$('pinok').onclick=async()=>{const v=$('pin').value.trim();if(!v)return;$('pinok').disabled=true;
+  try{const r=await fetch(W+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:v})});
+    if(r.ok){PIN=v;ls.set('amr_staff_pin',v);showApp()}else toast('الكود غلط')}catch(e){toast('مفيش نت، جرّب تاني')}
+  $('pinok').disabled=false};
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinok').click()});
+$('out').onclick=()=>{ls.del('amr_staff_pin');PIN='';$('pin').value='';showPin()};
+$('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');CODE=c;ls.set('amr_prep_last',c);draw();$('ordc').scrollIntoView({behavior:'smooth'})};
+$('clr').onclick=()=>{$('paste').value='';CODE='';ls.del('amr_prep_last');draw()};
+(async()=>{
+  try{CAT=await fetch('/data/catalog.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())}catch(e){toast('مشكلة في تحميل الموديلات')}
+  await loadSO();
+  if(/#o=/.test(location.hash)){CODE=codeOf(location.hash);history.replaceState(null,'',location.pathname);ls.set('amr_prep_last',CODE)}else CODE=ls.get('amr_prep_last')||'';
+  PIN=ls.get('amr_staff_pin')||'';if(PIN)showApp();else showPin();
+})();
+</script>
+</body>
+</html>

@@ -117,14 +117,10 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
   </div>
 
   <section id="t6" hidden>
-    <div class="card">
-      <h2>📦 تجهيز طلب</h2>
-      <p class="hint">انسخ رسالة الطلب اللي جاتلك على الواتساب (أو لينك الصور اللي فيها) والصقها هنا. علّم ✓ على كل موديل تطلّعه، ولو لون خلص من عندك دوس Sold out وبعدين «احفظ وانشر».</p>
-      <textarea id="opaste" rows="3" placeholder="الصق رسالة الطلب أو اللينك هنا"></textarea>
-      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn dk" type="button" id="ogo">اعرض الطلب</button><button class="btn ln" type="button" id="oclr">طلب جديد</button></div>
-      <div id="ohead"></div>
-      <div id="olist"></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <iframe src="/prep/" title="تجهيز الطلبات" style="width:100%;height:78vh;border:0;display:block"></iframe>
     </div>
+    <p class="hint">صفحة تجهيز الطلبات بتفتح كمان من غير الأدمن على <b dir="ltr">alameeroptical.com/prep</b> بكود الموظفين، فتقدر تديها للموظفين.</p>
   </section>
 
   <section id="t1">
@@ -320,7 +316,7 @@ $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
   $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
   gmsg('بنحمّل البيانات...',true);
-  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');try{const hadO=/#o=/.test(location.hash);oInit();if(hadO)document.querySelector('.tabs [data-t=t6]').click()}catch(e){}
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
     try{const r=await fetch('https://api.github.com/repos/'+REPO,{cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'}});const j=await r.json();
       if(!(j.permissions&&j.permissions.push))gmsg('⚠️ المفتاح المتسجّل مالوش صلاحية يحفظ على الموقع (alameer-optical)، فالحفظ مش هيشتغل. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical.')}catch(x){}}
   catch(e){gmsg('مشكلة في التحميل: '+e.message)}
@@ -545,25 +541,6 @@ $('save').onclick=async()=>{
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 authView();
 
-/* ===== تجهيز طلب ===== */
-function oCode(s){s=String(s||'');const m=s.match(/#o=([^\s]+)/);if(m){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return /^[^\s]+\.\d+\.\d+/.test(s.trim())?s.trim():''}
-function oKey(c){return 'amr_prep_'+c}
-function oDraw(code){
-  const box=$('olist'),hd=$('ohead');if(!code){box.innerHTML='';hd.innerHTML='';return}
-  let done={};try{done=JSON.parse(localStorage.getItem(oKey(code))||'{}')}catch(e){}
-  const items=code.split('_').map((x,i)=>{const p=x.split('.'),q=+p.pop()||1,k=+p.pop()||0,id=p.join('.'),m=CAT.find(y=>y.id===id);return{i,id,k,q,m}});
-  const tot=items.reduce((a,x)=>a+x.q,0),got=items.filter(x=>done[x.i]).reduce((a,x)=>a+x.q,0);
-  hd.innerHTML='<div class="oprog"><b>'+got+' من '+tot+' قطعة اتطلّعت</b><i style="--p:'+(tot?got/tot*100:0)+'%"></i></div>';
-  box.innerHTML=items.map(x=>{if(!x.m)return '<div class="orow miss"><div><b>موديل '+esc(x.id)+'</b><small>مش موجود على الموقع دلوقتي</small></div></div>';
-    const im=x.m.im[x.k]||x.m.im[0],col=im[1],so=!!(x.m.so||(x.m.soc||[]).includes(col));
-    return '<div class="orow'+(done[x.i]?' ok':'')+(so?' so':'')+'"><img src="'+BASEURL+esc(x.m.d)+'/'+esc(im[0])+'_t.webp" alt=""><div><b>موديل '+esc(x.id)+'</b><small>'+esc(col)+' · × '+x.q+'</small></div><span class="obtns"><button type="button" data-ok="'+x.i+'" class="'+(done[x.i]?'on':'')+'">'+(done[x.i]?'✓ طلّعته':'طلّعته؟')+'</button><button type="button" data-so="'+esc(x.id)+'" data-col="'+esc(col)+'" class="sob'+(so?' on':'')+'">'+(so?'⛔ Sold out':'Sold out')+'</button></span></div>'}).join('');
-  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.ok!==undefined){const i=+b.dataset.ok;if(done[i])delete done[i];else done[i]=1;try{localStorage.setItem(oKey(code),JSON.stringify(done))}catch(e){}oDraw(code);return}
-    if(b.dataset.so){const m=CAT.find(y=>y.id===b.dataset.so);if(!m)return;const c=b.dataset.col;m.soc=m.soc||[];const j=m.soc.indexOf(c);if(j>=0)m.soc.splice(j,1);else m.soc.push(c);if(!m.soc.length)delete m.soc;mark();oDraw(code);gmsg('متنساش «احفظ وانشر» علشان الـ Sold out يظهر على الموقع')}};
-}
-$('ogo').onclick=()=>{const c=oCode($('opaste').value);if(!c)return gmsg('مش لاقي لينك الطلب في الكلام ده. الصق الرسالة كلها زي ما جاتلك.');try{localStorage.setItem('amr_prep_last',c)}catch(e){}oDraw(c)};
-$('oclr').onclick=()=>{$('opaste').value='';try{localStorage.removeItem('amr_prep_last')}catch(e){}oDraw('')};
-function oInit(){let c='';if(/#o=/.test(location.hash)){c=oCode(location.hash);history.replaceState(null,'',location.pathname)}else{try{c=localStorage.getItem('amr_prep_last')||''}catch(e){}}if(c){try{localStorage.setItem('amr_prep_last',c)}catch(e){}oDraw(c)}}
 </script>
 </body>
 </html>
