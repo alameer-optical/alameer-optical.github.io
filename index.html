@@ -2602,23 +2602,12 @@ async function wsShareOrder(L,t){
   markSent();CART=[];saveCart();
   location.href=url;
 }
-function showOrder(code){code=String(code).split('&')[0];
+function showOrder(code){code=String(code).split('&')[0];try{if(localStorage.getItem('amr_staff_key')){location.replace('/prep/#o='+encodeURIComponent(code));return}}catch(e){}
   const items=code.split('_').map(x=>{const[a,b,c]=x.split('.');const m=ALL.find(y=>y.id===a);return m?{m,im:m.im[+b]||m.im[0],q:+c||1}:null}).filter(Boolean);
-  let STF='';try{STF=localStorage.getItem('amr_staff_key')||localStorage.getItem('amr_staff_pin')||''}catch(e){}const ADM=(()=>{try{return !!localStorage.getItem('amr_admin_v1')}catch(e){return false}})();
-  $('ordg').innerHTML=items.map((x,i)=>'<figure'+(soK(x.m,x.m.im.indexOf(x.im))?' class="oso"':'')+'><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption>'+(STF||ADM?'<button type="button" class="osob'+(soK(x.m,x.m.im.indexOf(x.im))?' on':'')+'" data-oid="'+esc(x.m.id)+'" data-ocol="'+esc(x.im[1])+'">'+(soK(x.m,x.m.im.indexOf(x.im))?'⛔ Sold out · دوس علشان ترجّعه متاح':'Sold out · اللون ده خلص')+'</button>':'')+'</figure>').join('');
-  if(STF||ADM)$('ordg').onclick=async e=>{const b=e.target.closest('.osob');if(!b||b.disabled)return;let pin='';try{pin=localStorage.getItem('amr_staff_key')||localStorage.getItem('amr_staff_pin')||''}catch(x){}if(!pin){pin=(prompt('اكتب كود الموظفين')||'').trim();if(!pin)return}
-    const on=!b.classList.contains('on');b.disabled=true;try{const r=await fetch('https://alameer-stock.paulasaber98.workers.dev/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,id:b.dataset.oid,col:b.dataset.ocol,on})});
-      if(r.status===403){try{localStorage.removeItem('amr_staff_pin')}catch(x){}toast('الكود غلط، جرّب تاني');return}if(!r.ok)throw 0;try{localStorage.setItem('amr_staff_pin',pin)}catch(x){}
-      const m=ALL.find(y=>y.id===b.dataset.oid);if(m){m.soc=(m.soc||[]).filter(c=>c!==b.dataset.ocol);if(on)m.soc.push(b.dataset.ocol)}
-      b.classList.toggle('on',on);b.closest('figure').classList.toggle('oso',on);b.textContent=on?'⛔ Sold out · دوس علشان ترجّعه متاح':'Sold out · اللون ده خلص';toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓')}
-    catch(x){toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}finally{b.disabled=false}};
+  $('ordg').innerHTML=items.map((x,i)=>'<figure'+(soK(x.m,x.m.im.indexOf(x.im))?' class="oso"':'')+'><img src="'+BASE+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt="موديل '+esc(x.m.id)+'"><figcaption><b>'+(i+1)+') موديل '+esc(x.m.id)+(x.m.gc?' · '+esc(x.m.gc):'')+'</b><span>'+esc(x.im[1])+'</span><em>× '+x.q+'</em></figcaption>'+'</figure>').join('');
+
   $('ordn').textContent=items.length+' موديل · '+items.reduce((a,x)=>a+x.q,0)+' قطعة';$('ordv').hidden=false;
-  try{if((localStorage.getItem('amr_admin_v1')||localStorage.getItem('amr_staff_pin'))&&!$('ordprep')){const w=document.createElement('div');w.id='ordprep';w.className='ordbx';w.innerHTML='<button type="button" class="ordprep" id="ordsend">📤 ابعت للموظف يجهّزه</button><a class="ordprep ln" href="/prep/#o='+encodeURIComponent(code)+'">📦 جهّزه أنا</a>';$('ordv').querySelector('.ordh').after(w);
-    $('ordsend').onclick=async()=>{let k='';try{k=localStorage.getItem('amr_staff_key')||''}catch(e){}
-      if(!k){const pin=(localStorage.getItem('amr_staff_pin')||prompt('اكتب كود الموظفين (مرة واحدة بس على موبايلك)')||'').trim();if(!pin)return;
-        try{const r=await fetch('https://alameer-stock.paulasaber98.workers.dev/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});const j=await r.json();if(!r.ok||!j.key){toast('الكود غلط');return}k=j.key;localStorage.setItem('amr_staff_key',k);localStorage.setItem('amr_staff_pin',k)}catch(e){toast('مفيش نت، جرّب تاني');return}}
-      const url='https://alameeroptical.com/prep/#o='+encodeURIComponent(code)+'&k='+encodeURIComponent(k),t='📦 طلب جديد للتجهيز ('+$('ordn').textContent+')\n'+url;
-      if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(t)}}}catch(e){}
+
 }
 
 $('wsimg').onclick=async()=>{const L=CART.map(line).filter(Boolean);if(!L.length)return;

@@ -55,7 +55,7 @@ textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.
 </style>
 </head>
 <body>
-<header><b>📦 تجهيز الطلبات</b><button type="button" id="out" hidden>تسجيل خروج</button></header>
+<header><b>📦 تجهيز الطلبات</b><span id="out" hidden></span></header>
 <main>
   <section class="card" id="pinv" hidden>
     <h2>كود الموظفين</h2>
@@ -128,7 +128,7 @@ $('list').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.dataset.dn!==undefined){const i=+b.dataset.dn;PK[i]=Math.max((PK[i]||0)-1,0);if(!PK[i])delete PK[i];saveP();draw();return}
   if(b.dataset.id){const on=!b.classList.contains('on');b.disabled=true;
     try{const r=await fetch(W+'/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,id:b.dataset.id,col:b.dataset.col,on})});
-      if(r.status===403){ls.del('amr_staff_pin');toast('الكود اتغيّر، اكتبه تاني');return showPin()}
+      if(r.status===403||!PIN){b.disabled=false;toast('الموبايل ده مش متسجّل للموظفين. افتح لينك التسجيل مرة واحدة');return}
       if(!r.ok)throw 0;SO=await r.json();toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓');draw()}
     catch(x){b.disabled=false;toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}}});
 
@@ -204,13 +204,13 @@ $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;const old=b.textCont
   finally{b.disabled=false;b.textContent=old}};
 
 function showPin(){$('pinv').hidden=false;$('appv').hidden=true;$('out').hidden=true;setTimeout(()=>$('pin').focus(),50)}
-function showApp(){$('pinv').hidden=true;$('appv').hidden=false;$('out').hidden=false;draw()}
+function showApp(){$('pinv').hidden=true;$('appv').hidden=false;draw()}
 $('pinok').onclick=async()=>{const v=$('pin').value.trim();if(!v)return;$('pinok').disabled=true;
   try{const r=await fetch(W+'/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:v})});
     if(r.ok){PIN=v;ls.set('amr_staff_pin',v);showApp()}else toast('الكود غلط')}catch(e){toast('مفيش نت، جرّب تاني')}
   $('pinok').disabled=false};
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinok').click()});
-$('out').onclick=()=>{ls.del('amr_staff_pin');PIN='';$('pin').value='';showPin()};
+
 function setCode(c){CODE=c;if(c)ls.set('amr_prep_last',c);else ls.del('amr_prep_last');parse();draw()}
 $('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');setCode(c)};
 const clear=()=>{if(CODE)ls.del('amr_pick_'+CODE);$('paste').value='';$('cust').value='';setCode('');scrollTo(0,0)};
@@ -218,10 +218,10 @@ $('clr').onclick=clear;$('clr2').onclick=()=>{if(confirm('خلّصت الطلب 
 (async()=>{
   try{[CAT,SITE]=await Promise.all(['/data/catalog.json','/data/site.json'].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())))}catch(e){toast('مشكلة في تحميل الموديلات')}
   await loadSO();
-  const K=keyOf(location.hash);if(K)ls.set('amr_staff_pin',K);
+  const K=keyOf(location.hash);if(K){ls.set('amr_staff_key',K);ls.set('amr_staff_pin',K);if(!/#o=/.test(location.hash)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✓ الموبايل ده اتسجّل للموظفين'),300)}}
   let c='';if(/#o=/.test(location.hash)){c=codeOf(location.hash);history.replaceState(null,'',location.pathname)}else c=ls.get('amr_prep_last')||'';
   CODE=c;if(c)ls.set('amr_prep_last',c);parse();
-  PIN=ls.get('amr_staff_pin')||'';if(PIN)showApp();else showPin();
+  PIN=ls.get('amr_staff_key')||ls.get('amr_staff_pin')||'';showApp();
 })();
 </script>
 </body>

@@ -73,6 +73,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .oprog i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,#1f8a4c var(--p),#eee var(--p))}
 #opaste{width:100%;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line)}
 button[data-a=so].on{background:#151412!important;color:#fff!important}
+.sotag{display:inline-block;background:#151412;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;margin:4px 0}
 </style>
 <style>
 .ph .phw{position:relative;display:block;line-height:0}
@@ -316,7 +317,7 @@ $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
   $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
   gmsg('بنحمّل البيانات...',true);
-  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');soLoad();try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
     try{const r=await fetch('https://api.github.com/repos/'+REPO,{cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'}});const j=await r.json();
       if(!(j.permissions&&j.permissions.push))gmsg('⚠️ المفتاح المتسجّل مالوش صلاحية يحفظ على الموقع (alameer-optical)، فالحفظ مش هيشتغل. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical.')}catch(x){}}
   catch(e){gmsg('مشكلة في التحميل: '+e.message)}
@@ -346,7 +347,7 @@ function list(){try{grpFill()}catch(e){}
   $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'">'+(m.v?'<span class="vb">'+(m.v==='w'?'جملة بس':'قطاعي بس')+'</span>':'')+'<img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · قطاعي '+m.p:'')+(m.sp?' · 🔥 بعد الخصم '+m.sp:'')+(WSD&&WSD.per[m.id]?' · جملة '+WSD.per[m.id]:'')+'</small><div class="acts">'+
    '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'">⭐ '+(ti>=0?'توب '+(ti+1):'توب 10')+'</button>'+
    '<button type="button" data-a="off" class="'+(m.off?'on':'')+'">'+(m.off?'🔥 عليها الخصم':'من غير خصم')+'</button>'+
-   '<button type="button" data-a="so" class="'+(m.so?'on so':'')+'">'+(m.so?'⛔ Sold out':'متاح')+'</button>'+
+   (()=>{const st=soState(m);return (st?'<span class="sotag">⛔ Sold out: '+esc(st)+'</span>':'')+'<button type="button" data-a="so" class="'+(st?'on so':'')+'">'+(st?'↩︎ رجّعه متاح':'Sold out')+'</button>'})()+
    '<button type="button" data-a="edit">تعديل</button>'+
    '<button type="button" data-a="del" class="del">مسح</button></div></div></div>'}).join('');
 }
@@ -358,7 +359,7 @@ $('mlist').addEventListener('click',e=>{
   if(b.dataset.a==='hero'){SITE.hero=SITE.hero||[];const i=SITE.hero.findIndex(h=>h[0]===m.d);if(i>=0)SITE.hero.splice(i,1);else SITE.hero.push([m.d,m.im[0][0]]);mark();list()}
   if(b.dataset.a==='del'){if(!confirm('هتمسح موديل '+id+' من الموقع. متأكد؟'))return;CAT=CAT.filter(x=>x!==m);SITE.top=(SITE.top||[]).filter(x=>String(x)!==id);SITE.hero=(SITE.hero||[]).filter(h=>h[0]!==m.d);(window.TRASH=window.TRASH||[]).push(...m.im.flatMap(x=>['img/a/'+m.d+'/'+x[0]+'.webp','img/a/'+m.d+'/'+x[0]+'_t.webp']));PENDING=PENDING.filter(f=>!f.path.startsWith('img/a/'+m.d+'/'));mark();list()}
   if(b.dataset.a==='off'){if(m.off)delete m.off;else m.off=true;mark();list()}
-  if(b.dataset.a==='so'){if(m.so)delete m.so;else m.so=true;mark();list()}
+  if(b.dataset.a==='so'){soToggle(m);return}
   if(b.dataset.a==='edit')editM(m);
 });
 function editM(m){
@@ -541,6 +542,19 @@ $('save').onclick=async()=>{
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 authView();
 
+
+/* ===== Sold out (live, shared with employees) ===== */
+const SOWU='https://alameer-stock.paulasaber98.workers.dev/so';let SOW={m:[],c:{}};
+function soState(m){const all=m.so||(SOW.m||[]).includes(m.id);if(all)return 'الموديل كله';const c=[...new Set([].concat(m.soc||[],(SOW.c||{})[m.id]||[]))];return c.length?c.join('، '):''}
+async function soLoad(){try{const r=await fetch(SOWU,{cache:'no-store'});if(r.ok){SOW=await r.json();list()}}catch(e){}}
+async function soToggle(m){let k='';try{k=localStorage.getItem('amr_staff_key')||''}catch(e){}
+  if(!k)return gmsg('علشان تعلّم Sold out من هنا، افتح لينك تسجيل الموظفين مرة واحدة على الموبايل ده');
+  const st=soState(m),on=!st,cols=[...new Set([].concat(m.soc||[],(SOW.c||{})[m.id]||[]))];
+  const send=b=>fetch(SOWU,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({pin:k,id:m.id},b))}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  try{if(on){SOW=await send({on:true})}else{SOW=await send({on:false});for(const c of cols)SOW=await send({col:c,on:false})}
+    if(!on&&(m.so||m.soc)){delete m.so;delete m.soc;mark()}
+    list();gmsg(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓')}
+  catch(e){gmsg(e===403?'لينك التسجيل اتغيّر، افتح اللينك الجديد':'مفيش نت أو حصلت مشكلة، جرّب تاني')}}
 </script>
 </body>
 </html>
