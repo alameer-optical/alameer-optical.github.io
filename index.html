@@ -1713,6 +1713,17 @@ body.wsmode .wrow button[data-ck="n"][aria-pressed="false"]{animation:wsallbeat 
 @media (prefers-reduced-motion:reduce){body.wsmode .wrow button[data-ck="n"][aria-pressed="false"]{animation:none}}
 
 body.wsmode .wc small .wcol{color:#a88a55;font-weight:800}
+
+/* light 'just arrived' banner */
+body.wsmode .nwb{background:linear-gradient(180deg,#fff,#f6f4ef)!important;color:#1a1a1a;border:1px solid #e3d6b8!important;box-shadow:0 6px 16px -12px rgba(0,0,0,.25)!important;height:68px}
+body.wsmode .nwbt b{color:#1a1a1a!important;font-size:16px}
+body.wsmode .nwbt small{color:#8a7a5a!important}
+body.wsmode .nwbp img{border-color:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important}
+body.wsmode .nwb>i{color:#a88a55!important}
+/* WhatsApp button safe area */
+body.wsmode .fab{width:50px!important;height:50px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+body.wsmode .fab svg{width:26px;height:26px}
+body.wsmode #wsv{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -2415,7 +2426,7 @@ function wsDraw(){
       return '<button type="button" data-wcl="'+c[0]+'" class="csm'+(n?'':' off')+'"'+(n?'':' disabled')+'>'+(n?'<span class="cth"><img loading="lazy" decoding="async" src="'+esc(thumb(ps[0][0],ps[0][1]))+'" alt=""></span>':sw(c))+'<b>'+esc(c[1])+'</b>'+(n?'<small>'+n+'</small>':'')+'</button>'};
     let h='';
     {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=P('🗂️','المجموعات','',gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join(''),'g-grp')}
-    const nw=inT.filter(isNew).sort((x,y)=>String(y.at||'').localeCompare(String(x.at||'')));if(nw.length)h+='<section class="wgp g-new nwsec"><button type="button" data-wn="1" class="nwb"><span class="nwbt"><b>✨ آخر حاجة نزلت</b><small>'+nw.length+' موديل · آخر 10 أيام</small></span><span class="nwbp">'+nw.slice(0,4).map((m,i)=>'<img style="--i:'+i+'" loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="">').join('')+'</span><i aria-hidden="true">←</i></button></section>';
+    const nw=inT.filter(isNew).sort((x,y)=>String(y.at||'').localeCompare(String(x.at||'')));if(nw.length)h+='<section class="wgp g-new nwsec"><button type="button" data-wn="1" class="nwb"><span class="nwbt"><b>وصل حديثاً</b><small>'+nw.length+' موديل · آخر 10 أيام</small></span><span class="nwbp">'+nw.slice(0,4).map((m,i)=>'<img style="--i:'+i+'" loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="">').join('')+'</span><i aria-hidden="true">←</i></button></section>';
     if(prs.length)h+=P('💰','حسب السعر','سعر القطعة جملة',prs.map(p=>fb('wp',p,'فئة '+num(p)+' ج',inT.filter(m=>wsPrice(m)===p),'pr')).join(''),'g-pr');
     if(WSP.t==='o')h+=P('🧪','حسب الخامة','',tiles(MATS.map(x=>['wm',x[0],x[1],inT.filter(m=>matOf(m)===x[0])])),'g-mat');
     {const main=CFAM.filter(c=>['k','br','tg'].includes(c[0])),rest=CFAM.filter(c=>!['k','br','tg'].includes(c[0])).sort((a,b)=>inT.filter(m=>hasCol(m,b[0])).length-inT.filter(m=>hasCol(m,a[0])).length);
