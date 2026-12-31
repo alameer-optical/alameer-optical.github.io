@@ -7,7 +7,7 @@
 <title>تجهيز الطلبات · الأمير</title>
 <style>
 *{box-sizing:border-box}
-:root{--gold:#be974f;--line:#e6e1d6}
+:root{--gold:#be974f;--line:#e6e1d6;--ok:#1f8a4c}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f4ef;color:#151412}
 header{position:sticky;top:0;z-index:5;background:#151412;color:#e8cd8a;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
 header b{font-size:18px}
@@ -17,24 +17,38 @@ main{max-width:640px;margin:auto;padding:14px 14px 90px}
 h2{margin:0 0 8px;font-size:18px}
 .hint{color:#777;font-size:13px;margin:0 0 10px;line-height:1.6}
 textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
-input{font-size:22px;text-align:center;letter-spacing:.3em}
+#pin{font-size:22px;text-align:center;letter-spacing:.3em}
 .row{display:flex;gap:8px;margin-top:10px}
-.btn{flex:1;font:inherit;font-weight:800;padding:12px;border-radius:999px;border:0;cursor:pointer}
+.btn{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:999px;border:0;cursor:pointer}
 .dk{background:#151412;color:#e8cd8a}.ln{background:#fff;border:1.5px solid var(--line)}
+.gr{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.55}
 .prog{margin:4px 0 10px}.prog b{display:block;margin-bottom:6px}
-.prog i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,#1f8a4c var(--p),#e9e6df var(--p))}
-.it{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:#fff}
-.it img{width:92px;height:69px;object-fit:cover;border-radius:12px;flex:none;background:#f3f1ec}
-.it .t{flex:1;min-width:0}.it .t b{display:block;font-size:15px}.it .t small{color:#666}
-.it.ok{background:#eef8f0;border-color:#9fd3ab}.it.ok img{opacity:.55}
-.it.so{background:#fbf0f0;border-color:#efc9c9}
-.bs{display:flex;flex-direction:column;gap:6px}
-.bs button{font:inherit;font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap}
-.bs .on{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
-.bs .so.on{background:#151412;color:#fff;border-color:#151412}
-.bs button:disabled{opacity:.5}
+.prog i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--ok) var(--p),#e9e6df var(--p))}
+.it{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px;border:1px solid var(--line);border-radius:16px;margin-top:10px;background:#fff}
+.it img{width:96px;height:72px;object-fit:cover;border-radius:12px;background:#f3f1ec}
+.it .t b{display:block;font-size:15px}.it .t small{color:#666;display:block;margin-top:2px}
+.it .ctl{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.it.full{background:#eef8f0;border-color:#9fd3ab}
+.it.part{background:#fffaf0;border-color:#efd9a6}
+.it.so{background:#fbf0f0;border-color:#efc9c9}.it.so img{opacity:.5}
+.cnt{display:flex;align-items:center;gap:6px;flex:1}
+.cnt button{font:inherit;font-weight:900;font-size:18px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.cnt .pk{width:auto;flex:1;font-size:17px;white-space:nowrap;background:var(--ok);color:#fff;border-color:var(--ok)}
+.cnt .pk:disabled{background:#cfe9d7;border-color:#cfe9d7}
+.cnt output{min-width:64px;text-align:center;font-weight:900;font-size:17px}
+.sob{font:inherit;font-weight:800;font-size:12.5px;padding:0 12px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap}
+.sob.on{background:#151412;color:#fff;border-color:#151412}
+.sob:disabled{opacity:.5}
 .miss{color:#a33}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#151412;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center}
+.inv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.inv td{padding:8px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.inv td:last-child{text-align:left;white-space:nowrap;font-weight:700}
+.inv small{color:#777}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid #151412;font-size:18px;font-weight:900}
+.tot span:last-child{font-size:22px}
+.empty{color:#888;font-size:14px;text-align:center;padding:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#151412;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center;z-index:9}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 </style>
@@ -50,47 +64,143 @@ input{font-size:22px;text-align:center;letter-spacing:.3em}
   </section>
 
   <section id="appv" hidden>
-    <div class="card">
+    <div class="card" id="pastec">
       <h2>الطلب</h2>
-      <p class="hint">الصق رسالة الطلب اللي جت على الواتساب (أو لينك الصور اللي فيها). علّم ✓ على كل موديل تطلّعه، ولو لون خلص دوس <b>Sold out</b> وهيتقفل على الموقع على طول.</p>
+      <p class="hint">افتح لينك الصور اللي جه مع الطلب على الواتساب، أو الصق رسالة الطلب هنا.</p>
       <textarea id="paste" rows="3" placeholder="الصق رسالة الطلب هنا"></textarea>
       <div class="row"><button class="btn dk" type="button" id="go">اعرض الطلب</button><button class="btn ln" type="button" id="clr">طلب جديد</button></div>
     </div>
     <div class="card" id="ordc" hidden>
+      <p class="hint">دوس <b>✓</b> مرة على كل قطعة بتطلّعها. لو لون خلص من عندك دوس <b>Sold out</b>، وهيتقفل على الموقع على طول.</p>
       <div class="prog" id="prog"></div>
       <div id="list"></div>
+    </div>
+    <div class="card" id="invc" hidden>
+      <h2>🧾 الحساب</h2>
+      <div id="inv"></div>
+      <label class="hint" for="cust" style="display:block;margin:14px 0 6px">اسم العميل / المحل (اختياري)</label>
+      <input id="cust" type="text" placeholder="مثلاً: محل النور – المنيا">
+      <div class="row"><button class="btn gr" type="button" id="pdf">📄 ابعت الفاتورة PDF</button></div>
+      <div class="row"><button class="btn ln" type="button" id="clr2">✓ خلّصت الطلب ده</button></div>
     </div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
 <script>
-const W='https://alameer-stock.paulasaber98.workers.dev',IMG='/img/a/',X='صورة إضافية';
+const W='https://alameer-stock.paulasaber98.workers.dev',IMG='/img/a/',SITEURL='https://alameeroptical.com';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let CAT=[],SO={m:[],c:{}},PIN='',CODE='';
-const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const num=n=>Number(n||0).toLocaleString('en-US');
+let CAT=[],SITE={},SO={m:[],c:{}},PIN='',CODE='',ITEMS=[],PK={};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 function codeOf(s){s=String(s||'');const m=s.match(/#o=([^\s]+)/);if(m){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return /^[^\s]+\.\d+\.\d+/.test(s.trim())?s.trim():''}
 async function loadSO(){try{const r=await fetch(W+'/so',{cache:'no-store'});if(r.ok)SO=await r.json()}catch(e){}}
 const isSO=(m,col)=>!!(m.so||(m.soc||[]).includes(col)||(SO.m||[]).includes(m.id)||((SO.c||{})[m.id]||[]).includes(col));
+const priceOf=m=>{const w=SITE.wsp||{};return +((w.per||{})[m.id]||w.price||0)};
+const saveP=()=>ls.set('amr_pick_'+CODE,JSON.stringify(PK));
+
+function parse(){ITEMS=CODE.split('_').filter(Boolean).map((x,i)=>{const p=x.split('.'),q=+p.pop()||1,k=+p.pop()||0,id=p.join('.'),m=CAT.find(y=>y.id===id);const im=m?(m.im[k]||m.im[0]):null;return{i,id,k,q,m,im,col:im?im[1]:''}});
+  try{PK=JSON.parse(ls.get('amr_pick_'+CODE)||'{}')}catch(e){PK={}}}
 function draw(){
-  if(!CODE){$('ordc').hidden=true;return}
-  let done={};try{done=JSON.parse(ls.get('amr_prep_'+CODE)||'{}')}catch(e){}
-  const items=CODE.split('_').map((x,i)=>{const p=x.split('.'),q=+p.pop()||1,k=+p.pop()||0,id=p.join('.');return{i,id,k,q,m:CAT.find(y=>y.id===id)}});
-  const tot=items.reduce((a,x)=>a+x.q,0),got=items.filter(x=>done[x.i]).reduce((a,x)=>a+x.q,0);
-  $('prog').innerHTML='<b>'+got+' من '+tot+' قطعة اتطلّعت'+(got===tot&&tot?' ✓ الطلب جاهز':'')+'</b><i style="--p:'+(tot?got/tot*100:0)+'%"></i>';
-  $('list').innerHTML=items.map(x=>{
-    if(!x.m)return '<div class="it"><div class="t"><b>موديل '+esc(x.id)+'</b><small class="miss">الموديل ده مش موجود على الموقع دلوقتي</small></div></div>';
-    const im=x.m.im[x.k]||x.m.im[0],col=im[1],so=isSO(x.m,col),fixed=!!(x.m.so||(x.m.soc||[]).includes(col));
-    return '<div class="it'+(done[x.i]?' ok':'')+(so?' so':'')+'"><img src="'+IMG+esc(x.m.d)+'/'+esc(im[0])+'_t.webp" alt=""><div class="t"><b>موديل '+esc(x.id)+'</b><small>'+esc(col)+' · × '+x.q+'</small></div><span class="bs"><button type="button" data-ok="'+x.i+'"'+(done[x.i]?' class="on"':'')+'>'+(done[x.i]?'✓ طلّعته':'طلّعته؟')+'</button><button type="button" class="so'+(so?' on':'')+'" data-id="'+esc(x.id)+'" data-col="'+esc(col)+'"'+(fixed?' disabled title="متعلّم من الأدمن"':'')+'>'+(so?'⛔ Sold out':'Sold out')+'</button></span></div>'}).join('');
-  $('ordc').hidden=false;
-  $('list').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-    if(b.dataset.ok!==undefined){const i=+b.dataset.ok;if(done[i])delete done[i];else done[i]=1;ls.set('amr_prep_'+CODE,JSON.stringify(done));draw();return}
-    if(b.dataset.id){const on=!b.classList.contains('on');b.disabled=true;
-      try{const r=await fetch(W+'/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,id:b.dataset.id,col:b.dataset.col,on})});
-        if(r.status===403){ls.del('amr_staff_pin');toast('الكود اتغيّر، اكتبه تاني');return showPin()}
-        if(!r.ok)throw 0;SO=await r.json();toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓');draw()}
-      catch(x){b.disabled=false;toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}}};
+  if(!CODE){$('ordc').hidden=$('invc').hidden=true;$('pastec').hidden=false;return}
+  $('pastec').hidden=true;
+  const tot=ITEMS.reduce((a,x)=>a+x.q,0),got=ITEMS.reduce((a,x)=>a+Math.min(PK[x.i]||0,x.q),0);
+  $('prog').innerHTML='<b>'+got+' من '+tot+' قطعة اتطلّعت'+(got===tot&&tot?' ✓ الطلب كامل':'')+'</b><i style="--p:'+(tot?got/tot*100:0)+'%"></i>';
+  $('list').innerHTML=ITEMS.map(x=>{
+    if(!x.m)return '<div class="it"><div></div><div class="t"><b>موديل '+esc(x.id)+'</b><small class="miss">الموديل ده مش موجود على الموقع دلوقتي</small></div></div>';
+    const so=isSO(x.m,x.col),fixed=!!(x.m.so||(x.m.soc||[]).includes(x.col)),n=Math.min(PK[x.i]||0,x.q);
+    const cls=so&&!n?' so':n>=x.q?' full':n?' part':'';
+    return '<div class="it'+cls+'"><img src="'+IMG+esc(x.m.d)+'/'+esc(x.im[0])+'_t.webp" alt=""><div class="t"><b>موديل '+esc(x.id)+'</b><small>'+esc(x.col)+'</small><small>مطلوب: <b style="display:inline">'+x.q+'</b> · '+num(priceOf(x.m))+' ج للقطعة</small></div>'+
+      '<div class="ctl"><span class="cnt"><button type="button" data-dn="'+x.i+'" aria-label="شيل واحدة"'+(n?'':' disabled')+'>−</button><output>'+n+' من '+x.q+'</output><button type="button" class="pk" data-up="'+x.i+'"'+(n>=x.q?' disabled':'')+'>'+(n>=x.q?'✓ كلهم':'✓ +1')+'</button></span>'+
+      '<button type="button" class="sob'+(so?' on':'')+'" data-id="'+esc(x.id)+'" data-col="'+esc(x.col)+'"'+(fixed?' disabled':'')+'>'+(so?'⛔ Sold out':'Sold out')+'</button></div></div>'}).join('');
+  $('ordc').hidden=false;drawInv();
 }
+function picked(){return ITEMS.filter(x=>x.m&&(PK[x.i]||0)>0).map(x=>({x,n:Math.min(PK[x.i],x.q),p:priceOf(x.m)}))}
+function drawInv(){const L=picked();$('invc').hidden=false;
+  if(!L.length){$('inv').innerHTML='<p class="empty">لسه مفيش قطع اتطلّعت. دوس ✓ على القطع وهتتحسب هنا.</p>';$('pdf').disabled=true;return}
+  const T=L.reduce((a,l)=>a+l.n*l.p,0),N=L.reduce((a,l)=>a+l.n,0);
+  $('inv').innerHTML='<table class="inv">'+L.map(l=>'<tr><td><b>موديل '+esc(l.x.id)+'</b><br><small>'+esc(l.x.col)+' · '+l.n+' × '+num(l.p)+' ج</small></td><td>'+num(l.n*l.p)+' ج</td></tr>').join('')+'</table><div class="tot"><span>الإجمالي ('+N+' قطعة)</span><span>'+num(T)+' ج</span></div>';
+  $('pdf').disabled=false}
+$('list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.up!==undefined){const i=+b.dataset.up,x=ITEMS[i];PK[i]=Math.min((PK[i]||0)+1,x.q);saveP();draw();return}
+  if(b.dataset.dn!==undefined){const i=+b.dataset.dn;PK[i]=Math.max((PK[i]||0)-1,0);if(!PK[i])delete PK[i];saveP();draw();return}
+  if(b.dataset.id){const on=!b.classList.contains('on');b.disabled=true;
+    try{const r=await fetch(W+'/so',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:PIN,id:b.dataset.id,col:b.dataset.col,on})});
+      if(r.status===403){ls.del('amr_staff_pin');toast('الكود اتغيّر، اكتبه تاني');return showPin()}
+      if(!r.ok)throw 0;SO=await r.json();toast(on?'اتعلّم Sold out على الموقع ✓':'رجع متاح على الموقع ✓');draw()}
+    catch(x){b.disabled=false;toast('مفيش نت أو حصلت مشكلة، جرّب تاني')}}});
+
+/* ===== الفاتورة PDF ===== */
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function loadJsPDF(){return window.jspdf?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function makePDF(){
+  const L=picked();if(!L.length)return;
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const no='W-'+String(now.getFullYear()).slice(2)+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes());
+  const dateTxt=pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+  const cust=$('cust').value.trim();
+  const link=SITEURL+'/gomla/#o='+encodeURIComponent(L.map(l=>l.x.id+'.'+l.x.k+'.'+l.n).join('_'));
+  const T=L.reduce((a,l)=>a+l.n*l.p,0),N=L.reduce((a,l)=>a+l.n,0);
+  const imgs=await Promise.all(L.map(l=>loadImg(IMG+l.x.m.d+'/'+l.x.im[0]+'_t.webp')));
+  const PW=1240,PH=1754,M=70,RH=150,HEAD=330,FOOT=330;
+  const per0=Math.floor((PH-HEAD-FOOT-60)/RH),perN=Math.floor((PH-200-FOOT-60)/RH);
+  const pages=[];let i=0;while(i<L.length){const cap=pages.length?perN:per0;const rest=L.length-i;const lastFits=rest<=cap;pages.push(L.slice(i,i+(lastFits?rest:Math.min(cap,rest))));i+=lastFits?rest:Math.min(cap,rest)}
+  const F='system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif';
+  const out=[];let linkBox=null;
+  pages.forEach((rows,pi)=>{
+    const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,PW,PH);
+    let y;
+    if(pi===0){
+      x.fillStyle='#151412';x.fillRect(0,0,PW,200);
+      x.fillStyle='#e3c26e';x.font='bold 64px Georgia,"Times New Roman",serif';x.textAlign='left';x.direction='ltr';x.fillText('AL-AMEER',M,112);
+      x.font='26px '+F;x.fillStyle='#cdb98a';x.fillText('Wholesale · alameeroptical.com',M,155);
+      x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='bold 56px '+F;x.fillText('فاتورة جملة',PW-M,110);
+      x.font='26px '+F;x.fillStyle='#cdb98a';x.fillText('الأمير للنظارات',PW-M,155);
+      x.fillStyle='#151412';x.font='28px '+F;
+      x.fillText('رقم الفاتورة: '+no,PW-M,260);x.textAlign='left';x.direction='ltr';x.fillText(dateTxt,M,260);
+      x.direction='rtl';x.textAlign='right';if(cust){x.font='bold 30px '+F;x.fillText('العميل: '+cust,PW-M,305)}
+      y=HEAD;
+    }else{x.direction='rtl';x.textAlign='right';x.fillStyle='#151412';x.font='bold 32px '+F;x.fillText('فاتورة جملة '+no+' (تكملة)',PW-M,110);y=180}
+    // table header
+    x.fillStyle='#f3efe5';x.fillRect(M,y,PW-2*M,56);x.fillStyle='#151412';x.font='bold 24px '+F;x.direction='rtl';x.textAlign='right';
+    const cImg=PW-M-10,cModel=PW-M-210,cQty=560,cPrice=400,cTot=M+20;
+    x.fillText('الصورة',cImg,y+37);x.fillText('الموديل واللون',cModel,y+37);x.textAlign='center';x.fillText('العدد',cQty,y+37);x.fillText('سعر القطعة',cPrice,y+37);x.textAlign='left';x.direction='ltr';x.fillText('Total',cTot,y+37);
+    y+=56;
+    rows.forEach(l=>{const idx=L.indexOf(l),im=imgs[idx];
+      if(im)x.drawImage(im,PW-M-190,y+12,176,132);
+      x.direction='rtl';x.textAlign='right';x.fillStyle='#151412';x.font='bold 30px '+F;x.fillText('موديل '+l.x.id,cModel,y+62);
+      x.font='26px '+F;x.fillStyle='#666';x.fillText(l.x.col,cModel,y+102);
+      x.fillStyle='#151412';x.textAlign='center';x.direction='ltr';x.font='bold 32px '+F;x.fillText(String(l.n),cQty,y+84);
+      x.font='28px '+F;x.fillText(num(l.p),cPrice,y+84);
+      x.textAlign='left';x.font='bold 30px '+F;x.fillText(num(l.n*l.p),cTot,y+84);
+      y+=RH;x.strokeStyle='#e6e1d6';x.lineWidth=2;x.beginPath();x.moveTo(M,y);x.lineTo(PW-M,y);x.stroke()});
+    if(pi===pages.length-1){
+      y+=30;x.fillStyle='#151412';x.fillRect(M,y,PW-2*M,110);
+      x.fillStyle='#fff';x.direction='rtl';x.textAlign='right';x.font='bold 34px '+F;x.fillText('الإجمالي ('+N+' قطعة)',PW-M-30,y+68);
+      x.fillStyle='#e3c26e';x.textAlign='left';x.direction='ltr';x.font='bold 46px '+F;x.fillText(num(T)+' EGP',M+30,y+72);
+      y+=160;x.fillStyle='#151412';x.direction='rtl';x.textAlign='right';x.font='bold 26px '+F;x.fillText('📷 صور الموديلات (دوس على اللينك):',PW-M,y);
+      y+=44;x.fillStyle='#1a55c4';x.textAlign='left';x.direction='ltr';x.font='22px '+F;
+      const t=link.length>95?link.slice(0,92)+'…':link;x.fillText(t,M,y);linkBox={y:y-28,h:40,page:pi};
+      x.fillStyle='#999';x.font='22px '+F;x.direction='rtl';x.textAlign='center';x.fillText('الأمير للنظارات · 32 ش عبد العزيز جاويش، باب اللوق · واتساب 01208385664',PW/2,PH-60);
+    }
+    out.push(c.toDataURL('image/jpeg',.9));
+  });
+  await loadJsPDF();
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});const sx=595.28/PW;
+  out.forEach((d,pi)=>{if(pi)pdf.addPage();pdf.addImage(d,'JPEG',0,0,595.28,841.89);if(linkBox&&linkBox.page===pi)pdf.link(M*sx,linkBox.y*sx,(PW-2*M)*sx,linkBox.h*sx,{url:link})});
+  const blob=pdf.output('blob');
+  return {file:new File([blob],'فاتورة-الأمير-'+no+'.pdf',{type:'application/pdf'}),no,T,N,link};
+}
+$('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;const old=b.textContent;b.textContent='بنجهّز الفاتورة…';
+  try{const r=await makePDF();if(!r)return;
+    const text='فاتورة الأمير للنظارات '+r.no+'\nعدد القطع: '+r.N+'\nالإجمالي: '+num(r.T)+' ج\n\nصور الموديلات:\n'+r.link;
+    if(navigator.canShare&&navigator.canShare({files:[r.file]})){try{await navigator.share({files:[r.file],text});toast('اتبعتت ✓')}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(r.file);a.download=r.file.name;document.body.appendChild(a);a.click();a.remove();
+      try{await navigator.clipboard.writeText(text)}catch(e){}toast('الفاتورة اتنزّلت، ابعتها للعميل على الواتساب')}}
+  catch(e){toast('حصلت مشكلة في تجهيز الفاتورة، جرّب تاني')}
+  finally{b.disabled=false;b.textContent=old}};
+
 function showPin(){$('pinv').hidden=false;$('appv').hidden=true;$('out').hidden=true;setTimeout(()=>$('pin').focus(),50)}
 function showApp(){$('pinv').hidden=true;$('appv').hidden=false;$('out').hidden=false;draw()}
 $('pinok').onclick=async()=>{const v=$('pin').value.trim();if(!v)return;$('pinok').disabled=true;
@@ -99,12 +209,15 @@ $('pinok').onclick=async()=>{const v=$('pin').value.trim();if(!v)return;$('pinok
   $('pinok').disabled=false};
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinok').click()});
 $('out').onclick=()=>{ls.del('amr_staff_pin');PIN='';$('pin').value='';showPin()};
-$('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');CODE=c;ls.set('amr_prep_last',c);draw();$('ordc').scrollIntoView({behavior:'smooth'})};
-$('clr').onclick=()=>{$('paste').value='';CODE='';ls.del('amr_prep_last');draw()};
+function setCode(c){CODE=c;if(c)ls.set('amr_prep_last',c);else ls.del('amr_prep_last');parse();draw()}
+$('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');setCode(c)};
+const clear=()=>{if(CODE)ls.del('amr_pick_'+CODE);$('paste').value='';$('cust').value='';setCode('');scrollTo(0,0)};
+$('clr').onclick=clear;$('clr2').onclick=()=>{if(confirm('خلّصت الطلب ده؟ هيتشال من الصفحة.'))clear()};
 (async()=>{
-  try{CAT=await fetch('/data/catalog.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())}catch(e){toast('مشكلة في تحميل الموديلات')}
+  try{[CAT,SITE]=await Promise.all(['/data/catalog.json','/data/site.json'].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())))}catch(e){toast('مشكلة في تحميل الموديلات')}
   await loadSO();
-  if(/#o=/.test(location.hash)){CODE=codeOf(location.hash);history.replaceState(null,'',location.pathname);ls.set('amr_prep_last',CODE)}else CODE=ls.get('amr_prep_last')||'';
+  let c='';if(/#o=/.test(location.hash)){c=codeOf(location.hash);history.replaceState(null,'',location.pathname)}else c=ls.get('amr_prep_last')||'';
+  CODE=c;if(c)ls.set('amr_prep_last',c);parse();
   PIN=ls.get('amr_staff_pin')||'';if(PIN)showApp();else showPin();
 })();
 </script>
