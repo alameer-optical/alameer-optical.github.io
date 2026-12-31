@@ -1695,6 +1695,18 @@ body.wsmode .wsallp img{width:46px;height:46px;border-radius:50%;object-fit:cove
 body.wsmode .wsallp img:first-child{margin-inline-start:0}
 @keyframes wsallp{0%,100%{box-shadow:0 10px 22px -10px rgba(190,151,79,.9),0 0 0 0 rgba(226,194,122,.45)}50%{box-shadow:0 10px 22px -10px rgba(190,151,79,.9),0 0 0 10px rgba(226,194,122,0)}}
 @media (prefers-reduced-motion:reduce){body.wsmode .wsall button{animation:none}}
+
+body.wsmode .nwsec{grid-column:1/-1;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body.wsmode .nwb{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;box-sizing:border-box;height:78px;min-height:0!important;padding:0 14px!important;border-radius:18px;border:1px solid rgba(190,151,79,.55);background:linear-gradient(90deg,#151412,#2c2721)!important;color:#fff;font:inherit;cursor:pointer;text-align:start;box-shadow:0 14px 28px -16px rgba(0,0,0,.5);overflow:hidden}
+body.wsmode .nwb:active{transform:scale(.985)}
+body.wsmode .nwbt{display:flex;flex-direction:column;gap:3px;flex:1 0 auto}
+body.wsmode .nwbt b{font-size:17px;font-weight:900;color:#e8cd8a;white-space:nowrap}
+body.wsmode .nwbt small{font-size:12px!important;color:rgba(255,255,255,.8)!important;white-space:nowrap;opacity:1!important}
+body.wsmode .nwbp{display:flex;margin-inline-start:auto;flex:none}
+body.wsmode .nwbp img{width:58px;height:44px;object-fit:cover;border-radius:10px;background:#fff;border:2px solid #151412;margin-inline-start:-16px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+body.wsmode .nwbp img:first-child{margin-inline-start:0}
+body.wsmode .nwb>i{font-style:normal;font-size:20px;font-weight:900;color:#e8cd8a;flex:none}
+@media (max-width:520px){body.wsmode .nwbp img:nth-child(n+3){display:none}body.wsmode .nwbp img{width:50px;height:38px}body.wsmode .nwbt b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -2366,7 +2378,7 @@ const gqH=(id,k)=>{const n=gqN(id,k),A=' data-qid="'+esc(id)+'" data-qk="'+k+'"'
 function wsDraw(){
   const f=$('wsf2'),g=$('wsg'),cr=$('wscr');
   const GRP=c=>{const m=CAT.find(x=>x.gc===c);return m?(m.gn||c):c};
-  const parts=[WSP.cl&&(CFAM.find(c=>c[0]===WSP.cl)||[])[1],WSP.gp&&GRP(WSP.gp),WSP.n&&'جديد',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
+  const parts=[WSP.cl&&(CFAM.find(c=>c[0]===WSP.cl)||[])[1],WSP.gp&&GRP(WSP.gp),WSP.n&&'آخر حاجة نزلت',WSP.mt&&MATS.find(x=>x[0]===WSP.mt)[1],WSP.g&&GN[WSP.g],WSP.pr&&'فئة '+num(WSP.pr)+' ج'].filter(Boolean);const lab=parts.length?parts.join(' · '):WSP.all?'الكل':'';
   $('wsbk').hidden=!WSP.t&&!WSP.mo&&!WSP.n;$('wshero').hidden=!!(WSP.t||WSP.n||($('wsq').value||'').trim());$('wsch').innerHTML='';
   const crumbs=[['','الأقسام']];if(WSP.t)crumbs.push(['t',TN[WSP.t]]);if(lab)crumbs.push(['x',lab]);
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
@@ -2396,7 +2408,7 @@ function wsDraw(){
       return '<button type="button" data-wcl="'+c[0]+'" class="csm'+(n?'':' off')+'"'+(n?'':' disabled')+'>'+(n?'<span class="cth"><img loading="lazy" decoding="async" src="'+esc(thumb(ps[0][0],ps[0][1]))+'" alt=""></span>':sw(c))+'<b>'+esc(c[1])+'</b>'+(n?'<small>'+n+'</small>':'')+'</button>'};
     let h='';
     {const gs=[...new Set(inT.map(m=>m.gc).filter(Boolean))];if(gs.length)h+=P('🗂️','المجموعات','',gs.map(c=>fb('wgp',c,GRP(c),inT.filter(m=>m.gc===c),'grp')).join(''),'g-grp')}
-    const nw=inT.filter(isNew);if(nw.length)h+=P('✨','وصل حديثاً','آخر 10 أيام',fb('wn','1','جديد',nw,'nwf'),'g-new');
+    const nw=inT.filter(isNew).sort((x,y)=>String(y.at||'').localeCompare(String(x.at||'')));if(nw.length)h+='<section class="wgp g-new nwsec"><button type="button" data-wn="1" class="nwb"><span class="nwbt"><b>✨ آخر حاجة نزلت</b><small>'+nw.length+' موديل · آخر 10 أيام</small></span><span class="nwbp">'+nw.slice(0,4).map((m,i)=>'<img style="--i:'+i+'" loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="">').join('')+'</span><i aria-hidden="true">←</i></button></section>';
     if(prs.length)h+=P('💰','حسب السعر','سعر القطعة جملة',prs.map(p=>fb('wp',p,'فئة '+num(p)+' ج',inT.filter(m=>wsPrice(m)===p),'pr')).join(''),'g-pr');
     {const main=CFAM.filter(c=>['k','br','tg'].includes(c[0])),rest=CFAM.filter(c=>!['k','br','tg'].includes(c[0])).sort((a,b)=>inT.filter(m=>hasCol(m,b[0])).length-inT.filter(m=>hasCol(m,a[0])).length);
      h+=P('🎨','حسب اللون','',main.map(c=>cBtn(c,1)).join('')+`<div class="crestw"><p class="csub">ألوان تانية</p><div class="crest">${rest.map(c=>cBtn(c,0)).join('')}</div></div>`,'g-col')}
@@ -2413,7 +2425,7 @@ function wsDraw(){
    h+=row('g','النوع',[['','الكل'],['m','رجالي'],['w','حريمي'],['k',GN.k]]);
    h+=row('cl','اللون',[['','الكل']].concat(CFAM.map(c=>[c[0],c[1]])));
    const prs=[...new Set(T.map(wsPrice))].filter(Boolean).sort((a,b)=>a-b);if(prs.length>1)h+=row('pr','السعر',[['','الكل']].concat(prs.map(p=>[p,num(p)+' ج'])));
-   if(T.some(isNew))h+=row('n','',[['','كل الموديلات'],[1,'الجديد بس']]);
+   if(T.some(isNew))h+=row('n','',[['','كل الموديلات'],[1,'آخر حاجة نزلت بس']]);
    $('wsch').innerHTML=h;}
   g.innerHTML=L.map(wcard).join('')||'<p class="wsno">مفيش موديلات هنا لسه.</p>';
   if(WSP.n&&!WSP.t){const o=CAT.filter(m=>!L.includes(m)),pics=(o.length?o:CAT).slice().sort(()=>Math.random()-.5).slice(0,3);
