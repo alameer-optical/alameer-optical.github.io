@@ -1724,6 +1724,8 @@ body.wsmode .nwb>i{color:#a88a55!important}
 body.wsmode .fab{width:50px!important;height:50px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
 body.wsmode .fab svg{width:26px;height:26px}
 body.wsmode #wsv{padding-bottom:96px}
+
+body.wsmode .g-pr small.prm{display:inline-block!important;background:#f1ede3;color:#555!important;border-radius:999px;padding:4px 10px;font-size:12.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2402,7 +2404,7 @@ function wsDraw(){
   cr.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1?'<button type="button" data-lv="'+c[0]+'">'+esc(c[1])+'</button><span>›</span>':'<span>'+esc(c[1])+'</span>').join('');
   cr.hidden=!WSP.t;f.innerHTML='';g.innerHTML='';
   const fb=(attr,val,label,ms,cls)=>{const n=ms.length;
-    return '<button type="button" data-'+attr+'="'+esc(val)+'"'+(cls?' class="'+cls+'"':'')+(n?'':' disabled')+'>'+(attr==='wn'?orb(ms.slice().sort((x,y)=>String(y.at||'').localeCompare(String(x.at||''))),val,'',1):orb(ms,val))+'<b>'+esc(label)+'</b><small>'+(n?n+' موديل':'قريباً')+'</small></button>'};
+    return '<button type="button" data-'+attr+'="'+esc(val)+'"'+(cls?' class="'+cls+'"':'')+(n?'':' disabled')+'>'+(attr==='wn'?orb(ms.slice().sort((x,y)=>String(y.at||'').localeCompare(String(x.at||''))),val,'',1):orb(ms,val))+'<b>'+esc(label)+'</b><small'+(cls==='pr'&&n?' class="prm"':'')+'>'+(n?n+' موديل'+(cls==='pr'?' · '+ms.reduce((s,m)=>s+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length,0)+' لون':''):'قريباً')+'</small></button>'};
   const qq=($('wsq').value||'').trim();
   if(qq){const L=CAT.filter(m=>m.id.includes(qq));$('wst').textContent='بحث: '+qq+' · '+L.length+' موديل';cr.hidden=true;$('wsbk').hidden=true;g.innerHTML=L.map(wcard).join('')||'<p class="wsno">مفيش موديل بالرقم ده.</p>';return}
   f.classList.remove('mg');g.classList.toggle('galm',!!WSP.mo);g.classList.toggle('mo',!!WSP.mo);
