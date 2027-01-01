@@ -86,7 +86,7 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 </head>
 <body>
 <datalist id="gclist"></datalist>
-<header><b>لوحة تحكم الأمير</b><a href="./" target="_blank" id="siteLnk" onclick="var m;try{m=localStorage.getItem('amr_mode')}catch(e){}this.href='./'+(m==='ws'?'#gomla':'')">افتح الموقع</a><button id="logout" type="button" hidden>خروج</button></header>
+<header><b>لوحة تحكم الأمير</b><a href="./" target="_blank" id="siteLnk" onclick="var m;try{m=localStorage.getItem('amr_mode')}catch(e){}this.href=m==='ws'?'/gomla/':'./'">افتح الموقع</a><button id="logout" type="button" hidden>خروج</button></header>
 
 <main id="auth">
   <div class="card login" id="setup" hidden>
@@ -312,7 +312,7 @@ $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
   $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
   gmsg('بنحمّل البيانات...',true);
-  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');fill();gmsg('');soLoad();try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');{let W={};try{W=await getJSON('data/ws.json')}catch(e){}if(W.wsp)SITE.wsp=W.wsp;if('wsShow' in W)SITE.wsShow=W.wsShow}fill();gmsg('');soLoad();try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
     try{const r=await fetch('https://api.github.com/repos/'+REPO,{cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'}});const j=await r.json();
       if(!(j.permissions&&j.permissions.push))gmsg('⚠️ المفتاح المتسجّل مالوش صلاحية يحفظ على الموقع (alameer-optical)، فالحفظ مش هيشتغل. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical.')}catch(x){}}
   catch(e){gmsg('مشكلة في التحميل: '+e.message)}
@@ -526,7 +526,8 @@ $('save').onclick=async()=>{
     SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);SITE.pay={ship:+$('payShip').value||0,insta:$('payInsta').value.trim(),instaL:$('payInstaL').value.trim(),wallet:$('payWallet').value.trim(),card:$('payCard').value.trim()};
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
     {const wp=+$('wsp').value||250;const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.wsp={price:wp,per};delete SITE.ws;}
-    const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(SITE,null,1)}]);
+    const WSJ={wsp:SITE.wsp,wsShow:!!SITE.wsShow},S2=Object.assign({},SITE);delete S2.wsp;delete S2.wsShow;delete S2.ws;
+    const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(S2,null,1)},{path:'data/ws.json',text:JSON.stringify(WSJ,null,1)}]);
     await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));
     PENDING=[];
     window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';

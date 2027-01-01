@@ -230,7 +230,7 @@ $('clr').onclick=clear;$('clr2').onclick=e=>{const b=$('clr2');if(!b._ok&&e.deta
  ['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(!HB)return;if(t==='pointerleave'&&e.target!==HB)return;const quick=t==='pointerup';stop();if(quick)toast('دوس ومتسيبش صباعك لحد ما الزرار يتملى')},true));
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()})}
 (async()=>{
-  try{[CAT,SITE]=await Promise.all(['/data/catalog.json','/data/site.json'].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())))}catch(e){toast('مشكلة في تحميل الموديلات')}
+  try{let W;[CAT,SITE,W]=await Promise.all(['/data/catalog.json','/data/site.json','/data/ws.json'].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())));Object.assign(SITE,W)}catch(e){toast('مشكلة في تحميل الموديلات')}
   await loadSO();
   const K=keyOf(location.hash);if(K){ls.set('amr_staff_key',K);ls.set('amr_staff_pin',K);if(!/#o=/.test(location.hash)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✓ الموبايل ده اتسجّل للموظفين'),300)}}
   let c='';if(/#o=/.test(location.hash)){c=codeOf(location.hash);history.replaceState(null,'',location.pathname)}else c=ls.get('amr_prep_last')||'';
