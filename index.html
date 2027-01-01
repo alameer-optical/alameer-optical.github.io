@@ -91,6 +91,13 @@ html.noio body.wsmode .orbs i{translate:0 0;rotate:calc((var(--i) - 1.5)*5deg)}.
 .wls img.zt{transition:transform .3s cubic-bezier(.22,.9,.24,1)}
 #wlbzt{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:rgba(20,20,20,.7);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;z-index:4}
 #wlbzt.on{opacity:1}
+
+button.b-wa[type=submit]{position:relative;overflow:hidden;isolation:isolate;transition:transform .15s}
+button.b-wa[type=submit]::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:wash 3.4s ease-in-out 1s infinite;pointer-events:none}
+button.b-wa[type=submit] svg{animation:wabeat 3.4s ease-in-out 1s infinite;transform-origin:50% 55%}
+button.b-wa[type=submit]:active{transform:scale(.96)}
+@keyframes wash{0%{left:-60%}35%,100%{left:130%}}
+@keyframes wabeat{0%,100%{transform:none}8%{transform:scale(1.18) rotate(-10deg)}16%{transform:scale(1) rotate(6deg)}24%{transform:none}}
 </style>
 <script>
 /* ===== AR/EN language switch: runtime translator (dictionary in data/en.json) ===== */
