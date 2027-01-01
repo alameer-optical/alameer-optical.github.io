@@ -18,7 +18,7 @@ main{max-width:760px;margin:auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 h2{font-size:19px;margin:0 0 10px}
 label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
-input[type=text],input[type=number],input[type=password],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text],input[type=search],input[type=number],input[type=password],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 textarea{min-height:90px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -75,6 +75,38 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 button[data-a=so].on{background:#151412!important;color:#fff!important}
 .sotag{display:inline-block;background:#151412;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;margin:4px 0}
 
+
+/* ===== glasses list: photo cards ===== */
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.fchips button{flex:none;font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;cursor:pointer}
+.fchips button[aria-pressed=true]{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+.fchips button small{opacity:.7;font-weight:600}
+#mlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(min-width:620px){#mlist{grid-template-columns:repeat(3,1fr)}}
+#mlist .m{display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+#mlist .m.sold{border-color:#d9a9a9}
+#mlist .m .pic{position:relative;background:#f1efea}
+#mlist .m img{width:100%;aspect-ratio:4/3;border-radius:0;display:block}
+#mlist .m.sold img{opacity:.55}
+#mlist .m .bd{position:absolute;top:6px;inset-inline-end:6px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+#mlist .m .bd span{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:#151412;color:#fff}
+#mlist .m .bd .nw{background:#e6c46a;color:#1a1407}.m .bd .tp{background:#fff;color:#8a6420;border:1px solid #e6c46a}
+#mlist .m .vb{top:6px;inset-inline-start:6px}
+#mlist .m .inf{padding:8px 10px 4px}
+#mlist .m .inf b{display:block;font-size:15px;line-height:1.3}
+#mlist .m .inf small{display:block;color:var(--mute);font-size:12px}
+#mlist .m .prs{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+#mlist .m .prs span{font-size:12px;font-weight:800;border-radius:8px;padding:1px 7px;background:#f6efe0;color:#8a6420}
+#mlist .m .prs span.w{background:#e7eef7;color:#1f3a5f}
+#mlist .m .dots{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+#mlist .m .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+#mlist .m .sotag{font-size:11px;margin:4px 10px 0;padding:2px 8px}
+#mlist .m .acts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:auto;border-top:1px solid var(--line)}
+#mlist .m .acts button{border:0;border-radius:0;padding:8px 0;font-size:11px;flex-direction:column;gap:1px;justify-content:center;background:#fff}
+#mlist .m .acts button+button{border-inline-start:1px solid var(--line)}
+#mlist .m .acts button b{font-size:17px;line-height:1}
+#mlist .m .acts .on{background:#fbf3df}
+#mlist .m .acts button[data-a=so].on{background:#151412!important;color:#fff!important}
 /* ===== home: big icon tiles ===== */
 i.ti svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 h2 i.ti,.sech b i.ti{display:inline-grid;vertical-align:-4px}
@@ -195,7 +227,7 @@ header .lk{display:flex;gap:6px}
       <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-eyeglass-2"/></svg></i>النظارات <span class="pill" id="nCount"></span></h2>
       <p class="hint">⭐ = في التوب 10 (القسم بيظهر لما تختار 10). 🔥 = النضارة داخلة في نسبة الخصم العامة.</p>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ln" type="button" id="offAll" style="padding:6px 14px;font-size:13px">🔥 الخصم على الكل</button><button class="btn ln" type="button" id="offNone" style="padding:6px 14px;font-size:13px">شيل الخصم من الكل</button></div>
-      <input id="mq" type="text" placeholder="دوّر برقم الموديل" style="margin-top:8px">
+      <input id="mq" type="search" placeholder="🔎 دوّر باسم أو رقم الموديل" style="margin-top:8px"><div class="fchips" id="mf"></div><div class="fchips" id="mmt"></div><p class="hint" id="mshown"></p>
       <div id="mlist"></div>
     </div>
   </section>
@@ -369,16 +401,34 @@ function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dpr
 $('pOn').addEventListener('change',mark);$('bOn').addEventListener('change',mark);$('bEnd').addEventListener('input',mark);$('wsShow').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
+let MF='',MMT='';
+const CLR={'أسود':'#141414','بني':'#6b3f22','عسلي':'#b0772e','كاكاوي':'#5a3a22','تايجر':'repeating-linear-gradient(45deg,#4a2a14 0 3px,#b07a3a 3px 6px)','هافانا':'repeating-linear-gradient(45deg,#4a2a14 0 3px,#b07a3a 3px 6px)','رمادي':'#8b8b86','جن':'#5c5d61','كحلي':'#1f2f5a','أزرق':'#2f6fd0','لبني':'#8cc4ea','أحمر':'#c62828','نبيتي':'#6b2737','وردي':'#e89ab4','بينك':'#e89ab4','موف':'#8e5aa8','بنفسجي':'#6a4aa0','أخضر':'#2f7d4a','زيتي':'#6b6b2a','دهبي':'#d4af37','ذهبي':'#d4af37','فضي':'#c8c8c8','سيلفر':'#c8c8c8','شفاف':'#f4f4f4','كريستال':'#f4f4f4','أبيض':'#fff','برونز':'#9c6b3c','شامبين':'#e3cf9f','بيج':'#d9c7a5','رصاصي':'#8e8e8e','جن ميتال':'#5c5d61'};
+const dotC=l=>{l=String(l||'');for(const k in CLR)if(l.includes(k))return CLR[k];return '#ddd'};
+function mFilters(){const L=[['','الكل',CAT.length],['o','نظر',CAT.filter(m=>m.t!=='s').length],['s','شمس',CAT.filter(m=>m.t==='s').length],['new','جديد',CAT.filter(isNewA).length],['so','Sold out',CAT.filter(m=>soState(m)).length],['off','عليها خصم',CAT.filter(m=>m.off).length],['top','التوب 10',(SITE.top||[]).length]];
+  $('mf').innerHTML=L.map(x=>'<button type="button" data-f="'+x[0]+'" aria-pressed="'+(MF===x[0])+'">'+x[1]+' <small>'+x[2]+'</small></button>').join('');
+  const ML=(SITE.mats||[]);$('mmt').innerHTML='<button type="button" data-mt="" aria-pressed="'+(!MMT)+'">كل الخامات</button>'+ML.map(x=>{const n=CAT.filter(m=>m.mt===x.k).length;return n?'<button type="button" data-mt="'+esc(x.k)+'" aria-pressed="'+(MMT===x.k)+'">'+esc(x.a||x.n)+' <small>'+n+'</small></button>':''}).join('')}
 function list(){try{grpFill()}catch(e){}
-  const q=$('mq').value.trim();$('nCount').textContent=CAT.length;
-  const top=(SITE.top||[]).map(String),hero=(SITE.hero||[]).map(h=>h[0]);
-  $('mlist').innerHTML=CAT.filter(m=>!q||m.id.includes(q)).map(m=>{const ti=top.indexOf(m.id);return '<div class="m" data-id="'+esc(m.id)+'">'+(m.v?'<span class="vb">'+(m.v==='w'?'جملة بس':'قطاعي بس')+'</span>':'')+'<img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div><b>موديل '+esc(m.id)+'</b> <small>· '+esc(m.sh)+' · '+m.im.length+' صور'+(m.p?' · قطاعي '+m.p:'')+(m.sp?' · 🔥 بعد الخصم '+m.sp:'')+(WSD&&WSD.per[m.id]?' · جملة '+WSD.per[m.id]:'')+'</small><div class="acts">'+
-   '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'">⭐ '+(ti>=0?'توب '+(ti+1):'توب 10')+'</button>'+
-   '<button type="button" data-a="off" class="'+(m.off?'on':'')+'">'+(m.off?'🔥 عليها الخصم':'من غير خصم')+'</button>'+
-   (()=>{const st=soState(m);return (st?'<span class="sotag">⛔ Sold out: '+esc(st)+'</span>':'')+'<button type="button" data-a="so" class="'+(st?'on so':'')+'">'+(st?'↩︎ رجّعه متاح':'Sold out')+'</button>'})()+
-   '<button type="button" data-a="edit">تعديل</button>'+
-   '<button type="button" data-a="del" class="del">مسح</button></div></div></div>'}).join('');
+  const q=$('mq').value.trim().toLowerCase();$('nCount').textContent=CAT.length;mFilters();
+  const top=(SITE.top||[]).map(String);
+  const L=CAT.filter(m=>(!q||m.id.toLowerCase().includes(q))&&(!MMT||m.mt===MMT)&&(!MF||(MF==='o'?m.t!=='s':MF==='s'?m.t==='s':MF==='new'?isNewA(m):MF==='so'?soState(m):MF==='off'?m.off:MF==='top'?top.includes(m.id):1)))
+    .sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+  $('mshown').textContent=L.length===CAT.length?'الأحدث الأول':L.length+' موديل من '+CAT.length;
+  const rp=m=>m.p||SITE.price,wp=m=>(WSD&&WSD.per[m.id])||(WSD&&WSD.price)||'';
+  $('mlist').innerHTML=L.map(m=>{const ti=top.indexOf(m.id),st=soState(m),cols=[...new Set(m.im.map(x=>x[1]).filter(c=>c&&c!=='صورة إضافية'))];
+   return '<div class="m'+(st?' sold':'')+'" data-id="'+esc(m.id)+'"><div class="pic">'+(m.v?'<span class="vb">'+(m.v==='w'?'جملة بس':'قطاعي بس')+'</span>':'')+'<img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div class="bd">'+(st?'<span>SOLD OUT</span>':'')+(isNewA(m)?'<span class="nw">جديد</span>':'')+(ti>=0?'<span class="tp">⭐ '+(ti+1)+'</span>':'')+'</div></div>'+
+    '<div class="inf"><b>'+esc(m.id)+'</b><small>'+(m.t==='s'?'شمس':'نظر')+' · '+esc(m.sh||'')+' · '+cols.length+' لون</small>'+
+    '<div class="prs"><span>قطاعي '+(m.sp?'<s>'+rp(m)+'</s> '+m.sp:rp(m))+'</span><span class="w">جملة '+wp(m)+'</span></div>'+
+    '<div class="dots">'+cols.slice(0,10).map(c=>'<i title="'+esc(c)+'" style="background:'+dotC(c)+'"></i>').join('')+'</div></div>'+
+    (st?'<span class="sotag">⛔ '+esc(st)+'</span>':'')+
+    '<div class="acts">'+
+    '<button type="button" data-a="edit"><b>✏️</b>تعديل</button>'+
+    '<button type="button" data-a="so" class="'+(st?'on so':'')+'"><b>'+(st?'↩︎':'⛔')+'</b>'+(st?'رجّعه':'Sold out')+'</button>'+
+    '<button type="button" data-a="top" class="'+(ti>=0?'on':'')+'"><b>⭐</b>'+(ti>=0?'توب '+(ti+1):'توب')+'</button>'+
+    '<button type="button" data-a="off" class="'+(m.off?'on':'')+'"><b>🔥</b>'+(m.off?'عليها':'خصم')+'</button>'+
+    '<button type="button" data-a="del" class="del"><b>🗑️</b>مسح</button></div></div>'}).join('')||'<p class="hint">مفيش موديلات بالفلتر ده.</p>';
 }
+$('mf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MF=b.dataset.f;list()});
+$('mmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MMT=b.dataset.mt;list()});
 $('mq').addEventListener('input',list);$('nvis').innerHTML=visHTML('n_v','b');$('ngrp').innerHTML=grpHTML('n_',null);grpBind('n_');grpFill();
 $('offAll').onclick=()=>{CAT.forEach(m=>m.off=true);mark();list()};$('offNone').onclick=()=>{CAT.forEach(m=>delete m.off);mark();list()};
 $('mlist').addEventListener('click',e=>{
