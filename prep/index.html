@@ -50,6 +50,17 @@ textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.
 .empty{color:#888;font-size:14px;text-align:center;padding:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#151412;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center;z-index:9}
 .toast.on{opacity:1}
+.hold{position:relative;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold::before{content:"";position:absolute;inset:0;background:rgba(190,151,79,.45);transform:scaleX(0);transform-origin:right;pointer-events:none}
+.sob.on.hold::before{background:rgba(255,255,255,.35)}
+.hold.hd::before{transform:scaleX(1);transition:transform .75s linear}
+.hold>span{position:relative}
+.hold.ok{animation:hok .35s}@keyframes hok{40%{transform:scale(.94)}}
+#pdf{position:relative;overflow:hidden}
+#pdf::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(var(--p,0));transform-origin:right;transition:transform .35s ease}
+#pdf>span{position:relative}
+#pdf.busy{opacity:1}
+@media (prefers-reduced-motion:reduce){.hold.hd::before{transition:none;transform:scaleX(.5)}}
 [hidden]{display:none!important}
 </style>
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="icon" type="image/png" href="/img/favicon.png"><meta name="apple-mobile-web-app-title" content="تجهيز الطلبات"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#151412"></head>
@@ -65,7 +76,7 @@ textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.
       <div class="row"><button class="btn dk" type="button" id="go">اعرض الطلب</button><button class="btn ln" type="button" id="clr">طلب جديد</button></div>
     </div>
     <div class="card" id="ordc" hidden>
-      <p class="hint">دوس <b>✓</b> مرة على كل قطعة بتطلّعها. لو لون خلص من عندك دوس <b>Sold out</b>، وهيتقفل على الموقع على طول.</p>
+      <p class="hint">دوس <b>✓</b> مرة على كل قطعة بتطلّعها. لو لون خلص من عندك دوس على <b>Sold out</b> وسيب صباعك لحد ما الزرار يتملى، وهيتقفل على الموقع على طول.</p>
       <div class="prog" id="prog"></div>
       <div id="list"></div>
     </div>
@@ -74,8 +85,8 @@ textarea,input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.
       <div id="inv"></div>
       <label class="hint" for="cust" style="display:block;margin:14px 0 6px">اسم العميل / المحل (اختياري)</label>
       <input id="cust" type="text" placeholder="مثلاً: محل النور – المنيا">
-      <div class="row"><button class="btn gr" type="button" id="pdf">📄 ابعت الفاتورة PDF</button></div>
-      <div class="row"><button class="btn ln" type="button" id="clr2">✓ خلّصت الطلب ده</button></div>
+      <div class="row"><button class="btn gr" type="button" id="pdf"><span>📄 ابعت الفاتورة PDF</span></button></div>
+      <div class="row"><button class="btn ln hold" type="button" id="clr2"><span>✓ خلّصت الطلب ده</span></button></div>
     </div>
   </section>
 </main>
@@ -107,7 +118,7 @@ function draw(){
     const cls=so&&!n?' so':n>=x.q?' full':n?' part':'';
     return '<div class="it'+cls+'"><img loading="lazy" src="'+IMG+esc(x.m.d)+'/'+esc(x.im[0])+'.webp" alt=""><div class="t"><b>موديل '+esc(x.id)+'</b><small>'+esc(x.col)+'</small><small>مطلوب: <b style="display:inline">'+x.q+'</b> · '+num(priceOf(x.m))+' ج للقطعة</small></div>'+
       '<div class="ctl"><span class="cnt"><button type="button" data-dn="'+x.i+'" aria-label="شيل واحدة"'+(n?'':' disabled')+'>−</button><output>'+n+' من '+x.q+'</output><button type="button" class="pk" data-up="'+x.i+'"'+(n>=x.q?' disabled':'')+'>'+(n>=x.q?'✓ كلهم':'✓ +1')+'</button></span>'+
-      '<button type="button" class="sob'+(so?' on':'')+'" data-id="'+esc(x.id)+'" data-col="'+esc(x.col)+'"'+(fixed?' disabled':'')+'>'+(so?'⛔ Sold out':'Sold out')+'</button></div></div>'}).join('');
+      '<button type="button" class="sob hold'+(so?' on':'')+'" data-id="'+esc(x.id)+'" data-col="'+esc(x.col)+'"'+(fixed?' disabled':'')+'><span>'+(so?'⛔ Sold out':'Sold out')+'</span></button></div></div>'}).join('');
   $('ordc').hidden=false;drawInv();
 }
 function picked(){return ITEMS.filter(x=>x.m&&(PK[x.i]||0)>0).map(x=>({x,n:Math.min(PK[x.i],x.q),p:priceOf(x.m)}))}
@@ -117,6 +128,7 @@ function drawInv(){const L=picked();$('invc').hidden=false;
   $('inv').innerHTML='<table class="inv">'+L.map(l=>'<tr><td><b>موديل '+esc(l.x.id)+'</b><br><small>'+esc(l.x.col)+' · '+l.n+' × '+num(l.p)+' ج</small></td><td>'+num(l.n*l.p)+' ج</td></tr>').join('')+'</table><div class="tot"><span>الإجمالي ('+N+' قطعة)</span><span>'+num(T)+' ج</span></div>';
   $('pdf').disabled=false}
 $('list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.classList.contains('hold')&&!b._ok&&e.detail)return;b._ok=0;
   if(b.dataset.up!==undefined){const i=+b.dataset.up,x=ITEMS[i];PK[i]=Math.min((PK[i]||0)+1,x.q);saveP();draw();return}
   if(b.dataset.dn!==undefined){const i=+b.dataset.dn;PK[i]=Math.max((PK[i]||0)-1,0);if(!PK[i])delete PK[i];saveP();draw();return}
   if(b.dataset.id){const on=!b.classList.contains('on');b.disabled=true;
@@ -187,21 +199,28 @@ async function makePDF(){
   const blob=pdf.output('blob');
   return {file:new File([blob],'فاتورة-الأمير-'+no+'.pdf',{type:'application/pdf'}),no,T,N,link};
 }
-$('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;const old=b.textContent;b.textContent='بنجهّز الفاتورة…';
+$('pdf').onclick=async()=>{const b=$('pdf'),s=b.querySelector('span');b.disabled=true;const old=s.textContent;s.textContent='بنجهّز الفاتورة…';
+  let pv=0;b.classList.add('busy');b.style.setProperty('--p',0);const PT=setInterval(()=>{pv+=(0.92-pv)*0.12;b.style.setProperty('--p',pv)},200);
   try{const r=await makePDF();if(!r)return;
     const text='فاتورة الأمير للنظارات '+r.no+'\nعدد القطع: '+r.N+'\nالإجمالي: '+num(r.T)+' ج\n\nصور الموديلات:\n'+r.link;
     if(navigator.canShare&&navigator.canShare({files:[r.file]})){try{await navigator.share({files:[r.file],text});toast('اتبعتت ✓')}catch(e){}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(r.file);a.download=r.file.name;document.body.appendChild(a);a.click();a.remove();
       try{await navigator.clipboard.writeText(text)}catch(e){}toast('الفاتورة اتنزّلت، ابعتها للعميل على الواتساب')}}
   catch(e){toast('حصلت مشكلة في تجهيز الفاتورة، جرّب تاني')}
-  finally{b.disabled=false;b.textContent=old}};
+  finally{clearInterval(PT);b.style.setProperty('--p',1);await new Promise(r=>setTimeout(r,400));b.classList.remove('busy');b.style.setProperty('--p',0);b.disabled=false;s.textContent=old}};
 
 function showApp(){$('appv').hidden=false;draw()}
 
 function setCode(c){CODE=c;if(c)ls.set('amr_prep_last',c);else ls.del('amr_prep_last');parse();draw()}
 $('go').onclick=()=>{const c=codeOf($('paste').value);if(!c)return toast('مش لاقي لينك الطلب في الكلام ده، الصق الرسالة كلها');setCode(c)};
 const clear=()=>{if(CODE)ls.del('amr_pick_'+CODE);$('paste').value='';$('cust').value='';setCode('');scrollTo(0,0)};
-$('clr').onclick=clear;$('clr2').onclick=()=>{if(confirm('خلّصت الطلب ده؟ هيتشال من الصفحة.'))clear()};
+$('clr').onclick=clear;$('clr2').onclick=e=>{const b=$('clr2');if(!b._ok&&e.detail)return;b._ok=0;clear()};
+/* اضغط وسيب صباعك: زراير Sold out وخلّصت الطلب */
+{let HB=null,HT=0;const stop=()=>{if(HB)HB.classList.remove('hd');clearTimeout(HT);HB=null};
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(!b||b.disabled)return;stop();HB=b;b.classList.add('hd');
+  HT=setTimeout(()=>{const x=HB;stop();if(!x)return;x._ok=1;x.classList.remove('ok');void x.offsetWidth;x.classList.add('ok');try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}x.click()},750)});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(!HB)return;if(t==='pointerleave'&&e.target!==HB)return;const quick=t==='pointerup';stop();if(quick)toast('دوس ومتسيبش صباعك لحد ما الزرار يتملى')},true));
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()})}
 (async()=>{
   try{[CAT,SITE]=await Promise.all(['/data/catalog.json','/data/site.json'].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json())))}catch(e){toast('مشكلة في تحميل الموديلات')}
   await loadSO();

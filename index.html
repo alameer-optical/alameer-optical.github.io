@@ -50,6 +50,15 @@ a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .muted{color:var(--mute)}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
+.gpill{position:absolute;z-index:0;pointer-events:none;transition:left .34s cubic-bezier(.3,1.25,.5,1),top .34s cubic-bezier(.3,1.25,.5,1),width .34s cubic-bezier(.3,1.25,.5,1)}
+.wrow>div,#shapes{position:relative}.wrow>div>button,#shapes>.chip{position:relative;z-index:1;transition:transform .15s,color .2s}
+.gl{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.wrow button:active,#shapes .chip:active{transform:scale(.92)}
+.sq{animation:sq .38s cubic-bezier(.3,1.4,.5,1)}@keyframes sq{0%{transform:scale(.9)}45%{transform:scale(1.07,.93)}100%{transform:none}}
+.ph img,.wc>button>img{background:linear-gradient(100deg,#ececea 35%,#f8f8f6 50%,#ececea 65%) 0 0/300% 100%;animation:shm 1.2s linear infinite}
+body.wsmode .wc>button>img{background-image:linear-gradient(100deg,#1c1c1a 35%,#2a2a27 50%,#1c1c1a 65%)}
+.ph img.ld,.wc>button>img.ld{animation:none;background:none}
+@keyframes shm{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 s{text-decoration:none!important;position:relative;display:inline-block;padding:0 2px}
@@ -2107,7 +2116,7 @@ function renderShapes(){
   $('shapes').hidden=sh.length<2;
   $('shapes').innerHTML=[''].concat(sh).map(x=>'<button class="chip" type="button" data-s="'+esc(x)+'" aria-pressed="'+(x===shape)+'">'+esc(LN(x||'كل الأشكال'))+'</button>').join('');
 }
-$('shapes').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;fshp=null;shape=c.dataset.s;shown=STEP;$('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));rerender()});
+$('shapes').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;fshp=null;shape=c.dataset.s;shown=STEP;const PS=pillSnap($('shapes').parentNode);$('shapes').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));pillGo($('shapes').parentNode,PS);rerender()});
 $('moreb').onclick=()=>{shown+=STEP;render()};
 /* المودال */
 function trk(n,p){try{if(/github\.io$|alameeroptical\.com$/.test(location.hostname)){p=Object.assign({section:WS?'wholesale':'retail'},p||{});if(n==='view_model'&&p.model)p.page_location=location.origin+'/m/'+(WS?'w/':'r/')+encodeURIComponent(p.model);gtag('event',n,p)}}catch(e){}}
@@ -2473,7 +2482,18 @@ function wsDraw(){
   if(WSP.n&&!WSP.t){const o=CAT.filter(m=>!L.includes(m)),pics=(o.length?o:CAT).slice().sort(()=>Math.random()-.5).slice(0,3);
    g.insertAdjacentHTML('beforeend','<div class="wsall"><p>ده الجديد بس 👆 وعندنا كمان <b>'+num(CAT.length)+' موديل</b> نظر وشمس</p><button type="button" data-wsall="1"><span class="wsallp">'+pics.map((m,i)=>'<img style="--i:'+i+'" loading="lazy" decoding="async" src="'+esc(thumb(m))+'" alt="">').join('')+'</span><span>شوف التشكيلة كلها ←</span></button></div>')}
 }
-function wsGo(n){WSP=n;$('wsq').value='';try{history.pushState({ws:WSP},'')}catch(e){}wsDraw();$('wsv').scrollIntoView({behavior:'smooth'})}
+/* الحركات: الاختيار بيتزحلق + الزرار بيتضغط + الصور بتلمع لحد ما تحمّل */
+document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);
+const pillKey=r=>{const b=r.querySelector('button');return b?(b.dataset.ck||r.id||'x'):'x'};
+function pillSnap(root){const S={};root.querySelectorAll('.wrow>div,#shapes').forEach(r=>{const p=r.querySelector('[aria-pressed=true]');if(p)S[pillKey(r)]={l:p.offsetLeft,t:p.offsetTop,w:p.offsetWidth,h:p.offsetHeight,v:p.textContent}});return S}
+function pillGo(root,S){if(!S)return;root.querySelectorAll('.wrow>div,#shapes').forEach(r=>{const o=S[pillKey(r)],p=r.querySelector('[aria-pressed=true]');if(!o||!p||o.v===p.textContent)return;
+  p.classList.remove('sq');void p.offsetWidth;p.classList.add('sq');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cs=getComputedStyle(p),g=document.createElement('i');g.className='gpill';
+  Object.assign(g.style,{left:o.l+'px',top:o.t+'px',width:o.w+'px',height:o.h+'px',borderRadius:cs.borderRadius,backgroundColor:cs.backgroundColor,backgroundImage:cs.backgroundImage,border:cs.borderTopWidth+' '+cs.borderTopStyle+' '+cs.borderTopColor,boxShadow:cs.boxShadow,boxSizing:'border-box'});
+  r.appendChild(g);p.classList.add('gl');const sb=r.querySelector('button:not([aria-pressed=true])');if(sb)p.style.color=getComputedStyle(sb).color;void g.offsetWidth;Object.assign(g.style,{left:p.offsetLeft+'px',top:p.offsetTop+'px',width:p.offsetWidth+'px'});
+  const end=()=>{g.remove();p.classList.remove('gl');p.style.color=''};g.addEventListener('transitionend',end,{once:true});setTimeout(end,500)})}
+function wsGo(n){const PS=pillSnap($('wsch'));WSP=n;$('wsq').value='';try{history.pushState({ws:WSP},'')}catch(e){}wsDraw();pillGo($('wsch'),PS);$('wsv').scrollIntoView({behavior:'smooth'})}
 $('wsq').addEventListener('input',()=>wsDraw());
 $('wsv').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
