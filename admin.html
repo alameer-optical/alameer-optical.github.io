@@ -74,6 +74,26 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #opaste{width:100%;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line)}
 button[data-a=so].on{background:#151412!important;color:#fff!important}
 .sotag{display:inline-block;background:#151412;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;margin:4px 0}
+
+/* ===== home: big icon tiles ===== */
+i.ti svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+h2 i.ti,.sech b i.ti{display:inline-grid;vertical-align:-4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:24px;line-height:1.2}.stats small{color:var(--mute);font-size:12.5px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 8px 14px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile i{font-size:36px;display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:18px}
+.tile b{display:block;font-size:16px}.tile small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.c1 i{background:#e7eef7;color:#1f3a5f}.c2 i{background:#e3f5ee;color:#0f6e56}.c3 i{background:#f6efe0;color:#8a6420}.c4 i{background:#fbeaf0;color:#993556}.c5 i{background:#eeedfe;color:#534ab7}.c6 i{background:#efefef;color:#444}
+.sech{display:flex;align-items:center;gap:10px;margin:0 0 12px;position:sticky;top:50px;z-index:8;background:var(--bg);padding:6px 0}
+.sech button{font:inherit;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;cursor:pointer}
+.sech b{font-size:20px;display:flex;align-items:center;gap:8px}.sech b i{font-size:26px}
+h2 i.ti{font-size:22px;vertical-align:-3px;margin-inline-end:4px;color:var(--gold)}
+.bar.dirty{background:#fff8e6;border-top-color:#e6c46a}.bar.dirty span{color:#8a6420;font-weight:700}
+header .lk{display:flex;gap:6px}
 </style>
 <style>
 .ph .phw{position:relative;display:block;line-height:0}
@@ -85,8 +105,9 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ti-building-store" viewBox="0 0 24 24"> <path d="M3 21l18 0" /> <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /> <path d="M5 21l0 -10.15" /> <path d="M19 21l0 -10.15" /> <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></symbol><symbol id="ti-cash" viewBox="0 0 24 24"> <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" /> <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" /></symbol><symbol id="ti-category" viewBox="0 0 24 24"> <path d="M4 4h6v6h-6z" /> <path d="M14 4h6v6h-6z" /> <path d="M4 14h6v6h-6z" /> <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></symbol><symbol id="ti-circle-plus" viewBox="0 0 24 24"> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M9 12h6" /> <path d="M12 9v6" /></symbol><symbol id="ti-discount" viewBox="0 0 24 24"> <path d="M9 15l6 -6" /> <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" /> <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" /> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol><symbol id="ti-eye" viewBox="0 0 24 24"> <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></symbol><symbol id="ti-eyeglass-2" viewBox="0 0 24 24"> <path d="M8 4h-2l-3 10v2.5" /> <path d="M16 4h2l3 10v2.5" /> <path d="M10 16l4 0" /> <path d="M17.5 16.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0" /> <path d="M6.5 16.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0" /></symbol><symbol id="ti-layout-navbar" viewBox="0 0 24 24"> <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M4 9l16 0" /></symbol><symbol id="ti-package" viewBox="0 0 24 24"> <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> <path d="M16 5.25l-8 4.5" /></symbol><symbol id="ti-tag" viewBox="0 0 24 24"> <path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z" /></symbol><symbol id="ti-truck-delivery" viewBox="0 0 24 24"> <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" /> <path d="M3 9l4 0" /></symbol><symbol id="ti-writing" viewBox="0 0 24 24"> <path d="M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2z" /> <path d="M16 7h4" /> <path d="M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3" /></symbol></defs></svg>
 <datalist id="gclist"></datalist>
-<header><b>لوحة تحكم الأمير</b><a href="./" target="_blank" id="siteLnk" onclick="var m;try{m=localStorage.getItem('amr_mode')}catch(e){}this.href=m==='ws'?'/gomla/':'./'">افتح الموقع</a><button id="logout" type="button" hidden>خروج</button></header>
+<header><b>لوحة تحكم الأمير</b><span class="lk"><a href="/" target="_blank">القطاعي</a><a href="/gomla/" target="_blank">الجملة</a></span><button id="logout" type="button" hidden>خروج</button></header>
 
 <main id="auth">
   <div class="card login" id="setup" hidden>
@@ -108,25 +129,29 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 </main>
 
 <main id="app" hidden>
-  <div class="tabs" role="tablist">
-    <button type="button" data-t="t6" aria-pressed="false">📦 تجهيز طلب</button>
-    <button type="button" data-t="t1" aria-pressed="true">الأسعار والعروض</button>
-    <button type="button" data-t="t2" aria-pressed="false">النظارات</button>
-    <button type="button" data-t="t3" aria-pressed="false">إضافة نظارة</button>
-    <button type="button" data-t="t5" aria-pressed="false">العدسات</button>
-    <button type="button" data-t="t4" aria-pressed="false">الكلام</button>
-  </div>
+  <section id="home">
+    <div class="stats"><div><b id="stN">–</b><small>موديل</small></div><div><b id="stS">–</b><small>Sold out</small></div><div><b id="stW">–</b><small>جديد</small></div></div>
+    <div class="tiles">
+      <button type="button" class="tile c1" data-t="t6"><i class="ti" aria-hidden="true"><svg><use href="#ti-package"/></svg></i><b>تجهيز طلب</b><small>علّم اللي اتطلّع</small></button>
+      <button type="button" class="tile c2" data-t="t3"><i class="ti" aria-hidden="true"><svg><use href="#ti-circle-plus"/></svg></i><b>إضافة نظارة</b><small>موديل جديد بصوره</small></button>
+      <button type="button" class="tile c3" data-t="t2"><i class="ti" aria-hidden="true"><svg><use href="#ti-eyeglass-2"/></svg></i><b>النظارات</b><small>تعديل · Sold out</small></button>
+      <button type="button" class="tile c4" data-t="t1"><i class="ti" aria-hidden="true"><svg><use href="#ti-tag"/></svg></i><b>الأسعار والعروض</b><small>قطاعي وجملة</small></button>
+      <button type="button" class="tile c5" data-t="t5"><i class="ti" aria-hidden="true"><svg><use href="#ti-eye"/></svg></i><b>العدسات</b><small>الأنواع والأسعار</small></button>
+      <button type="button" class="tile c6" data-t="t4"><i class="ti" aria-hidden="true"><svg><use href="#ti-writing"/></svg></i><b>الكلام</b><small>أول الصفحة · عن المحل</small></button>
+    </div>
+  </section>
+  <div class="sech" id="sech" hidden><button type="button" id="back">‹ رجوع</button><b id="secT"></b></div>
 
   <section id="t6" hidden>
     <div class="card" style="padding:0;overflow:hidden">
       <iframe src="/prep/" title="تجهيز الطلبات" style="width:100%;height:78vh;border:0;display:block"></iframe>
     </div>
-    <p class="hint">صفحة تجهيز الطلبات بتفتح كمان من غير الأدمن على <b dir="ltr">alameeroptical.com/prep</b> بكود الموظفين، فتقدر تديها للموظفين.</p>
+    <p class="hint">الموظفين بيفتحوا صفحة التجهيز من موبايلاتهم بعد ما يتسجّلوا مرة واحدة بلينك الموظفين، ولينك أي طلب بيفتح عندهم على صفحة التجهيز لوحده.</p>
   </section>
 
-  <section id="t1">
+  <section id="t1" hidden>
     <div class="card">
-      <h2>العرض</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-discount"/></svg></i>العرض</h2>
       <div class="sw"><span>فيه عرض شغال دلوقتي</span><input id="pOn" type="checkbox"></div>
       <label for="pText">العرض (بيظهر كبير في أول الصفحة وفي الشريط اللي فوق)</label><input id="pText" type="text" placeholder="مثلاً: خصم 25% على كل النظارات">
       <label for="pSub">سطر صغير تحته (اختياري)</label><input id="pSub" type="text" placeholder="مثلاً: لحد آخر الشهر">
@@ -138,18 +163,18 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
       <p class="hint">الزبون يشتري 3 نضارات، والأرخص فيهم هدية. بيتحسب لوحده في السلة وفي رسالة الواتساب. لو حطيت تاريخ، العرض بيقف لوحده بعده.</p>
     </div>
     <div class="card">
-      <h2>الأسعار العادية</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-cash"/></svg></i>الأسعار العادية</h2>
       <div class="row">
         <div><label for="price">سعر القطاعي (جنيه)</label><input id="price" type="number" min="0" inputmode="numeric"></div>
         <div><label for="wsp">سعر الجملة (جنيه)</label><input id="wsp" type="number" min="0" inputmode="numeric"></div>
       </div>
       <p class="hint">ده السعر لأي نضارة ملهاش سعر خاص. تقدر تحط لكل نضارة سعر قطاعي وجملة مختلفين وانت بتضيفها أو تعدّلها.</p>
-      <div class="sw" style="margin-top:14px"><span>💰 اعرض أسعار الجملة للتجار</span><input id="wsShow" type="checkbox"></div>
+      <div class="sw" style="margin-top:14px"><span>اعرض أسعار الجملة للتجار</span><input id="wsShow" type="checkbox"></div>
       <p class="hint">لو مقفولة: التاجر يشوف الصور بس وزرار «اسأل على السعر واتساب».</p>
       <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
     <div class="card">
-      <h2>🚚 الشحن والدفع (القطاعي)</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-truck-delivery"/></svg></i>الشحن والدفع (القطاعي)</h2>
       <p class="hint">زبون التوصيل بيدفع الشحن الأول عشان يأكد طلبه، والباقي عند الاستلام. سيب أي طريقة فاضية لو مش عايزها تظهر.</p>
       <label for="payShip">مصاريف الشحن (لكل مصر)</label><input id="payShip" type="number" min="0" inputmode="numeric" placeholder="مثلاً 70">
       <label for="payInsta">إنستاباي (رقم الموبايل أو العنوان)</label><input id="payInsta" type="text" dir="ltr" placeholder="01208385664">
@@ -158,7 +183,7 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
       <label for="payCard">لينك الدفع بالكارت (Paymob / Kashier)</label><input id="payCard" type="url" dir="ltr" placeholder="https://...">
     </div>
     <div class="card">
-      <h2>🏷️ البنود (الأصناف)</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-category"/></svg></i>البنود (الأصناف)</h2>
       <p class="hint">كل بند ليه اسمين: الشمال بالإنجليزي وده اللي بيظهر في القطاعي، واليمين بالعربي وده اللي بيظهر لتجار الجملة. تقدر تغيّر أي اسم، أو تضيف بند جديد زي Reading / قراءة. «Kids» مربوط بعلامة «أطفالي» في القسم.</p>
       <div id="matsEd"></div>
       <button class="btn ln" type="button" id="matAdd" style="margin-top:8px">+ ضيف بند جديد</button>
@@ -167,7 +192,7 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 
   <section id="t2" hidden>
     <div class="card">
-      <h2>النظارات <span class="pill" id="nCount"></span></h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-eyeglass-2"/></svg></i>النظارات <span class="pill" id="nCount"></span></h2>
       <p class="hint">⭐ = في التوب 10 (القسم بيظهر لما تختار 10). 🔥 = النضارة داخلة في نسبة الخصم العامة.</p>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ln" type="button" id="offAll" style="padding:6px 14px;font-size:13px">🔥 الخصم على الكل</button><button class="btn ln" type="button" id="offNone" style="padding:6px 14px;font-size:13px">شيل الخصم من الكل</button></div>
       <input id="mq" type="text" placeholder="دوّر برقم الموديل" style="margin-top:8px">
@@ -177,7 +202,7 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 
   <section id="t3" hidden>
     <div class="card">
-      <h2>إضافة نظارة جديدة</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-circle-plus"/></svg></i>إضافة نظارة جديدة</h2>
       <div class="row">
         <div><label for="nid">رقم الموديل</label><input id="nid" type="text" inputmode="numeric"></div>
         <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
@@ -197,7 +222,7 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 
   <section id="t5" hidden>
     <div class="card">
-      <h2>العدسات وأسعارها</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-eye"/></svg></i>العدسات وأسعارها</h2>
       <p class="hint">عدّل الاسم أو السعر، أو ضيف وامسح أنواع. التغيير بيظهر في صفحة العدسات بعد "احفظ وانشر".</p>
       <label for="lzRange">ملاحظة المقاسات</label><textarea id="lzRange" style="min-height:60px"></textarea>
       <label for="lzOver">زرار المقاسات الأعلى</label><input id="lzOver" type="text">
@@ -209,11 +234,11 @@ button[data-a=so].on{background:#151412!important;color:#fff!important}
 
   <section id="t4" hidden>
     <div class="card">
-      <h2>أول الصفحة</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-layout-navbar"/></svg></i>أول الصفحة</h2>
       <label for="ht">الجملة اللي تحت اللوجو</label><input id="ht" type="text">
     </div>
     <div class="card">
-      <h2>عن الأمير</h2>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-building-store"/></svg></i>عن الأمير</h2>
       <label for="at">العنوان</label><input id="at" type="text">
       <label for="ax">الكلام</label><textarea id="ax" style="min-height:140px"></textarea>
     </div>
@@ -312,14 +337,22 @@ $('logout').onclick=()=>{TOKEN='';location.reload()};
 async function start(){
   $('auth').hidden=true;$('app').hidden=false;$('sbar').hidden=false;$('logout').hidden=false;
   gmsg('بنحمّل البيانات...',true);
-  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');{let W={};try{W=await getJSON('data/ws.json')}catch(e){}if(W.wsp)SITE.wsp=W.wsp;if('wsShow' in W)SITE.wsShow=W.wsShow}fill();gmsg('');soLoad();try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;document.querySelector('.tabs [data-t=t6]').click()}}catch(e){}
+  try{SITE=await getJSON('data/site.json');CAT=await getJSON('data/catalog.json');{let W={};try{W=await getJSON('data/ws.json')}catch(e){}if(W.wsp)SITE.wsp=W.wsp;if('wsShow' in W)SITE.wsShow=W.wsShow}fill();gmsg('');soLoad();{const t=location.hash.slice(1);go(SECS.includes(t)?t:'',0);if(SECS.includes(t))try{history.replaceState({t},'')}catch(e){}}try{if(/#o=/.test(location.hash)){const f=document.querySelector('#t6 iframe');f.src='/prep/'+location.hash;go('t6',0)}}catch(e){}
     try{const r=await fetch('https://api.github.com/repos/'+REPO,{cache:'no-store',headers:{'Authorization':'Bearer '+TOKEN,'Accept':'application/vnd.github+json'}});const j=await r.json();
       if(!(j.permissions&&j.permissions.push))gmsg('⚠️ المفتاح المتسجّل مالوش صلاحية يحفظ على الموقع (alameer-optical)، فالحفظ مش هيشتغل. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical.')}catch(x){}}
   catch(e){gmsg('مشكلة في التحميل: '+e.message)}
 }
 /* تابات */
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));$(x.dataset.t).hidden=x!==b})});
-function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه متحفظتش'}
+const SECS=['t1','t2','t3','t4','t5','t6'];
+function go(t,push){SECS.forEach(s=>$(s).hidden=s!==t);$('home').hidden=!!t;$('sech').hidden=!t;
+  if(t){const b=document.querySelector('.tile[data-t="'+t+'"]');$('secT').innerHTML=b.querySelector('i').outerHTML+b.querySelector('b').textContent}else stats();
+  if(push)try{history.pushState({t},'','#'+(t||''))}catch(e){}window.scrollTo(0,0)}
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>go(b.dataset.t,1));
+$('back').onclick=()=>{if(history.state&&history.state.t)history.back();else go('',0)};
+addEventListener('popstate',e=>go((e.state&&e.state.t)||'',0));
+function stats(){try{$('stN').textContent=CAT.length;$('stW').textContent=CAT.filter(isNewA).length;
+  const so=(typeof SOW!=='undefined'&&SOW)?((SOW.m||[]).length+Object.values(SOW.c||{}).reduce((a,c)=>a+c.length,0)):0;$('stS').textContent=so}catch(e){}}
+function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه متحفظتش';$('sbar').classList.add('dirty')}
 /* ملء */
 function fill(){
   const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';{const b=SITE.bogo||{};$('bOn').checked=!!b.on;$('bEnd').value=b.end||''}
@@ -530,7 +563,7 @@ $('save').onclick=async()=>{
     const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(S2,null,1)},{path:'data/ws.json',text:JSON.stringify(WSJ,null,1)}]);
     await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));
     PENDING=[];
-    window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';
+    window.TRASH=[];dirty=false;$('dirty').textContent='اتحفظ ✓';$('sbar').classList.remove('dirty');
     gmsg('اتحفظ. التعديلات هتظهر على الموقع خلال دقيقة تقريباً.',true);
   }catch(e){gmsg(/^(401|403|404)\b/.test(e.message)?'الحفظ ماتمّش لأن المفتاح مالوش صلاحية على alameer-optical. دوس «خروج» ثم «نسيت الباسورد / تغيير المفتاح» واعمل مفتاح جديد واختار فيه Resource owner: alameer-optical. ('+e.message+')':'الحفظ ماتمّش: '+e.message+' — جرّب تاني')}
   $('save').disabled=false;
@@ -542,7 +575,7 @@ authView();
 /* ===== Sold out (live, shared with employees) ===== */
 const SOWU='https://alameer-stock.paulasaber98.workers.dev/so';let SOW={m:[],c:{}};
 function soState(m){const all=m.so||(SOW.m||[]).includes(m.id);if(all)return 'الموديل كله';const c=[...new Set([].concat(m.soc||[],(SOW.c||{})[m.id]||[]))];return c.length?c.join('، '):''}
-async function soLoad(){try{const r=await fetch(SOWU,{cache:'no-store'});if(r.ok){SOW=await r.json();list()}}catch(e){}}
+async function soLoad(){try{const r=await fetch(SOWU,{cache:'no-store'});if(r.ok){SOW=await r.json();list();stats()}}catch(e){}}
 async function soToggle(m){let k='';try{k=localStorage.getItem('amr_staff_key')||''}catch(e){}
   if(!k)return gmsg('علشان تعلّم Sold out من هنا، افتح لينك تسجيل الموظفين مرة واحدة على الموبايل ده');
   const st=soState(m),on=!st,cols=[...new Set([].concat(m.soc||[],(SOW.c||{})[m.id]||[]))];
