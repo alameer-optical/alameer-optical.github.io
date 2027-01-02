@@ -195,20 +195,14 @@ header .lk{display:flex;gap:6px}
       <p class="hint">الزبون يشتري 3 نضارات، والأرخص فيهم هدية. بيتحسب لوحده في السلة وفي رسالة الواتساب. لو حطيت تاريخ، العرض بيقف لوحده بعده.</p>
     </div>
     <div class="card">
-      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-cash"/></svg></i>الأسعار العادية</h2>
-      <div class="row">
-        <div><label for="price">سعر القطاعي (جنيه)</label><input id="price" type="number" min="0" inputmode="numeric"></div>
-        <div><label for="wsp">سعر الجملة (جنيه)</label><input id="wsp" type="number" min="0" inputmode="numeric"></div>
-      </div>
-      <p class="hint">ده السعر لأي نضارة ملهاش سعر خاص. تقدر تحط لكل نضارة سعر قطاعي وجملة مختلفين وانت بتضيفها أو تعدّلها.</p>
-      <div class="sw" style="margin-top:14px"><span>اعرض أسعار الجملة للتجار</span><input id="wsShow" type="checkbox"></div>
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-building-store"/></svg></i>الجملة</h2>
+      <div class="sw"><span>اعرض أسعار الجملة للتجار</span><input id="wsShow" type="checkbox"></div>
       <p class="hint">لو مقفولة: التاجر يشوف الصور بس وزرار «اسأل على السعر واتساب».</p>
-      <label for="slide">صور النظارة بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
+      <label for="slide">في صفحة الموديل: الصور بتقلب لوحدها كل كام ثانية</label><input id="slide" type="number" min="2" max="120" inputmode="numeric">
     </div>
     <div class="card">
-      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-truck-delivery"/></svg></i>الشحن والدفع (القطاعي)</h2>
-      <p class="hint">زبون التوصيل بيدفع الشحن الأول عشان يأكد طلبه، والباقي عند الاستلام. سيب أي طريقة فاضية لو مش عايزها تظهر.</p>
-      <label for="payShip">مصاريف الشحن (لكل مصر)</label><input id="payShip" type="number" min="0" inputmode="numeric" placeholder="مثلاً 70">
+      <h2><i class="ti" aria-hidden="true"><svg><use href="#ti-truck-delivery"/></svg></i>طرق الدفع (القطاعي)</h2>
+      <p class="hint">سيب أي طريقة فاضية لو مش عايزها تظهر للزبون.</p>
       <label for="payInsta">إنستاباي (رقم الموبايل أو العنوان)</label><input id="payInsta" type="text" dir="ltr" placeholder="01208385664">
       <label for="payInstaL">لينك إنستاباي (اختياري)</label><input id="payInstaL" type="url" dir="ltr" placeholder="https://ipn.eg/S/...">
       <label for="payWallet">رقم المحفظة (فودافون كاش أو غيره)</label><input id="payWallet" type="tel" dir="ltr" placeholder="010...">
@@ -240,7 +234,7 @@ header .lk{display:flex;gap:6px}
         <div><label for="nsh">الشكل</label><select id="nsh"><option>مربع</option><option>مستطيل</option><option>دائري</option><option>سداسي</option><option>نص إطار</option><option>بيضاوي</option><option>كات آي</option><option>أفياتور</option></select></div>
       </div>
       <label>القسم (رجالي / حريمي / أطفال)</label><div class="cats" id="ncats"></div><div id="nvis"></div><div id="ngrp"></div><label for="nt">النوع</label><select id="nt"><option value="o">نظر</option><option value="s">شمس</option></select><label for="nmt">الخامة</label><select id="nmt"></select>
-      <div class="row"><div><label for="np">سعر القطاعي</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="العادي"></div><div><label for="nw">سعر الجملة</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="العادي"></div></div><label for="nq">عدد القطع المتاحة (اختياري)</label><input id="nq" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مش عايز تكتب"><div class="sw"><span>🔥 داخلة في نسبة الخصم العامة</span><input id="noff" type="checkbox"></div>
+      <div class="row"><div><label for="np">سعر القطاعي *</label><input id="np" type="number" min="0" inputmode="numeric" placeholder="لازم تكتبه" required></div><div><label for="nw">سعر الجملة (اختياري)</label><input id="nw" type="number" min="0" inputmode="numeric" placeholder="ممكن تسيبه"></div></div><label for="nq">عدد القطع المتاحة (اختياري)</label><input id="nq" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مش عايز تكتب"><div class="sw"><span>🔥 داخلة في نسبة الخصم العامة</span><input id="noff" type="checkbox"></div>
       <label for="nsp">السعر بعد الخصم (لو النضارة عليها عرض)</label><input id="nsp" type="number" min="0" inputmode="numeric" placeholder="سيبه فاضي لو مفيش عرض">
       <p class="hint">سيب أي خانة فاضية = السعر العادي. لو كتبت سعر بعد الخصم، النضارة هيظهر عليها السعر القديم مشطوب والجديد وكلمة "عرض".</p>
       <div id="aibox" style="border:1.5px solid #c79a3b55;border-radius:14px;padding:10px 12px;margin:6px 0 12px;background:#fffaf0"><b style="font-size:15px">🤖 قراءة الألوان بالذكاء الاصطناعي (Gemini)</b><p class="hint" id="aist" style="margin:4px 0 8px"></p><div id="aiset" style="display:flex;gap:6px"><input id="aikey" type="password" placeholder="الصق مفتاح Gemini هنا" autocomplete="off" style="flex:1"><button type="button" class="btn dk" id="aisave" style="padding:6px 12px">حفظ</button></div><button type="button" class="btn ln" id="aiclr" style="padding:4px 10px;font-size:13px;margin-top:6px" hidden>غيّر المفتاح</button></div>
@@ -389,15 +383,15 @@ function mark(){dirty=true;$('dirty').textContent='فيه تعديلات لسه 
 function fill(){
   const P=SITE.promo||{};$('pOn').checked=!!P.on;$('wsShow').checked=!!SITE.wsShow;$('pText').value=P.text||'';$('pSub').value=P.sub||'';$('pPct').value=P.pct||'';{const b=SITE.bogo||{};$('bOn').checked=!!b.on;$('bEnd').value=b.end||''}
   matsDraw();
-  $('price').value=SITE.price;$('slide').value=SITE.slide||30;{const P=SITE.pay||{};$('payShip').value=P.ship||'';$('payInsta').value=P.insta||'';$('payInstaL').value=P.instaL||'';$('payWallet').value=P.wallet||'';$('payCard').value=P.card||''}$('wsp').value='';
+  $('slide').value=SITE.slide||30;{const P=SITE.pay||{};$('payInsta').value=P.insta||'';$('payInstaL').value=P.instaL||'';$('payWallet').value=P.wallet||'';$('payCard').value=P.card||''}
   $('ht').value=SITE.heroTitle||'';$('at').value=SITE.aboutTitle||'';$('ax').value=SITE.about||'';
   $('ncats').innerHTML=CATS.map(c=>'<label><input type="checkbox" value="'+c[0]+'" '+(c[0]==='m'||c[0]==='w'?'checked':'')+'>'+c[1]+'</label>').join('');
   prev();list();lzDraw();
-  {const P=SITE.wsp||{price:250,per:{}};WSD={price:P.price,per:Object.assign({},P.per||{})};$('wsp').value=P.price;}
+  {const P=SITE.wsp||{price:250,per:{}};WSD={price:0,per:Object.assign({},P.per||{})};}
 }
 let WSD=null;
 function prev(){return;const p=+$('price').value||0,d=+$('disc').value||0;$('dprev').innerHTML='السعر على كل نظارة: <b>'+p+' ج</b>'+($('dOn').checked&&d>0?' · العرض في المربع الأسود: خصم '+d+'% على الواحدة (يعني '+Math.round(p*(1-d/100)/5)*5+' ج)':'')}
-['price','pText','pSub','pPct','ht','at','ax','wsp','slide','payShip','payInsta','payInstaL','payWallet','payCard'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
+['pText','pSub','pPct','ht','at','ax','slide','payInsta','payInstaL','payWallet','payCard'].forEach(id=>$(id).addEventListener('input',()=>{mark();prev()}));
 $('pOn').addEventListener('change',mark);$('bOn').addEventListener('change',mark);$('bEnd').addEventListener('input',mark);$('wsShow').addEventListener('change',mark);
 /* قايمة النظارات */
 const BASEURL='img/a/';
@@ -417,7 +411,7 @@ function list(){try{grpFill()}catch(e){}
   $('mlist').innerHTML=L.map(m=>{const ti=top.indexOf(m.id),st=soState(m),cols=[...new Set(m.im.map(x=>x[1]).filter(c=>c&&c!=='صورة إضافية'))];
    return '<div class="m'+(st?' sold':'')+'" data-id="'+esc(m.id)+'"><div class="pic">'+(m.v?'<span class="vb">'+(m.v==='w'?'جملة بس':'قطاعي بس')+'</span>':'')+'<img loading="lazy" src="'+BASEURL+esc(m.d)+'/'+esc(m.im[0][0])+'_t.webp" alt=""><div class="bd">'+(st?'<span>SOLD OUT</span>':'')+(isNewA(m)?'<span class="nw">جديد</span>':'')+(ti>=0?'<span class="tp">⭐ '+(ti+1)+'</span>':'')+'</div></div>'+
     '<div class="inf"><b>'+esc(m.id)+'</b><small>'+(m.t==='s'?'شمس':'نظر')+' · '+esc(m.sh||'')+' · '+cols.length+' لون</small>'+
-    '<div class="prs"><span>قطاعي '+(m.sp?'<s>'+rp(m)+'</s> '+m.sp:rp(m))+'</span><span class="w">جملة '+wp(m)+'</span></div>'+
+    '<div class="prs"><span>قطاعي '+(m.sp?'<s>'+rp(m)+'</s> '+m.sp:rp(m))+'</span>'+(wp(m)?'<span class="w">جملة '+wp(m)+'</span>':'<span class="w">جملة: مفيش سعر</span>')+'</div>'+
     '<div class="dots">'+cols.slice(0,10).map(c=>'<i title="'+esc(c)+'" style="background:'+dotC(c)+'"></i>').join('')+'</div></div>'+
     (st?'<span class="sotag">⛔ '+esc(st)+'</span>':'')+
     '<div class="acts">'+
@@ -564,6 +558,7 @@ $('addM').onclick=async()=>{
   if(!id)return msg('amsg','اكتب رقم الموديل');
   if(!NEW.length)return msg('amsg','ضيف صورة واحدة على الأقل');
   const ex=CAT.find(m=>m.id===id);
+  if(!ex&&!(+$('np').value>0)){$('np').focus();return msg('amsg','اكتب سعر القطاعي الأول، ده لازم')}
   const slug=ex?ex.d:'m-'+id.replace(/[^0-9a-zA-Z-]/g,'')+'-'+Date.now().toString(36);
   $('addM').disabled=true;
   try{
@@ -606,9 +601,9 @@ $('save').onclick=async()=>{
   try{
     SITE.promo={on:$('pOn').checked,text:$('pText').value.trim(),sub:$('pSub').value.trim(),pct:Math.min(90,Math.max(0,+$('pPct').value||0))};delete SITE.discount;delete SITE.discountOn;SITE.bogo={on:$('bOn').checked,end:$('bEnd').value||''};delete SITE.offers;
     lzRead();
-    SITE.wsShow=$('wsShow').checked;SITE.price=+$('price').value||SITE.price;SITE.slide=Math.max(2,+$('slide').value||30);SITE.pay={ship:+$('payShip').value||0,insta:$('payInsta').value.trim(),instaL:$('payInstaL').value.trim(),wallet:$('payWallet').value.trim(),card:$('payCard').value.trim()};
+    SITE.wsShow=$('wsShow').checked;SITE.slide=Math.max(2,+$('slide').value||30);SITE.pay={insta:$('payInsta').value.trim(),instaL:$('payInstaL').value.trim(),wallet:$('payWallet').value.trim(),card:$('payCard').value.trim()};
     SITE.heroTitle=$('ht').value.trim();SITE.aboutTitle=$('at').value.trim();SITE.about=$('ax').value.trim();
-    {const wp=+$('wsp').value||250;const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.wsp={price:wp,per};delete SITE.ws;}
+    {const wp=0;const per={};if(WSD&&WSD.per)CAT.forEach(m=>{if(WSD.per[m.id])per[m.id]=WSD.per[m.id]});SITE.wsp={price:wp,per};delete SITE.ws;}
     const WSJ={wsp:SITE.wsp,wsShow:!!SITE.wsShow},S2=Object.assign({},SITE);delete S2.wsp;delete S2.wsShow;delete S2.ws;
     const files=PENDING.concat([{path:'data/catalog.json',text:JSON.stringify(CAT)},{path:'data/site.json',text:JSON.stringify(S2,null,1)},{path:'data/ws.json',text:JSON.stringify(WSJ,null,1)}]);
     await commitAll(files,window.TRASH||[],'تعديل من لوحة التحكم',(i,n)=>gmsg('بنرفع الصور... '+i+' من '+n,true));

@@ -1,6 +1,6 @@
 {
  "wsp": {
-  "price": 250,
+  "price": 0,
   "per": {
    "21": 250,
    "27": 250,
@@ -77,7 +77,22 @@
    "Cartier Knurled": 450,
    "Cartier Cable": 450,
    "Cartier Twist": 450,
-   "FRED Cable": 450
+   "FRED Cable": 450,
+   "Ted Baker 819": 250,
+   "Ted Baker 791": 250,
+   "Ray-Ban 775": 250,
+   "Givenchy 790": 250,
+   "Hugo Boss 418": 250,
+   "Ray-Ban 812": 250,
+   "Moscot 811": 250,
+   "Ted Baker 769": 250,
+   "Emporio Armani 512": 250,
+   "Montblanc 489": 250,
+   "Moscot 097": 250,
+   "Porsche Design 516": 250,
+   "Oliver Peoples 766": 250,
+   "David Beckham 099": 250,
+   "PRADA 493": 250
   }
  },
  "wsShow": true

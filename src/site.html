@@ -820,6 +820,7 @@ dialog.tpk::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .tpkb button:not(:disabled):hover{transform:translateY(-3px)}
 #dcats button .orbs i,.tpkb .orbs i{box-shadow:0 0 0 1.5px #c79a3b,0 8px 16px -4px rgba(20,16,8,.35)}
 .wgrid button{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 16px 30px -14px rgba(0,0,0,.8)}
+.wpr.wpq{font-size:12px!important;color:#6b7482!important}
 .wpr{display:block;font-style:normal;font-weight:800;color:#e3c26e;font-size:17px;padding-bottom:2px}
 .wsl{display:block;color:#7a7f8a;font-size:13px;margin:-2px 0 6px}
 @media (prefers-reduced-motion:reduce){.hero .aur3d::before{animation:none}}
@@ -2153,7 +2154,7 @@ function open(id,k){trk('view_model',{model:id});
   $('pvc').textContent=LN(im[1]);
   {const mk=matOf(m),mi=MINFO[mk],dm=$('pvmi');const ml=(SITE.mats&&SITE.mats.length?SITE.mats:DMATS).find(x=>x.k===mk);if(dm){dm.open=false;dm.hidden=!!WS||!mi;if(mi&&!WS){dm.querySelector('.mtn').textContent='الخامة: '+(ml?ml.n:mk);dm.querySelector('.mtb').innerHTML='<p>'+esc(mi.d)+'</p><b class="mtp">ليه هتحبها؟</b><ul class="ok">'+mi.p.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><b class="mtc">نصيحة من AL-AMEER 💡</b><ul class="ng">'+mi.c.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}}}
 {const sp=document.querySelector('#pv .spec');if(sp)sp.hidden=matOf(m)!=='a';const mx=((SITE.mats&&SITE.mats.length?SITE.mats:DMATS).find(x=>x.k==='a'))||DMATS[0];$('pvmt').textContent='الخامة: '+(WS?MAR(mx):mx.n)}
-  $('pvp').innerHTML=WS?(SITE.wsShow?'<span class="prc">'+priceHTML(p)+'</span><small class="wsl">سعر الجملة للقطعة</small>':'')+(m.q!=null?'<span class="wsqty">'+(m.q>0?'متاح '+num(m.q)+' قطعة':'الموديل خلص حالياً')+'</span>':''):'<span class="prc">'+priceHTML(p)+'</span>'+(WS?'':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
+  $('pvp').innerHTML=WS?(SITE.wsShow?(p.now?'<span class="prc">'+priceHTML(p)+'</span><small class="wsl">سعر الجملة للقطعة</small>':'<small class="wsl">اسأل على السعر واتساب</small>'):'')+(m.q!=null?'<span class="wsqty">'+(m.q>0?'متاح '+num(m.q)+' قطعة':'الموديل خلص حالياً')+'</span>':''):'<span class="prc">'+priceHTML(p)+'</span>'+(WS?'':(p.old?'<small style="font-size:14px;display:block;color:#d32f2f;font-weight:700">🔥 '+(p.pct&&SITE.promo.text?esc(SITE.promo.text):'عليها عرض')+'</small>':''));
   const th=$('pvth'),G=WS?null:pvGrp(m,k);
   if(G){const X='صورة إضافية',cl=[];m.im.forEach((x,j)=>{if(x[1]!==X&&!cl.some(c=>c[1]===x[1]))cl.push([j,x[1]])});if(!cl.length)cl.push([0,m.im[0][1]]);
    if(th.dataset.id!==m.id+'c'){th.dataset.id=m.id+'c';th.innerHTML=cl.map(c=>'<button type="button" data-k="'+c[0]+'" data-c="'+esc(c[1])+'"><img src="'+BASE+esc(m.d)+'/'+esc(m.im[c[0]][0])+'_t.webp" alt="" decoding="async">'+esc(LN(c[1]))+'</button>').join('');th.onclick=e=>{const b=e.target.closest('button');if(b)open(id,+b.dataset.k)}}
@@ -2411,10 +2412,10 @@ const isKid=m=>catOf(m).length===1&&catOf(m)[0]==='k';
 /*WS{*/
 /* الجملة */
 function setWS(v){WS=v;try{localStorage.setItem('amr_mode',v?'ws':'r')}catch(e){}CAT=ALL.filter(m=>m.v!==(v?'r':'w'));document.body.classList.toggle('wsmode',!!v);$('wsv').hidden=!v;rerender();if(v){WSP={};try{history.replaceState({ws:{}},'')}catch(e){}wsDraw()}}
-const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price):0;
+const wsPrice=m=>WS?((WS.per&&WS.per[m.id])||WS.price||0):0;
 const wsList=()=>CAT.filter(m=>(!WSP.cl||hasCol(m,WSP.cl))&&(!WSP.gp||m.gc===WSP.gp)&&(!WSP.t||typeOf(m)===WSP.t)&&(!WSP.n||(WSP.n===2?m.at===lastDay():isNew(m)))&&(!WSP.mt||matOf(m)===WSP.mt)&&(!WSP.g||catOf(m).includes(WSP.g))&&(!WSP.pr||wsPrice(m)===WSP.pr));
 
-const wcard=(m,i)=>{const K=colK(m),SO=soAll(m);return '<div class="wc'+(SO?' so':'')+'" style="--d:'+Math.min(i||0,12)+'"><button type="button" data-id="'+esc(m.id)+'"'+(K?' data-ck2="'+K+'"':'')+'>'+(SO?SOB:'')+(isKid(m)?'<span class="kdb">أطفال</span>':'')+'<img loading="lazy" decoding="async" src="'+esc(thumb(m,K))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'')+'<small>'+(WSP&&WSP.cl?'<span class="wcol">'+esc(m.im[K][1])+'</span> · ':'')+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small>'+(m.at?'<span class="nw'+(isNew(m)?'':' old')+'">'+atTxt(m.at)+'</span>':'')+'</button><div class="wcf"><span class="gq wcq" data-gid="'+esc(m.id)+'" data-gk="'+K+'">'+gqH(m.id,K)+'</span></div></div>'};
+const wcard=(m,i)=>{const K=colK(m),SO=soAll(m);return '<div class="wc'+(SO?' so':'')+'" style="--d:'+Math.min(i||0,12)+'"><button type="button" data-id="'+esc(m.id)+'"'+(K?' data-ck2="'+K+'"':'')+'>'+(SO?SOB:'')+(isKid(m)?'<span class="kdb">أطفال</span>':'')+'<img loading="lazy" decoding="async" src="'+esc(thumb(m,K))+'" alt="موديل '+esc(m.id)+'"><b>موديل '+esc(m.id)+'</b>'+(m.gc?'<i class="wgc">'+esc(m.gc)+'</i>':'')+(SITE.wsShow?(wsPrice(m)?'<em class="wpr">'+num(wsPrice(m))+' ج</em>':'<em class="wpr wpq">اسأل على السعر</em>'):'')+'<small>'+(WSP&&WSP.cl?'<span class="wcol">'+esc(m.im[K][1])+'</span> · ':'')+uniq(m.im.map(x=>x[1]).filter(c=>c!=='صورة إضافية')).length+' ألوان'+(m.q!=null?' · '+(m.q>0?'متاح '+num(m.q)+' قطعة':'خلصت'):'')+'</small>'+(m.at?'<span class="nw'+(isNew(m)?'':' old')+'">'+atTxt(m.at)+'</span>':'')+'</button><div class="wcf"><span class="gq wcq" data-gid="'+esc(m.id)+'" data-gk="'+K+'">'+gqH(m.id,K)+'</span></div></div>'};
 let WLB={id:'',k:0};
 function wlbBuild(){const m=CAT.find(x=>x.id===WLB.id);if(!m)return;const t=$('wlbt');if(t.dataset.id!==m.id){t.dataset.id=m.id;t.innerHTML=m.im.map((im,j)=>'<div class="wls"><img src="'+BASE+esc(m.d)+'/'+esc(im[0])+'.webp" alt="" decoding="async"'+(Math.abs(j-WLB.k)>1?' loading="lazy"':'')+' draggable="false"></div>').join('')}}
 function wlbPos(anim,dx){const t=$('wlbt');t.style.transition=anim?'transform .55s cubic-bezier(.22,.9,.24,1)':'none';t.style.transform='translate3d(calc('+(WLB.k*100)+'% + '+(dx||0)+'px),0,0)';[...t.children].forEach((c,j)=>c.classList.toggle('on',j===WLB.k))}
@@ -2549,7 +2550,7 @@ function line(x){const m=CAT.find(y=>y.id===x.id);if(!m)return null;const im=m.i
   const lp=!WS&&x.lz?+x.lz[2]||0:0,before=(p.old||p.now)+lp,after=p.now+lp;
   return{m,im,before,after,fr:p.now,lz:x.lz,q:x.q}}
 function wsTot(L){const r=(a,b,c)=>'<div'+(c?' class="'+c+'"':'')+'><span>'+a+'</span><span>'+b+'</span></div>',N=L.reduce((a,l)=>a+l.q,0),T=L.reduce((a,l)=>a+l.fr*l.q,0);
- const s=L.map(l=>r('موديل '+esc(l.m.id)+' <small>('+esc(l.im[1])+')</small> × '+l.q,num(l.fr*l.q)+' ج')+r(num(l.fr)+' ج للقطعة','','sub')).join('')+r('عدد القطع',String(N),'sub')+r('الإجمالي',num(T)+' ج','tt');
+ const Q=L.some(l=>!l.fr),s=L.map(l=>r('موديل '+esc(l.m.id)+' <small>('+esc(l.im[1])+')</small> × '+l.q,l.fr?num(l.fr*l.q)+' ج':'السعر على واتساب')+(l.fr?r(num(l.fr)+' ج للقطعة','','sub'):'')).join('')+r('عدد القطع',String(N),'sub')+r('الإجمالي'+(Q?' <small>(من غير اللي سعره على واتساب)</small>':''),num(T)+' ج','tt');
  return '<details class="ctd"><summary><span>الإجمالي</span><b>'+num(T)+' ج</b><i aria-hidden="true"></i><small>دوس للتفاصيل</small></summary><div class="ctdb">'+s+'</div></details>'}
 function drawCart(){
   const L=CART.map(line).filter(Boolean);if(WS&&L.length&&navigator.canShare)prepFiles(L);
@@ -2585,7 +2586,7 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();if(!WS&&!$('cform').
   try{localStorage.setItem('amr_cust',JSON.stringify({cn:$('cn').value,cp:$('cp').value,ca:$('ca').value}))}catch(x){}
   const B=L.reduce((a,l)=>a+l.before*l.q,0),A=L.reduce((a,l)=>a+l.after*l.q,0);
   let t='🛍️ طلب جديد من الموقع'+(WS?' (جملة)':'')+'\n\n';
-  if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\nالإجمالي: '+num(L.reduce((a,l)=>a+l.fr*l.q,0))+' ج\n\n'}else{
+  if(WS){L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+(l.m.gc?' ('+l.m.gc+')':'')+' – '+l.im[1]+' × '+l.q+'\n'});t+='\nعدد القطع: '+L.reduce((a,l)=>a+l.q,0)+'\nالإجمالي: '+num(L.reduce((a,l)=>a+l.fr*l.q,0))+' ج'+(L.some(l=>!l.fr)?' (ومعاه موديلات سعرها هيتأكد على واتساب)':'')+'\n\n'}else{
   L.forEach((l,i)=>{t+=(i+1)+') موديل '+l.m.id+' – '+l.im[1]+' × '+l.q+'\n   '+(l.lz?'👓 بالعدسات: '+l.lz[0]+' – '+l.lz[1]+' ('+num(l.lz[2])+' ج)\n   ':'')+(l.after<l.before?'قبل: '+num(l.before)+' ج ← بعد: ':'')+num(l.after)+' ج للواحدة\n   📷 '+imgURL(l.m,l.im)+'\n'});
   {const F=bogoFree(L);if(A<B||F)t+='\nالإجمالي قبل الخصم: '+num(B)+' ج\n'+(A<B?'الخصم: '+num(B-A)+' ج'+(pct()?' ('+pct()+'%)':'')+'\n':'')+(F?'عرض اشتري 2 والتالتة هدية: - '+num(F)+' ج\n':'')+'الإجمالي بعد الخصم: '+num(A-F)+' ج\n\n';else t+='\nالإجمالي: '+num(A)+' ج\n\n';}}
   if(!WS&&L.length>1)t+='🖼️ كل الصور في لينك واحد:\n'+location.origin+location.pathname+'#o='+encodeURIComponent(L.map(l=>l.m.id+'.'+l.m.im.indexOf(l.im)+'.'+l.q).join('_'))+'\n\n';
